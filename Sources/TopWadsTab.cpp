@@ -1168,13 +1168,24 @@ void TopWadsTab::onUnpackFinished( ActiveDownload * download )
 
 	if (unpackSucceeded)
 	{
-		if (deleteAfterExtractChk_->isChecked())
+		const bool archiveRetained = !deleteAfterExtractChk_->isChecked();
+		if (!archiveRetained)
 		{
 			QFile::remove( savedPath );
 			logMessage( "Deleted the archive \"" + savedPath + "\"." );
 		}
 		setStatus( "Unpacked to \"" + extractDir + "\"." );
 		logMessage( "Unpacked \"" + savedPath + "\" into \"" + extractDir + "\" successfully." );
+
+		// The success event below reports only the extracted directory. Also announce the
+		// retained archive so callers can import the original ZIP as well.
+		if (archiveRetained)
+		{
+			const QString archivePath = QFileInfo( savedPath ).absoluteFilePath();
+			if (QFileInfo( archivePath ).isFile())
+				emit retainedArchiveReady( archivePath );
+		}
+
 		emit downloadFinished( extractDir );
 	}
 	else

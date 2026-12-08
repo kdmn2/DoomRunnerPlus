@@ -1,0 +1,6149 @@
+{
+  "formatVersion": 1,
+  "source": {
+    "project": "Doom Launcher 667",
+    "repository": "https://github.com/Realm667/DoomLauncher667",
+    "revision": "a703195b37ebfb8b09d92505926f9ad0885a3bc0",
+    "path": "Collections/cacowards-*.json",
+    "url": "https://github.com/Realm667/DoomLauncher667/tree/a703195b37ebfb8b09d92505926f9ad0885a3bc0/Collections",
+    "license": "GPL-3.0 (data copied from the Doom Launcher 667 source repository)",
+    "note": "Covers and other artwork are intentionally excluded. ArchivePath is relative to the /idgames mirror root. SHA-256 is lowercase hex; the C++ reader exposes it as a raw 32-byte digest."
+  },
+  "counts": {
+    "collections": 22,
+    "collectionEntries": 499,
+    "references": 497
+  },
+  "collections": [
+    {
+      "id": "cacowards-2004",
+      "name": "Cacowards 2004",
+      "year": 2004,
+      "entries": [
+        {
+          "title": "Scuba Steve's: Action DooM",
+          "author": "\"Scuba\" Stephen Browning",
+          "id": 12671
+        },
+        {
+          "title": "Community Chest 2",
+          "author": "Various Authors (See below)",
+          "id": 13024
+        },
+        {
+          "title": "The [ZDoom Community Map] Project \"Take 1\"",
+          "author": "& Contributors BioHazard (mapping & credits) (in no special order) Giest118 (mapping & end boss) Xas",
+          "id": 12815
+        },
+        {
+          "title": "RTC-3057: Blue",
+          "author": "—",
+          "id": 12747
+        },
+        {
+          "title": "Deus Vult",
+          "author": "Huy Pham, AKA Converted Doomer",
+          "id": 12597
+        },
+        {
+          "title": "Chosen 1.33",
+          "author": "Mouse",
+          "id": 12363
+        },
+        {
+          "title": "Daedalus: Alien Defense",
+          "author": "TeamTNT",
+          "id": 12291
+        },
+        {
+          "title": "Tremor: Part I - Genesis",
+          "author": "Ross \"zarkyb\" Mathieson",
+          "id": 12782
+        },
+        {
+          "title": "GROVE",
+          "author": "B.P.R.D",
+          "id": 12430
+        },
+        {
+          "title": "Hell Revealed II",
+          "author": "Mattias Berggren (Levels) Ola Bjorling (Sky Graphics) Pedro A. Gomez Blanco (Levels) Jonas Feragen",
+          "id": 12349
+        },
+        {
+          "title": "Hellcore",
+          "author": "Robert Babor (Ship by Devon West)",
+          "id": 12870
+        },
+        {
+          "title": "Massmouthmas",
+          "author": "Cyb (mostly)",
+          "id": 13055
+        },
+        {
+          "title": "Phobos Revisited",
+          "author": "ReX Claussen",
+          "id": 12835
+        },
+        {
+          "title": "Super Sonic DooM",
+          "author": "Stephen Clark (The Ultimate DooMer)",
+          "id": 13056
+        },
+        {
+          "title": "Decade",
+          "author": "Russell Pearson",
+          "id": 12849
+        },
+        {
+          "title": "8 Bits Deathmatch",
+          "author": "G0dCells",
+          "id": 12451
+        },
+        {
+          "title": "Doomworld Forums 3",
+          "author": "Anonymous",
+          "id": 12371
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2005",
+      "name": "Cacowards 2005",
+      "year": 2005,
+      "entries": [
+        {
+          "title": "Altar of Evil",
+          "author": "Dutch Devil",
+          "id": 13700
+        },
+        {
+          "title": "Ultimate Simplicity",
+          "author": "Agent Spork",
+          "id": 15043
+        },
+        {
+          "title": "Scythe 2. Version 2",
+          "author": "Erik Alm",
+          "id": 13600
+        },
+        {
+          "title": "Ni'mRoD - Project Doom",
+          "author": "Team Future",
+          "id": 14015
+        },
+        {
+          "title": "Congestion 1024",
+          "author": "Various mappers",
+          "id": 13958
+        },
+        {
+          "title": "Crimson Canyon",
+          "author": "J S Graham",
+          "id": 13317
+        },
+        {
+          "title": "Kama Sutra",
+          "author": "Adolf \"Gusta\" Vojta, Jakub \"_Method_\" Razak",
+          "id": 13290
+        },
+        {
+          "title": "Suspended in Dusk",
+          "author": "Espi",
+          "id": 13851
+        },
+        {
+          "title": "Temple of Chaos 2 - Warped Reality",
+          "author": "Agent Spork",
+          "id": 13402
+        },
+        {
+          "title": "HeDRoX",
+          "author": "Rodrigo Acevedo",
+          "id": 13458
+        },
+        {
+          "title": "Hi-Tech Hell 2 - Alien Tech",
+          "author": "Simo Malinen",
+          "id": 13603
+        },
+        {
+          "title": "Total Control",
+          "author": "Dutch Devil",
+          "id": 13845
+        },
+        {
+          "title": "Jägermörder 02 Terra Nova",
+          "author": "Derek MacDonald aka Afterglow",
+          "id": 13722
+        },
+        {
+          "title": "Happy Time Circus",
+          "author": "Shitbag",
+          "id": 13488
+        },
+        {
+          "title": "For Whom The Bell Tolls",
+          "author": "didy",
+          "id": 13934
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2006",
+      "name": "Cacowards 2006",
+      "year": 2006,
+      "entries": [
+        {
+          "title": "Phocas Island 2",
+          "author": "Chopkinsca",
+          "id": 14661
+        },
+        {
+          "title": "Newdoom Community Project",
+          "author": "various Doom Community members",
+          "id": 14102
+        },
+        {
+          "title": "Crucified Dreams",
+          "author": "various authors",
+          "id": 14485
+        },
+        {
+          "title": "Dynamite Deathmatch 1.1",
+          "author": "RottKing",
+          "id": 14568
+        },
+        {
+          "title": "Zen Dynamics",
+          "author": "Xaser \"The Conqueror\"",
+          "id": 14669
+        },
+        {
+          "title": "The Singularity Complex I",
+          "author": "Jan Van der Veken",
+          "id": 14090
+        },
+        {
+          "title": "Phobia - The Age",
+          "author": "Kristian \"Kristus\" Käll",
+          "id": 14248
+        },
+        {
+          "title": "Vae Victus 2",
+          "author": "Derek Braun (Dittohead)",
+          "id": 14582
+        },
+        {
+          "title": "Hellcore 2.0",
+          "author": "Devon \"Darkfyre\" West & Robert \"Fusion\" Babor",
+          "id": 14651
+        },
+        {
+          "title": "ic2005",
+          "author": "Ian Cunnings",
+          "id": 14025
+        },
+        {
+          "title": "Operation Overlord",
+          "author": "Enjay",
+          "id": 14095
+        },
+        {
+          "title": "How Not To Be Seen!",
+          "author": "Wills",
+          "id": 14111
+        },
+        {
+          "title": "TurboCharged ARCADE! (Demo Release)",
+          "author": "Xaser \"The Conqueror\"",
+          "id": 14671
+        },
+        {
+          "title": "Impossible: A New Reality",
+          "author": "JK",
+          "id": 14650
+        },
+        {
+          "title": "Oniria",
+          "author": "Aluqah",
+          "id": 14521
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2007",
+      "name": "Cacowards 2007",
+      "year": 2007,
+      "entries": [
+        {
+          "title": "Cheogsh",
+          "author": "Shadowman KoLoBoK[iddqd] (he made one location in the map - his Flat)",
+          "id": 15060
+        },
+        {
+          "title": "Community Chest 3",
+          "author": "Various (see Credits)",
+          "id": 15156
+        },
+        {
+          "title": "Songs of the Damned",
+          "author": "Trevor Primmett",
+          "id": 14710
+        },
+        {
+          "title": "Sine Die",
+          "author": "Didy",
+          "id": 15135
+        },
+        {
+          "title": "Demons of Problematique",
+          "author": "Dennis \"Exl\" Meuwissen",
+          "id": 15048
+        },
+        {
+          "title": "32 in 24 5",
+          "author": "The 32in24 team!",
+          "id": 16807
+        },
+        {
+          "title": "EPIC",
+          "author": "Alexander \"Eternal\" S. (aka Deadall)",
+          "id": 15125
+        },
+        {
+          "title": "Genesis of Descent",
+          "author": "Hobomaster22",
+          "id": 14866
+        },
+        {
+          "title": "The Ultimate Torment & Torture",
+          "author": "Daniel \"Tormentor667\" Gimmer",
+          "id": 15107
+        },
+        {
+          "title": "Wonderful Doom, v.1.3",
+          "author": "Wraith",
+          "id": 16642
+        },
+        {
+          "title": "Knee-Deep in ZDoom",
+          "author": "KDIZD Team (See CREDITS.TXT inside the archive or visit )",
+          "id": 17250
+        },
+        {
+          "title": "The Dying End",
+          "author": "Christopher Lutz",
+          "id": 15016
+        },
+        {
+          "title": "The Outer Darkness",
+          "author": "Varun Abhirama Krishna",
+          "id": 15061
+        },
+        {
+          "title": "It Only Gets Worse",
+          "author": "Wills",
+          "id": 15034
+        },
+        {
+          "title": "Gamarra's story: Part I \"Gamarra sucks\"",
+          "author": "Giulio Galassi",
+          "id": 14573
+        },
+        {
+          "title": "Gamarra's story: Part II \"In the Blue\"",
+          "author": "Giulio Galassi",
+          "id": 14581
+        },
+        {
+          "title": "Gamarra's story: Part III \"I need a wc\"",
+          "author": "Giulio Galassi",
+          "id": 14599
+        },
+        {
+          "title": "Gamarra's story: Part IV \"The nightmare\"",
+          "author": "Giulio Galassi",
+          "id": 14618
+        },
+        {
+          "title": "Gamarra's story: Part V \"In the pc\"",
+          "author": "Giulio Galassi",
+          "id": 14628
+        },
+        {
+          "title": "Gamarra's story: Part VI \"On Phobos\"",
+          "author": "Giulio Galassi",
+          "id": 14657
+        },
+        {
+          "title": "Gamarra's story: Part VII \"Gamarra for president\"",
+          "author": "Giulio Galassi",
+          "id": 14665
+        },
+        {
+          "title": "Gamarra's story: Part VIII \"Questions in front of a mirror\"",
+          "author": "Giulio Galassi",
+          "id": 14687
+        },
+        {
+          "title": "Gamarra's story: Part IX \"Pyramid of problems\"",
+          "author": "Giulio Galassi",
+          "id": 14712
+        },
+        {
+          "title": "Gamarra's story: Part X \"Final show\"",
+          "author": "Giulio Galassi",
+          "id": 14791
+        },
+        {
+          "title": "Kill Gamarra",
+          "author": "Giulio Galassi",
+          "id": 14811
+        },
+        {
+          "title": "Gamarra's soul story: Prologue \"Training camp\"",
+          "author": "Giulio Galassi aka Glassyman",
+          "id": 14842
+        },
+        {
+          "title": "Gamarra's soul story: Mission 1 \"Wills must die!\"",
+          "author": "Giulio Galassi aka Glassyman",
+          "id": 14853
+        },
+        {
+          "title": "Gamarra's soul story: Mission 2 \"The Spammer\"",
+          "author": "Giulio Galassi aka Glassyman",
+          "id": 14966
+        },
+        {
+          "title": "Gamarra's soul story: Mission 3 \"The Drawer\"",
+          "author": "Giulio Galassi aka Glassyman",
+          "id": 14997
+        },
+        {
+          "title": "Gamarra's soul story: Mission 4 \"The Trolls\"",
+          "author": "Giulio Galassi aka Glassyman",
+          "id": 15093
+        },
+        {
+          "title": "Gamarra's soul story: Mission 5 \"Hack into ZDoom.org!\"",
+          "author": "Giulio Galassi aka Glassyman",
+          "id": 15121
+        },
+        {
+          "title": "Gamarra's soul story: Mission 6 \"My killers\"",
+          "author": "Giulio Galassi aka Glassyman",
+          "id": 15152
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2008",
+      "name": "Cacowards 2008",
+      "year": 2008,
+      "entries": [
+        {
+          "title": "Back to Basics",
+          "author": "Espi",
+          "id": 15174
+        },
+        {
+          "title": "Community Is Falling 3",
+          "author": "Samuel Villarreal",
+          "id": 15252
+        },
+        {
+          "title": "32in24 7: Return of the Night of Capture the Flag",
+          "author": "The 32in24 team!",
+          "id": 15397
+        },
+        {
+          "title": "BGPA Missions Liberation",
+          "author": "Nigel \"Enjay\" Rowand",
+          "id": 15457
+        },
+        {
+          "title": "Cold as Hell: Special Edition",
+          "author": "Jon \"JonnyFive\" Washburn",
+          "id": 15496
+        },
+        {
+          "title": "Deus Vult II",
+          "author": "Huy Pham",
+          "id": 15238
+        },
+        {
+          "title": "Gravity",
+          "author": "Alexander \"Eternal\" S. (aka Deadall):",
+          "id": 15467
+        },
+        {
+          "title": "Thunderpeak",
+          "author": "Björn \"Vader\" Ostmann",
+          "id": 15409
+        },
+        {
+          "title": "Escape from Castle Chezcrea",
+          "author": "Paul Hiebert aka Creaphis",
+          "id": 15220
+        },
+        {
+          "title": "Eternal DOOM IV: Return from Oblivion",
+          "author": "TeamTNT",
+          "id": 15193
+        },
+        {
+          "title": "UAC Military Nightmare (updated version)",
+          "author": "Terry (Re-uploaded by the Neo-HC clan)",
+          "id": 17641
+        },
+        {
+          "title": "Diaz: Last Hours of Purity (WW Hits Collection)",
+          "author": "wildweasel",
+          "id": 15465
+        },
+        {
+          "title": "Action Doom 2: Urban Brawl Reloaded",
+          "author": "Stephen Browning (Scuba Steve); Action Doom team",
+          "id": 15430
+        },
+        {
+          "title": "Remain 3",
+          "author": "Alexander \"Eternal\" S. (aka Deadall)",
+          "id": 15426
+        },
+        {
+          "title": "XXXI CyberSky",
+          "author": "Alexander \"Eternal\" S. (aka Deadall)",
+          "id": 15434
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2009",
+      "name": "Cacowards 2009",
+      "year": 2009,
+      "entries": [
+        {
+          "title": "Cheogsh 2",
+          "author": "Shadowman, Guest",
+          "id": 15933
+        },
+        {
+          "title": "NewDoom Community Project II",
+          "author": "Various Authors",
+          "id": 15652
+        },
+        {
+          "title": "Demons of Problematique 2",
+          "author": "Dennis \"Exl\" Meuwissen",
+          "id": 15862
+        },
+        {
+          "title": "Unidoom Deathmatch X",
+          "author": "Clan Unidoom",
+          "id": 15549
+        },
+        {
+          "title": "Legacy Of Suffering - v1.01",
+          "author": "Logan MTM",
+          "id": 15942
+        },
+        {
+          "title": "Whispers of Satan",
+          "author": "Paul Corfiatis and Kristian Aro",
+          "id": 15950
+        },
+        {
+          "title": "Happy Time Circus ][",
+          "author": "Shitbag, aka Ray",
+          "id": 15855
+        },
+        {
+          "title": "Plutonia 2",
+          "author": "Plutonia 2 team",
+          "id": 15550
+        },
+        {
+          "title": "Tribute - This is not the best wad in the world.",
+          "author": "Zalewa",
+          "id": 15603
+        },
+        {
+          "title": "Hell Ground",
+          "author": "Alexander \"Eternal\" S. (aka Deadall)",
+          "id": 15919
+        },
+        {
+          "title": "Mapgame",
+          "author": "rf",
+          "id": 15671
+        },
+        {
+          "title": "Ghouls vs Humans",
+          "author": "Cutmanmike",
+          "id": 15553
+        },
+        {
+          "title": "Killing Adventure",
+          "author": "Ruba",
+          "id": 15846
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2010",
+      "name": "Cacowards 2010",
+      "year": 2010,
+      "entries": [
+        {
+          "title": "Arcadia Demade",
+          "author": "JP LeBreton",
+          "id": 16179
+        },
+        {
+          "title": "Valhalla",
+          "author": "Ed Cripps",
+          "id": 16255
+        },
+        {
+          "title": "Heretic - Curse of D'sparil",
+          "author": "Kristian 'Kristus' Käll Featuring my brother Karl Käll, who made the secret map.",
+          "id": 15999
+        },
+        {
+          "title": "Serpent: Resurrection",
+          "author": "Stephen Clark (The Ultimate DooMer)",
+          "id": 16211
+        },
+        {
+          "title": "Speed of Doom",
+          "author": "Joshy and Darkwave0000",
+          "id": 16040
+        },
+        {
+          "title": "EPIC 2",
+          "author": "Alexander \"Eternal\" S.",
+          "id": 16262
+        },
+        {
+          "title": "Realm of Cheogsh",
+          "author": "Shadowman",
+          "id": 16174
+        },
+        {
+          "title": "Unloved",
+          "author": "Paul Schneider",
+          "id": 16060
+        },
+        {
+          "title": "Temple of the Lizard Men 2",
+          "author": "Alando1 (Alan)",
+          "id": 16274
+        },
+        {
+          "title": "Paranoid",
+          "author": "The Persecution Complex",
+          "id": 16290
+        },
+        {
+          "title": "Stronghold",
+          "author": "Various (see below for a more detailed listing)",
+          "id": 16248
+        },
+        {
+          "title": "TurboCharged ARCADE! - The Sequel Episode!",
+          "author": "Xaser & Jimmy",
+          "id": 16299
+        },
+        {
+          "title": "UAC Ultra (v1.2)",
+          "author": "40oz & Super Jamie",
+          "id": 16038
+        },
+        {
+          "title": "Drip Feed",
+          "author": "IORI",
+          "id": 16084
+        },
+        {
+          "title": "Beyond Revivial",
+          "author": "Fiend",
+          "id": 16273
+        },
+        {
+          "title": "Base Ganymede: Episode 2",
+          "author": "Adam \"Khorus\" Woodmansey",
+          "id": 16256
+        },
+        {
+          "title": "DOOM: Threshold Of Pain",
+          "author": "John Gourley AKA scalliano",
+          "id": 16196
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2011",
+      "name": "Cacowards 2011",
+      "year": 2011,
+      "entries": [
+        {
+          "title": "32in24-11: Occupy Doomworld",
+          "author": "The 32in24 Team!",
+          "id": 16620
+        },
+        {
+          "title": "1994 Tune-up Community Project",
+          "author": "Snarboo",
+          "id": 16561
+        },
+        {
+          "title": "Lunatic",
+          "author": "Paul DeBruyne (skillsaw)",
+          "id": 16551
+        },
+        {
+          "title": "Vanguard",
+          "author": "Paul DeBruyne (skillsaw)",
+          "id": 16463
+        },
+        {
+          "title": "Plutonia: Revisited Community Project",
+          "author": "Various",
+          "id": 16429
+        },
+        {
+          "title": "Double Impact",
+          "author": "RottKing & Ralphis",
+          "id": 16419
+        },
+        {
+          "title": "JENESIS",
+          "author": "James \"Jimmy\" Paddock",
+          "id": 16640
+        },
+        {
+          "title": "Mandrill Ass Project",
+          "author": "Aluqah",
+          "id": 16462
+        },
+        {
+          "title": "Reverie",
+          "author": "Michael Jan Krizik",
+          "id": 16630
+        },
+        {
+          "title": "Icebound",
+          "author": "Christopher Lutz",
+          "id": 16357
+        },
+        {
+          "title": "Khorus' Speedy Shit",
+          "author": "Adam \"Khorus\" Woodmansey",
+          "id": 16639
+        },
+        {
+          "title": "Suitcase of Gor (Formerly D2Redux)",
+          "author": "The Tarnsman of Christmas Past",
+          "id": 18738
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2012",
+      "name": "Cacowards 2012",
+      "year": 2012,
+      "entries": [
+        {
+          "title": "5till L1 Complex",
+          "author": "Lainos",
+          "id": 16861
+        },
+        {
+          "title": "Base Ganymede: Complete",
+          "author": "Adam \"Khorus\" Woodmansey",
+          "id": 16694
+        },
+        {
+          "title": "Community Chest 4",
+          "author": "Various (see Credits)",
+          "id": 16911
+        },
+        {
+          "title": "Doom the Way id Did",
+          "author": "Various",
+          "id": 16721
+        },
+        {
+          "title": "Frozen Time",
+          "author": "Alexander \"Eternal\" S.",
+          "id": 17030
+        },
+        {
+          "title": "Planisphere 2",
+          "author": "Perro Seco",
+          "id": 18746
+        },
+        {
+          "title": "Putrefier",
+          "author": "Ed Cripps",
+          "id": 16965
+        },
+        {
+          "title": "The Eye",
+          "author": "mouldy",
+          "id": 17053
+        },
+        {
+          "title": "Masters of Chaos v 1.1 for Heretic",
+          "author": "Caleb & Doom_Warrior",
+          "id": 16817
+        },
+        {
+          "title": "WhoDunIt: The Art of Deception",
+          "author": "Conflagrated, Theshooter7, TheMisterCat, Peanut, Zeberpal, et al.",
+          "id": 17028
+        },
+        {
+          "title": "Strife: Absolute Order",
+          "author": "Adam \"Khorus\" Woodmansey",
+          "id": 17009
+        },
+        {
+          "title": "Combat Shock 2",
+          "author": "Daniel \"dannebubinga\" Jakobsson",
+          "id": 16966
+        },
+        {
+          "title": "Maps by my 6 Year Old Son",
+          "author": "Dylan Ellis Bourke",
+          "id": 17060
+        },
+        {
+          "title": "Beyond Reality",
+          "author": "Jack101",
+          "id": 16974
+        },
+        {
+          "title": "Coffee Break Episode 1",
+          "author": "Matt Tropiano",
+          "id": 16862
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2013",
+      "name": "Cacowards 2013",
+      "year": 2013,
+      "entries": [
+        {
+          "title": "Back to Saturn X E1: Get Out Of My Stations",
+          "author": "Esselfortium and a lot of wonderful people",
+          "id": 18748
+        },
+        {
+          "title": "ZDoom Community Map Project II",
+          "author": "Various authors",
+          "id": 17682
+        },
+        {
+          "title": "Doom 2 the Way id Did",
+          "author": "Various",
+          "id": 17424
+        },
+        {
+          "title": "Stardate 20X6",
+          "author": "Ribbiks",
+          "id": 17221
+        },
+        {
+          "title": "Fuel Devourer",
+          "author": "C4tnt and Archi",
+          "id": 17347
+        },
+        {
+          "title": "Hellbound",
+          "author": "Zoltán Sófalvi (Z86)",
+          "id": 17259
+        },
+        {
+          "title": "Pirate Doom",
+          "author": "Arch",
+          "id": 17722
+        },
+        {
+          "title": "Soulcrusher",
+          "author": "Alter-zero",
+          "id": 17141
+        },
+        {
+          "title": "Swim With The Whales",
+          "author": "Ribbiks",
+          "id": 17426
+        },
+        {
+          "title": "Unholy Realms",
+          "author": "Brian Knox",
+          "id": 17415
+        },
+        {
+          "title": "kuchitsu",
+          "author": "Memfis",
+          "id": 17055
+        },
+        {
+          "title": "Forsaken Overlook",
+          "author": "Matt Tropiano",
+          "id": 17199
+        },
+        {
+          "title": "Eyedea",
+          "author": "AlexMax",
+          "id": 17305
+        },
+        {
+          "title": "Extreme Weapon Pack",
+          "author": "Doggo120",
+          "id": 17351
+        },
+        {
+          "title": "WOOO",
+          "author": "mrthejoshmon, cannonball, Scypek2, Memfis, Vaporizer, KiiiYiiiKiiiA, Flamen0d, j4rio, obake, walter",
+          "id": 17390
+        },
+        {
+          "title": "Interception",
+          "author": "The Interceptors",
+          "id": 17082
+        },
+        {
+          "title": "Hadephobia",
+          "author": "Team Progfic (Various)",
+          "id": 17105
+        },
+        {
+          "title": "High/Low 5",
+          "author": "Chris Hansen",
+          "id": 17281
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2014",
+      "name": "Cacowards 2014",
+      "year": 2014,
+      "entries": [
+        {
+          "title": "Back to Saturn X E2: Tower in the Fountain of Sparks",
+          "author": "Esselfortium and the Back to Saturn X team",
+          "id": 19681
+        },
+        {
+          "title": "Monster Hunter Ltd (Part I)",
+          "author": "Didy",
+          "id": 17601
+        },
+        {
+          "title": "Monster Hunter Ltd (Part II)",
+          "author": "Didy",
+          "id": 17625
+        },
+        {
+          "title": "32in24-13: A Thanksgiving without Burgers",
+          "author": "The 32in24 Team!",
+          "id": 17412
+        },
+        {
+          "title": "Rage CTF",
+          "author": "Mechanix Union",
+          "id": 17914
+        },
+        {
+          "title": "Bloody steel",
+          "author": "Big Memka",
+          "id": 17849
+        },
+        {
+          "title": "Doom 2 In Name Only",
+          "author": "Various, see below",
+          "id": 17714
+        },
+        {
+          "title": "Mayan Mishap",
+          "author": "Tango",
+          "id": 19225
+        },
+        {
+          "title": "Going Down",
+          "author": "mouldy",
+          "id": 17917
+        },
+        {
+          "title": "Resurgence (final version)",
+          "author": "Josh Sealy with Guest Mapper Darkwave0000",
+          "id": 17868
+        },
+        {
+          "title": "Thy Flesh - Turned into a draft-excluder",
+          "author": "Matt \"cannonball\" Powell",
+          "id": 17915
+        },
+        {
+          "title": "Reconstruction/Decomposition",
+          "author": "Da Werecat",
+          "id": 18079
+        },
+        {
+          "title": "Plasmaplant",
+          "author": "Sverre Kvernmo (aka Soundblock, aka Cranium)",
+          "id": 18174
+        },
+        {
+          "title": "Shadows of Chronos",
+          "author": "Samuel Villarreal",
+          "id": 17717
+        },
+        {
+          "title": "Brutalist Doom",
+          "author": "1337 Doomer",
+          "id": 17826
+        },
+        {
+          "title": "B/\\|_||-|/\\|_|S",
+          "author": "Didy",
+          "id": 17954
+        },
+        {
+          "title": "MAYhem 2048 AKA MAYhem2014",
+          "author": "A buncha schmucks",
+          "id": 17943
+        },
+        {
+          "title": "Whitemare 2",
+          "author": "Russian Doom Community (see below)",
+          "id": 17531
+        },
+        {
+          "title": "You Dig v1.7",
+          "author": "Tuxlar",
+          "id": 17768
+        },
+        {
+          "title": "The Wailing Horde",
+          "author": "Chris Hansen",
+          "id": 17631
+        },
+        {
+          "title": "WOOO 2",
+          "author": "Various",
+          "id": 17852
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2015",
+      "name": "Cacowards 2015",
+      "year": 2015,
+      "entries": [
+        {
+          "title": "The Gateway Experiments Episode 5: Prime Directive",
+          "author": "Ethan Watson aka GooberMan",
+          "id": 18126
+        },
+        {
+          "title": "Valiant",
+          "author": "Paul \"skillsaw\" DeBruyne",
+          "id": 18049
+        },
+        {
+          "title": "Doomed Space Wars",
+          "author": "Paul Corfiatis",
+          "id": 18197
+        },
+        {
+          "title": "Sunlust",
+          "author": "Ribbiks & Dannebubinga",
+          "id": 18168
+        },
+        {
+          "title": "Skulldash (Version 1.0)",
+          "author": "Joshua 'Dragonfly' O'Sullivan",
+          "id": 18249
+        },
+        {
+          "title": "HocusDoom",
+          "author": "Ravage",
+          "id": 19493
+        },
+        {
+          "title": "Return to Hadron",
+          "author": "Matt \"cannonball\" Powell",
+          "id": 18117
+        },
+        {
+          "title": "Erkattäññe: 11 maps, 2 flavors.",
+          "author": "Nicolas Monti",
+          "id": 18192
+        },
+        {
+          "title": "Swift Death",
+          "author": "franckFRAG (guest mappers JCD & Memfis)",
+          "id": 18265
+        },
+        {
+          "title": "Breach",
+          "author": "Viggles",
+          "id": 18968
+        },
+        {
+          "title": "50 Shades of Graytall",
+          "author": "Various",
+          "id": 18205
+        },
+        {
+          "title": "Sheer Poison",
+          "author": "Zan-zan-zawa-veia",
+          "id": 18301
+        },
+        {
+          "title": "dead.wire",
+          "author": "Xaser Acheron",
+          "id": 19266
+        },
+        {
+          "title": "Don't Be A Bitch Remastered",
+          "author": "Argentum, Combinebobnt, Decay, Dusk, Grymmoire, HeavenWraith, Ivan, Jdagenet, Keo, Mobius, Razgriz",
+          "id": 18189
+        },
+        {
+          "title": "InstaDoom WAD Of The Year Edition",
+          "author": "Linguica",
+          "id": 18292
+        },
+        {
+          "title": "Crumpets",
+          "author": "Ribbiks",
+          "id": 18069
+        },
+        {
+          "title": "Pinnacle of Darkness",
+          "author": "Hobomaster22",
+          "id": 18080
+        },
+        {
+          "title": "Ol' No Name",
+          "author": "Octavarium",
+          "id": 18805
+        },
+        {
+          "title": "32in24-14: How the Hamburglar Stole Christmas",
+          "author": "The 32in24 Team!",
+          "id": 17969
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2016",
+      "name": "Cacowards 2016",
+      "year": 2016,
+      "entries": [
+        {
+          "title": "Doom the Way id Did - The Lost Episodes",
+          "author": "Various",
+          "id": 18385
+        },
+        {
+          "title": "Tech Gone Bad",
+          "author": "John Romero",
+          "id": 18328
+        },
+        {
+          "title": "Ancient Aliens",
+          "author": "Paul \"skillsaw\" DeBruyne",
+          "id": 18505
+        },
+        {
+          "title": "Japanese Community Project",
+          "author": "Various",
+          "id": 18503
+        },
+        {
+          "title": "Comatose",
+          "author": "Lainos",
+          "id": 18331
+        },
+        {
+          "title": "THT: Threnody",
+          "author": "Various (see credits below)",
+          "id": 18515
+        },
+        {
+          "title": "Alpha Accident: Terra Nova",
+          "author": "Wraith777",
+          "id": 18547
+        },
+        {
+          "title": "Mutiny (A Doomworld Community Project)",
+          "author": "Various (maplist below)",
+          "id": 18564
+        },
+        {
+          "title": "Absolutely Killed",
+          "author": "Ryath/scwiba",
+          "id": 18491
+        },
+        {
+          "title": "Elf Gets Pissed 1.1",
+          "author": "RottKing",
+          "id": 18363
+        },
+        {
+          "title": "Miasma",
+          "author": "Thomas \"tourniquet\" Seifert",
+          "id": 18665
+        },
+        {
+          "title": "Aeon Deathmatch",
+          "author": "Argentum, Combinebobnt, Decay, Dranzer, Dynamo, Grymmoire, HeavenWraith, IvanDobrovski, Jdagenet, Ra",
+          "id": 18656
+        },
+        {
+          "title": "32in24-16: DOOT CTF",
+          "author": "The 32in24 Team!",
+          "id": 18910
+        },
+        {
+          "title": "Luducrium",
+          "author": "antares031",
+          "id": 18294
+        },
+        {
+          "title": "Warphouse",
+          "author": "Ed C.",
+          "id": 18622
+        },
+        {
+          "title": "Bloodstain",
+          "author": "Pavel 'Pipicz' Tvrzník",
+          "id": 18315
+        },
+        {
+          "title": "ECHELON",
+          "author": "Sverre Andre Kvernmo",
+          "id": 18589
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2017",
+      "name": "Cacowards 2017",
+      "year": 2017,
+      "entries": [
+        {
+          "title": "Legacy of Heroes",
+          "author": "Gaspe",
+          "id": 18615
+        },
+        {
+          "title": "No End in Sight",
+          "author": "Emil \"NaturalTvventy\" Brundage Xaser Acheron Chris Lutz",
+          "id": 18645
+        },
+        {
+          "title": "Brigandine",
+          "author": "Viggles",
+          "id": 21431
+        },
+        {
+          "title": "Hexen - Curse of the lost gods",
+          "author": "Kristian 'Kristus' Käll",
+          "id": 18816
+        },
+        {
+          "title": "DOOM II: Hellscape",
+          "author": "Chris Lutz of The Chaos Crew",
+          "id": 18728
+        },
+        {
+          "title": "Dark Tide",
+          "author": "Chris Lutz of The Chaos Crew",
+          "id": 18927
+        },
+        {
+          "title": "Counterattack",
+          "author": "Brett \"Mechadon\" Harrell",
+          "id": 18726
+        },
+        {
+          "title": "Saturnine Chapel (MNENMA 0)",
+          "author": "dobu gabu maru",
+          "id": 18697
+        },
+        {
+          "title": "Stardate 20x7",
+          "author": "Ribbiks",
+          "id": 18807
+        },
+        {
+          "title": "Shadows of The Nightmare Realm",
+          "author": "Alexa \"YukiRaven\" Jones-Gonzales",
+          "id": 18808
+        },
+        {
+          "title": "TNT: Revilution",
+          "author": "Various, see below.",
+          "id": 18810
+        },
+        {
+          "title": "Water Spirit",
+          "author": "Manbou(burabojunior)",
+          "id": 18724
+        },
+        {
+          "title": "Return to Hadron Episode 2 - The Collider's new clothes",
+          "author": "Matt \"cannonball\" Powell",
+          "id": 18652
+        },
+        {
+          "title": "lilith.pk3",
+          "author": "anotak",
+          "id": 18866
+        },
+        {
+          "title": "Pyrrhic",
+          "author": "hobomaster22",
+          "id": 18929
+        },
+        {
+          "title": "Progressive Duel 2",
+          "author": "Decay, Dranzer, Ivan(Avernus), Razgriz(Strangle), Ru5tK1ng",
+          "id": 19023
+        },
+        {
+          "title": "The Given",
+          "author": "dobu gabu maru",
+          "id": 19013
+        },
+        {
+          "title": "Disjunction",
+          "author": "floatRand",
+          "id": 18729
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2018",
+      "name": "Cacowards 2018",
+      "year": 2018,
+      "entries": [
+        {
+          "title": "REKKR",
+          "author": "Revae",
+          "id": 19185
+        },
+        {
+          "title": "UAC Invasion: The Supply Depot",
+          "author": "DooMknight",
+          "id": 19188
+        },
+        {
+          "title": "DARK UNIVERSE-part 1",
+          "author": "Paul Dechene (PAYLOAD4367)",
+          "id": 19060
+        },
+        {
+          "title": "Preacher",
+          "author": "Darch",
+          "id": 19249
+        },
+        {
+          "title": "Maskim Xul",
+          "author": "Obsidian",
+          "id": 19061
+        },
+        {
+          "title": "Struggle - Antaresian Legacy",
+          "author": "antares031",
+          "id": 19179
+        },
+        {
+          "title": "Exomoon Megawad",
+          "author": "Deadwing",
+          "id": 19234
+        },
+        {
+          "title": "Man on the Moon - 2021 edition",
+          "author": "Yugiboy85",
+          "id": 19238
+        },
+        {
+          "title": "Umbra of Fate",
+          "author": "Alexa \"YukiRaven\" Jones-Gonzales",
+          "id": 19083
+        },
+        {
+          "title": "Port Glacia",
+          "author": "James Collins",
+          "id": 19070
+        },
+        {
+          "title": "Demonastery",
+          "author": "Nootrac4571",
+          "id": 19212
+        },
+        {
+          "title": "Doom 404",
+          "author": "Adam Windsor / Capellan",
+          "id": 19248
+        },
+        {
+          "title": "Cryogenics",
+          "author": "Bemused",
+          "id": 18938
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2019",
+      "name": "Cacowards 2019",
+      "year": 2019,
+      "entries": [
+        {
+          "title": "Lunar Catastrophe",
+          "author": "Sam McNallen/Miss Bubbles & Derek Pierson/Count651",
+          "id": 19386
+        },
+        {
+          "title": "Eviternity (Final version)",
+          "author": "Dragonfly et al",
+          "id": 19304
+        },
+        {
+          "title": "The Wayfarer",
+          "author": "Not Jabba",
+          "id": 19382
+        },
+        {
+          "title": "Verdant Citadel",
+          "author": "Dennis \"Exl\" Meuwissen",
+          "id": 19364
+        },
+        {
+          "title": "SIGIL",
+          "author": "John Romero",
+          "id": 19369
+        },
+        {
+          "title": "Lost civilization",
+          "author": "Jaakko \"Jaska\" Impola [JOI in maps]",
+          "id": 19517
+        },
+        {
+          "title": "Hell-Forged",
+          "author": "Eric Ou (Amuscaria)",
+          "id": 19453
+        },
+        {
+          "title": "HocusDoom",
+          "author": "Ravage",
+          "id": 19493
+        },
+        {
+          "title": "Shotgun Symphony",
+          "author": "Steve Duff aka Steve D",
+          "id": 19278
+        },
+        {
+          "title": "Remnant",
+          "author": "Aurelius",
+          "id": 19459
+        },
+        {
+          "title": "32in24-17: 3 Flags 3 Furious",
+          "author": "The 32in24 Team!",
+          "id": 19334
+        },
+        {
+          "title": "Infraworld - The Hatehammer",
+          "author": "StormCatcher.77",
+          "id": 19580
+        },
+        {
+          "title": "Darkest Room",
+          "author": "Paolo M. aka Paul977",
+          "id": 19409
+        },
+        {
+          "title": "Alienated",
+          "author": "Michal ''Lorenzo'' Kurowski",
+          "id": 19487
+        },
+        {
+          "title": "Entropy",
+          "author": "Nirvana",
+          "id": 19353
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2020",
+      "name": "Cacowards 2020",
+      "year": 2020,
+      "entries": [
+        {
+          "title": "Doom II: 25 Years on Earth (One Year Late Edition)",
+          "author": "James \"Phobus\" Cresswell",
+          "id": 19710
+        },
+        {
+          "title": "Antaresian Reliquary",
+          "author": "antares031",
+          "id": 19641
+        },
+        {
+          "title": "180 Minutes Pour Vivre",
+          "author": "The French Doom Community & friends",
+          "id": 19736
+        },
+        {
+          "title": "Intergalactic Xenology v1.1",
+          "author": "Dreadopp and Lord_Z",
+          "id": 19603
+        },
+        {
+          "title": "Return to Hadron E3 - Slayers Swansong",
+          "author": "Matthew (Cannonball) Powell",
+          "id": 19695
+        },
+        {
+          "title": "Three's A Crowd (v1.2.2)",
+          "author": "Scypek2",
+          "id": 19711
+        },
+        {
+          "title": "Mutabor",
+          "author": "Thomas \"tourniquet\" Seifert",
+          "id": 19582
+        },
+        {
+          "title": "Running Late 2",
+          "author": "A2Rob",
+          "id": 19559
+        },
+        {
+          "title": "Tartarus",
+          "author": "RonnieJamesDiner",
+          "id": 19544
+        },
+        {
+          "title": "Technicolor Antichrist Box",
+          "author": "Major Arlene",
+          "id": 19637
+        },
+        {
+          "title": "Rowdy Rudy II: POWERTRIP! 20 Vanilla Maps",
+          "author": "Doomkid & Co",
+          "id": 19737
+        },
+        {
+          "title": "Criticality",
+          "author": "Alex Scott",
+          "id": 19973
+        },
+        {
+          "title": "Syringe",
+          "author": "Pavera, Tarnsman, Marcaek, & Xaser (...PTMX?)",
+          "id": 20020
+        },
+        {
+          "title": "Abandon",
+          "author": "Bemused Benjogami Scotty",
+          "id": 20701
+        },
+        {
+          "title": "DoomWare V1.00",
+          "author": "Buu342",
+          "id": 19994
+        },
+        {
+          "title": "Gateway to Shangri-La",
+          "author": "Willy W.",
+          "id": 19703
+        },
+        {
+          "title": "NEGATIVE ONE: Beyond The Experiment",
+          "author": "The Doomworld Forums (See CREDITS.TXT)",
+          "id": 20247
+        },
+        {
+          "title": "Akeldama",
+          "author": "Various",
+          "id": 19627
+        },
+        {
+          "title": "NOVA III",
+          "author": "Nova 3 Team",
+          "id": 19567
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2021",
+      "name": "Cacowards 2021",
+      "year": 2021,
+      "entries": [
+        {
+          "title": "Arceon",
+          "author": "DMPhobos",
+          "id": 20053
+        },
+        {
+          "title": "Boaty McBoatwad",
+          "author": "A buncha drunken sailors",
+          "id": 19778
+        },
+        {
+          "title": "Bourgeois Megawad",
+          "author": "Decay, Doomkid, Razgriz",
+          "id": 19852
+        },
+        {
+          "title": "Cydonia",
+          "author": "Scotty & AD_79",
+          "id": 20142
+        },
+        {
+          "title": "Doom 2 In Spain Only",
+          "author": "AD-79, Alfonzo, Breezeep, Esselfortium, Jimmy, Tarnsman",
+          "id": 20031
+        },
+        {
+          "title": "AUGER;ZENITH",
+          "author": "Doomer Boards Community",
+          "id": 19987
+        },
+        {
+          "title": "Down the Drain",
+          "author": "Benjogami",
+          "id": 20102
+        },
+        {
+          "title": "Intergalactic Xenology 2",
+          "author": "Dreadopp and Lord_Z",
+          "id": 19932
+        },
+        {
+          "title": "The Event Horizon",
+          "author": "Killer5",
+          "id": 19920
+        },
+        {
+          "title": "Fractured Worlds",
+          "author": "Nirvana",
+          "id": 20097
+        },
+        {
+          "title": "Heartland",
+          "author": "Paul \"skillsaw\" DeBruyne",
+          "id": 19867
+        },
+        {
+          "title": "Infraworld - Coma Moonlight",
+          "author": "StormCatcher.77",
+          "id": 19909
+        },
+        {
+          "title": "Judgment",
+          "author": "Rayziik",
+          "id": 20134
+        },
+        {
+          "title": "Literalism",
+          "author": "Various",
+          "id": 20722
+        },
+        {
+          "title": "RAY MOHAWK 2: Ray Wreaks Havoc! 20 Vanilla Maps (v1.4 OMEGA FIX)",
+          "author": "Doomkid & Co.",
+          "id": 20113
+        },
+        {
+          "title": "Micro-Slaughter Community Project",
+          "author": "Bauul",
+          "id": 19892
+        },
+        {
+          "title": "Nameless",
+          "author": "Jimmy",
+          "id": 20237
+        },
+        {
+          "title": "NoReason's Speedmaps 3",
+          "author": "NoReason",
+          "id": 20076
+        },
+        {
+          "title": "Perpetual Powers",
+          "author": "Michal ''Lorenzo'' Kurowski",
+          "id": 20034
+        },
+        {
+          "title": "Sucker Punch 2",
+          "author": "Andy \"Rook\" Johnson",
+          "id": 19995
+        },
+        {
+          "title": "Skulltiverse (version 1.2.3)",
+          "author": "ViolentBeetle et al",
+          "id": 20001
+        },
+        {
+          "title": "Sold Soul",
+          "author": "Fryuko",
+          "id": 20041
+        },
+        {
+          "title": "Deadly Standards 3",
+          "author": "Various: See the text at the bottom for more info.",
+          "id": 19996
+        },
+        {
+          "title": "Tetraptykon",
+          "author": "Demonologist",
+          "id": 19918
+        },
+        {
+          "title": "Unhallowed",
+          "author": "Cyano Blugron",
+          "id": 21978
+        },
+        {
+          "title": "Uprising",
+          "author": "Cheesewheel",
+          "id": 20219
+        },
+        {
+          "title": "Atmospheric Extinction",
+          "author": "Kevin \"Velvetic\" Martins",
+          "id": 20042
+        },
+        {
+          "title": "Zone 400",
+          "author": "Paul Corfiatis (Pcorf)",
+          "id": 19981
+        },
+        {
+          "title": "Architek",
+          "author": "Romsu89",
+          "id": 19868
+        },
+        {
+          "title": "TPH 12.3: Part 1A - The Prequel to Part B Galaxy's Brink!! The Super Incredible Bulgarian Necromance",
+          "author": "Tarnsman and Johnathan Grigsbane V of Antigua",
+          "id": 20204
+        },
+        {
+          "title": "Haste",
+          "author": "Insane_Gazebo Scotty",
+          "id": 20141
+        },
+        {
+          "title": "1000 Lines 3 - Community Project Version 1a",
+          "author": "Liberation and others",
+          "id": 21319
+        },
+        {
+          "title": "The UnMaking",
+          "author": "scwiba",
+          "id": 20337
+        },
+        {
+          "title": "Arrival",
+          "author": "Walker \"Pavera\" Wright & Brayden \"AD_79\" Hart",
+          "id": 20460
+        },
+        {
+          "title": "URE2020: Unexpected Retro Experience",
+          "author": "Zylinderkatze",
+          "id": 19884
+        },
+        {
+          "title": "The Long Trek Back Home v. 1.1",
+          "author": "hervoheebo",
+          "id": 20048
+        },
+        {
+          "title": "Dungeon Synths",
+          "author": "The DBK",
+          "id": 21064
+        },
+        {
+          "title": "Dereliction Derby",
+          "author": "PinkKittyRose",
+          "id": 20366
+        },
+        {
+          "title": "Testing Pool",
+          "author": "Zan-zan-zawa-veia",
+          "id": 19901
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2022",
+      "name": "Cacowards 2022",
+      "year": 2022,
+      "entries": [
+        {
+          "title": "Knee-Deep in KDiZD",
+          "author": "Esselfortium & KDiKDiZD team",
+          "id": 20675
+        },
+        {
+          "title": "PUSSIX Mapping at Warpspeed",
+          "author": "Various, compiled by BluePineapple72",
+          "id": 20661
+        },
+        {
+          "title": "The Magenta Spire",
+          "author": "Cole Bryden \"thelamp\"",
+          "id": 20518
+        },
+        {
+          "title": "Ozonia",
+          "author": "Deadwing",
+          "id": 20495
+        },
+        {
+          "title": "Dust Devil",
+          "author": "Captain Toenail",
+          "id": 20211
+        },
+        {
+          "title": "Don't Turn Your Back On The City",
+          "author": "Suzanne Will ('Trashbang')",
+          "id": 20114
+        },
+        {
+          "title": "The 10x10 Project",
+          "author": "lunchlunch",
+          "id": 20322
+        },
+        {
+          "title": "Overboard",
+          "author": "mouldy",
+          "id": 20431
+        },
+        {
+          "title": "The Hordes of Odamex",
+          "author": "Xenaero and others",
+          "id": 20516
+        },
+        {
+          "title": "Bellatrix Tales of Orionis",
+          "author": "franckFRAG",
+          "id": 20489
+        },
+        {
+          "title": "Solar Struggle",
+          "author": "Community project, led by ViolentBeetle",
+          "id": 20344
+        },
+        {
+          "title": "Altars of Madness",
+          "author": "myolden",
+          "id": 20345
+        },
+        {
+          "title": "Capybara",
+          "author": "Various (See in capybara_info.txt)",
+          "id": 20430
+        },
+        {
+          "title": "Pagodia",
+          "author": "Aurelius, Bobby, Egg Boy, Juza, Skronkidonk, T.WILL, ZeMystic",
+          "id": 20293
+        },
+        {
+          "title": "Anomaly Report",
+          "author": "Michael Jan Krizik (valkiriforce)",
+          "id": 20276
+        },
+        {
+          "title": "2022 A Doom Odyssey",
+          "author": "2002ado team",
+          "id": 20486
+        },
+        {
+          "title": "Shallow World E1",
+          "author": "Peter \"Shawny\" Blacha",
+          "id": 20269
+        },
+        {
+          "title": "Declaring New Apocalypse",
+          "author": "Kan3",
+          "id": 20314
+        },
+        {
+          "title": "Dance on the Water",
+          "author": "El Inferno",
+          "id": 20327
+        },
+        {
+          "title": "Occula",
+          "author": "bemused & tourniquet",
+          "id": 21662
+        },
+        {
+          "title": "Atonement",
+          "author": "Moustachio",
+          "id": 20527
+        },
+        {
+          "title": "Infection",
+          "author": "Exl",
+          "id": 20244
+        },
+        {
+          "title": "POOGERS",
+          "author": "Colossus, deathz0r, Meowgi, 4shockblast, AdamTheSlave, akolai, arto91, Astro X, Cassis, decino, Doom",
+          "id": 20303
+        },
+        {
+          "title": "Pocket Slaughter",
+          "author": "SCF",
+          "id": 20567
+        },
+        {
+          "title": "Nostalgia",
+          "author": "myolden",
+          "id": 20406
+        },
+        {
+          "title": "Nensha",
+          "author": "RonnieJamesDiner",
+          "id": 20363
+        },
+        {
+          "title": "Sign of Torment",
+          "author": "Kain D.",
+          "id": 20118
+        },
+        {
+          "title": "Wretched Flesh",
+          "author": "HALFCOOL",
+          "id": 20353
+        },
+        {
+          "title": "Plutonia Revisited Community Project 2",
+          "author": "\"Joshy\" Sealy et al.",
+          "id": 20404
+        },
+        {
+          "title": "Hydrosphere",
+          "author": "Brian \"Bri\" Irving",
+          "id": 20281
+        },
+        {
+          "title": "Caffeine Injection!",
+          "author": "Misty",
+          "id": 20416
+        },
+        {
+          "title": "Corrupted Cistern",
+          "author": "Chris Lutz of The Chaos Crew",
+          "id": 20236
+        },
+        {
+          "title": "Azazel's Second Descent Beta",
+          "author": "Bloodbath Giraffe",
+          "id": 20425
+        },
+        {
+          "title": "100 Line Massacre",
+          "author": "NinjaDelphox and Arsinikk",
+          "id": 20253
+        },
+        {
+          "title": "The Box of a Thousand Demons",
+          "author": "Thelokk",
+          "id": 20863
+        },
+        {
+          "title": "Irkalla",
+          "author": "Stormwalker, Peerdolius, Phobus, SuperCupcakeTactics",
+          "id": 20277
+        },
+        {
+          "title": "Jamal Jones Trilogy",
+          "author": "Doomkid & Co, finalized by Mark Bloom & Cammy",
+          "id": 21670
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2023",
+      "name": "Cacowards 2023",
+      "year": 2023,
+      "entries": [
+        {
+          "title": "Heretic: Quest for the Crystal Skulls",
+          "author": "Captain Toenail",
+          "id": 19590
+        },
+        {
+          "title": "1x1",
+          "author": "brendondle, raddicted, SoulRunner, msx2plus, besus, Ravendesk, Rayziik, MasterMedi, Maribo, RedBoule",
+          "id": 20879
+        },
+        {
+          "title": "BOOMER: Beyond Vanilla (v0.08.03)",
+          "author": "Fernito",
+          "id": 20662
+        },
+        {
+          "title": "Corruption",
+          "author": "NinjaDelphox, EvilNeck, Arsinikk",
+          "id": 20790
+        },
+        {
+          "title": "Glaive 3",
+          "author": "EANB",
+          "id": 20717
+        },
+        {
+          "title": "Jaded",
+          "author": "lunchlunch",
+          "id": 20931
+        },
+        {
+          "title": "Hexen: Veil of Darkness",
+          "author": "Captain Toenail",
+          "id": 20928
+        },
+        {
+          "title": "Tetanus",
+          "author": "AD_79, Bobby (lolmcswagger), Egg Boy, myolden, Skronkidonk, T.Will, uber, Yugiboy85, ZeMystic",
+          "id": 20836
+        },
+        {
+          "title": "El Viaje de Diciembre",
+          "author": "Cacodemon187 and Eye del Cul",
+          "id": 20809
+        },
+        {
+          "title": "The Ultimate Doom \"In Name Only\"",
+          "author": "Cannonball, dobu gabu maru, and the UDINO team",
+          "id": 20953
+        },
+        {
+          "title": "Head Trauma",
+          "author": "AshtralFiend",
+          "id": 20938
+        },
+        {
+          "title": "Pina Colada",
+          "author": "myolden, Weird Sandwich, Death Bear, Shawny, ViolentBeetle, Peccatum Mihzamiz, LordEntr0py, Steve88",
+          "id": 20917
+        },
+        {
+          "title": "Quoth the Raven",
+          "author": "Various, Led by Death Bear and Egregor",
+          "id": 20936
+        },
+        {
+          "title": "The Settlements",
+          "author": "dashlet",
+          "id": 20807
+        },
+        {
+          "title": "What Lies Beneath",
+          "author": "ViolentBeetle, Muumi, LordEntr0py, Pegleg, DFF, WeirdSandwich, Dac, myolden and Shawny",
+          "id": 20787
+        },
+        {
+          "title": "Solve Et Coagula",
+          "author": "Nicolas Monti",
+          "id": 20865
+        },
+        {
+          "title": "Sepia",
+          "author": "Petyan",
+          "id": 20690
+        },
+        {
+          "title": "Machete",
+          "author": "A2Rob",
+          "id": 20612
+        },
+        {
+          "title": "The Diseases, and Casualties this year being 1632",
+          "author": "Various, compiled by Dieting Hippo",
+          "id": 20587
+        },
+        {
+          "title": "Abscission",
+          "author": "Snaxalotl \"Kyra\"",
+          "id": 20754
+        },
+        {
+          "title": "Austrian Avian Association",
+          "author": "MundyC",
+          "id": 21128
+        },
+        {
+          "title": "Shrine of the Silver Cyberprimate",
+          "author": "The DBK",
+          "id": 21263
+        },
+        {
+          "title": "Vesper Community Deathmatch",
+          "author": "Doom Central Community.",
+          "id": 20835
+        },
+        {
+          "title": "GOODWAD",
+          "author": "msx2plus",
+          "id": 20699
+        },
+        {
+          "title": "Hardfest 2",
+          "author": "Various",
+          "id": 21092
+        },
+        {
+          "title": "TNT 2: Devilution",
+          "author": "Many. See the Credits section below",
+          "id": 21842
+        },
+        {
+          "title": "FLESHARMONIC",
+          "author": "Jambon, Datacore, Nixx, Roofi, Duskolos, Alephany",
+          "id": 21006
+        },
+        {
+          "title": "Doomed: By the Hour",
+          "author": "finnks13 & Yumheart",
+          "id": 20817
+        },
+        {
+          "title": "Fallen Leaves",
+          "author": "Brian \"Bri\" Irving",
+          "id": 20561
+        },
+        {
+          "title": "Nostalgia 2",
+          "author": "myolden",
+          "id": 20901
+        },
+        {
+          "title": "Junkfood",
+          "author": "Meowgi (Lead) 4shockblast, A1s, Arbys550, Billa, BiZ, brendondle, cassis, Colossus, Dan, dashiefrick",
+          "id": 20577
+        },
+        {
+          "title": "Junkfood 2: Summertime Slotter",
+          "author": "Meowgi (Lead) 4shockblast, AltimaMantoid, Amnesia Silence, Arbys550, Argent Agent, Besus, Billa, Bre",
+          "id": 20834
+        },
+        {
+          "title": "Alcazar",
+          "author": "General Roasterock, Ravendesk, Jizzwardo",
+          "id": 20985
+        },
+        {
+          "title": "Deep Breath",
+          "author": "EduardoAndFriends",
+          "id": 20816
+        },
+        {
+          "title": "Mudman",
+          "author": "Eater29",
+          "id": 20852
+        },
+        {
+          "title": "Deadliest Dem(o(li)ti)on",
+          "author": "Scypek2",
+          "id": 20663
+        },
+        {
+          "title": "Break//Point//",
+          "author": "Major Arlene (lead), Jazzmaster, Guardsoul, Remmirath, Velvetic",
+          "id": 20591
+        },
+        {
+          "title": "The Lost Magic",
+          "author": "Vortale",
+          "id": 20553
+        },
+        {
+          "title": "I CANT GIVE YOU ANY THING",
+          "author": "Maribo and friends",
+          "id": 20860
+        },
+        {
+          "title": "Uroboros",
+          "author": "Ravendesk",
+          "id": 20586
+        },
+        {
+          "title": "DIY",
+          "author": "Community Project",
+          "id": 20468
+        },
+        {
+          "title": "Vignettes of Deathmatch",
+          "author": "EmZee712",
+          "id": 20614
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2024",
+      "name": "Cacowards 2024",
+      "year": 2024,
+      "entries": [
+        {
+          "title": "Doom 2 In City Only",
+          "author": "myolden et al.",
+          "id": 21176
+        },
+        {
+          "title": "Sleepwalking",
+          "author": "Ravendesk",
+          "id": 21437
+        },
+        {
+          "title": "Pirate Doom II",
+          "author": "Darch",
+          "id": 21459
+        },
+        {
+          "title": "Simulacrum",
+          "author": "muumi and myolden",
+          "id": 21230
+        },
+        {
+          "title": "Squenched Avacausage",
+          "author": "nova++ (or just nova)",
+          "id": 21714
+        },
+        {
+          "title": "House of Dead Skin",
+          "author": "ivymagnapinna",
+          "id": 21429
+        },
+        {
+          "title": "Nostalgic Entropy",
+          "author": "AshtralFiend",
+          "id": 21511
+        },
+        {
+          "title": "Necromantic Thirst",
+          "author": "The French Doom Community & friends",
+          "id": 21828
+        },
+        {
+          "title": "Liminal Doom 2",
+          "author": "dashlet",
+          "id": 21233
+        },
+        {
+          "title": "Portraits of Doom by Peccatum Mihzamiz",
+          "author": "Peccatum Mihzamiz",
+          "id": 21583
+        },
+        {
+          "title": "The Brotherhood of Ruin 2024: Element Temple Complex",
+          "author": "Kristian Aro",
+          "id": 22175
+        },
+        {
+          "title": "BITTER DREAM",
+          "author": "LVENdead",
+          "id": 21517
+        },
+        {
+          "title": "OSTERITY",
+          "author": "Big Ol' Billy",
+          "id": 21702
+        },
+        {
+          "title": "Eviternity II",
+          "author": "Dragonfly et al",
+          "id": 21436
+        },
+        {
+          "title": "Formless Mother",
+          "author": "Treehouseminis",
+          "id": 21407
+        },
+        {
+          "title": "Forsaken Compound",
+          "author": "Ivymagnapinna",
+          "id": 21162
+        },
+        {
+          "title": "Curse of Blood",
+          "author": "Mattias Johansson (waverider) and Michael Jan Krizik (valkiriforce). See cobinfo.txt for author info",
+          "id": 22180
+        },
+        {
+          "title": "Grand Canyon",
+          "author": "Roofi",
+          "id": 21088
+        },
+        {
+          "title": "Firefly",
+          "author": "eater29",
+          "id": 21426
+        },
+        {
+          "title": "Oops... All-Ghosts!",
+          "author": "grapes",
+          "id": 21409
+        },
+        {
+          "title": "Vogel im Käfig",
+          "author": "Shiroi Akuma aka Slavius [B0S]",
+          "id": 21356
+        },
+        {
+          "title": "TNT:Overcharged (1.2.666)",
+          "author": "Veemon",
+          "id": 19951
+        },
+        {
+          "title": "You Do Voodoo",
+          "author": "Alex \"Grimosaur\" Howe",
+          "id": 20959
+        },
+        {
+          "title": "Extra Beany Canned Doom",
+          "author": "Stupid Bunny",
+          "id": 21192
+        },
+        {
+          "title": "Spectrum Descent",
+          "author": "The Afternoon Crew",
+          "id": 21254
+        },
+        {
+          "title": "Road To Hades",
+          "author": "Rose Holmes",
+          "id": 21235
+        },
+        {
+          "title": "Paint It Doom",
+          "author": "Various",
+          "id": 21443
+        },
+        {
+          "title": "Doomed Urbex",
+          "author": "Various - All credited in EXTRAINFO.txt",
+          "id": 21481
+        },
+        {
+          "title": "DeNapsed",
+          "author": "Napsalm et al. (See below)",
+          "id": 21974
+        },
+        {
+          "title": "I Can't Sleep",
+          "author": "OverflowingMocha",
+          "id": 21106
+        },
+        {
+          "title": "Freudian Slipgate 2",
+          "author": "Alter Obsidian Liberation General Rainbow Bacon Fletcher` Surreily...kinda",
+          "id": 21222
+        },
+        {
+          "title": "Hell Frontier",
+          "author": "ViolentBeetle",
+          "id": 21420
+        },
+        {
+          "title": "Plerbtonia",
+          "author": "Plerb",
+          "id": 21430
+        },
+        {
+          "title": "Dominus Diabolicus",
+          "author": "Bofu",
+          "id": 21115
+        },
+        {
+          "title": "The Quinary Conundrum",
+          "author": "Vortale",
+          "id": 21099
+        },
+        {
+          "title": "Duality",
+          "author": "AshtralFiend",
+          "id": 21234
+        },
+        {
+          "title": "Headless Chicken",
+          "author": "Luca 'Chookum' Pavone",
+          "id": 21040
+        },
+        {
+          "title": "Reconditus",
+          "author": "Yugiboy85",
+          "id": 21466
+        },
+        {
+          "title": "Not Even Remotely Fair",
+          "author": "Peter \"MegaSphere\" Lawrence",
+          "id": 21015
+        },
+        {
+          "title": "Imp Dreams",
+          "author": "locust.leaves",
+          "id": 21116
+        },
+        {
+          "title": "Constriction: 1024",
+          "author": "The Constriction Team (Diego Villarroel et Al.)",
+          "id": 21362
+        },
+        {
+          "title": "Realm of Chaos",
+          "author": "The MacIntosh Team (TMT)",
+          "id": 10513
+        },
+        {
+          "title": "City of DooM (Part I) BETA 1-11",
+          "author": "Paul Maurone (a.k.a. `Nowotny'; & back in DWANGO days: `Hustler')",
+          "id": 10874
+        },
+        {
+          "title": "Le Gars Qui A Fait Doom - Level Collection",
+          "author": "The French Doom Community",
+          "id": 21156
+        },
+        {
+          "title": "Thirty years with Doom",
+          "author": "Russian Doom Community (see below)",
+          "id": 21024
+        },
+        {
+          "title": "Polish Community Project",
+          "author": "Polish Doom Community (see CREDITS)",
+          "id": 21189
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2025",
+      "name": "Cacowards 2025",
+      "year": 2025,
+      "entries": [
+        {
+          "title": "Gossip",
+          "author": "Touchdown",
+          "id": 22060
+        },
+        {
+          "title": "In the Doghouse",
+          "author": "Arbys550 (Donovan Myers)",
+          "id": 21654
+        },
+        {
+          "title": "Neon Overdrive",
+          "author": "AshtralFiend et al.",
+          "id": 21881
+        },
+        {
+          "title": "Blues Brothers 2025",
+          "author": "General Roasterock & Ravendesk",
+          "id": 21927
+        },
+        {
+          "title": "Ledge Maze",
+          "author": "Jon Landis",
+          "id": 21865
+        },
+        {
+          "title": "DEAD SEA SCROLLS",
+          "author": "BEG | Shapeless Cube | MeatBallDemon",
+          "id": 21807
+        },
+        {
+          "title": "Doom 2 In Rural Only",
+          "author": "myolden et al",
+          "id": 21764
+        },
+        {
+          "title": "Axolotl: Regenerated",
+          "author": "Wibbitz (w/ help from Cup of Sugar and Dannybazinga)",
+          "id": 21450
+        },
+        {
+          "title": "Crimson Horror",
+          "author": "Sebastian \"EduardoAndFriends\" Ratcliffe",
+          "id": 21829
+        },
+        {
+          "title": "When Them Demons Cry",
+          "author": "Shiroi Akuma aka Slavius [B0S]",
+          "id": 21804
+        },
+        {
+          "title": "Remanence",
+          "author": "Treehouseminis",
+          "id": 21758
+        },
+        {
+          "title": "The Warp GOLD EDITION",
+          "author": "Laocoön",
+          "id": 21958
+        },
+        {
+          "title": "Witching Hour",
+          "author": "EANB",
+          "id": 21617
+        },
+        {
+          "title": "Earthless (v1.2)",
+          "author": "Jimmy",
+          "id": 21691
+        },
+        {
+          "title": "The Smoking Dog [part2]",
+          "author": "Pablo Dictter",
+          "id": 21460
+        },
+        {
+          "title": "Sunless Empire",
+          "author": "Waffle House Team",
+          "id": 21796
+        },
+        {
+          "title": "Infernal Odyssey",
+          "author": "Skunkbear",
+          "id": 21671
+        },
+        {
+          "title": "Nova IV",
+          "author": "obake, novaseer and others",
+          "id": 21967
+        },
+        {
+          "title": "Perdition's Gate Resurgence or Perdition's Gate 2 The Way Wraith Corp Might Have Done It",
+          "author": "Various, see below.",
+          "id": 21753
+        },
+        {
+          "title": "Amalgoom",
+          "author": "Various (detailed list below)",
+          "id": 21859
+        },
+        {
+          "title": "Combustion",
+          "author": "Fiendish",
+          "id": 21692
+        },
+        {
+          "title": "The Mechanism",
+          "author": "ryiron",
+          "id": 21566
+        },
+        {
+          "title": "The Only Way Out is Through",
+          "author": "Laocoön",
+          "id": 21625
+        },
+        {
+          "title": "Cybernights",
+          "author": "Rivi the Warlock",
+          "id": 21727
+        },
+        {
+          "title": "The Meadow at Dusk",
+          "author": "raddicted & ivymagnapinna",
+          "id": 21665
+        },
+        {
+          "title": "The Road to Skull City",
+          "author": "Quackjen",
+          "id": 21867
+        },
+        {
+          "title": "Island of Despair 1.1",
+          "author": "iYago",
+          "id": 21483
+        },
+        {
+          "title": "Hardfest 3",
+          "author": "Various",
+          "id": 21632
+        },
+        {
+          "title": "Twilight Fortress",
+          "author": "Matt Napier (Napeyear)",
+          "id": 21818
+        },
+        {
+          "title": "Anthropoda Power Fantasy",
+          "author": "Various, led by overflowingmocha",
+          "id": 22128
+        },
+        {
+          "title": "Marrowrot",
+          "author": "Remmirath",
+          "id": 21601
+        },
+        {
+          "title": "Brownian Emotions",
+          "author": "apichatpong",
+          "id": 21986
+        },
+        {
+          "title": "System Foxes",
+          "author": "97th Century Fox",
+          "id": 21946
+        },
+        {
+          "title": "Awaiting Eschaton",
+          "author": "97th Century Fox",
+          "id": 21945
+        },
+        {
+          "title": "Prolonged Winter",
+          "author": "Plerb",
+          "id": 21800
+        },
+        {
+          "title": "Content",
+          "author": "overflowingmocha",
+          "id": 21686
+        },
+        {
+          "title": "i want",
+          "author": "Synami",
+          "id": 21663
+        },
+        {
+          "title": "The Prince and The Void",
+          "author": "NiGHTS108",
+          "id": 21579
+        },
+        {
+          "title": "105: i'm not here anymore",
+          "author": "signaturereverie",
+          "id": 21837
+        },
+        {
+          "title": "Pacifist Paradise Secret Santa 2",
+          "author": "Meowgi, Ravendesk, NiGHTS108 (lead, started by Meowgi, compiled/released by NiGHTS108) Vortale, Naps",
+          "id": 21631
+        },
+        {
+          "title": "][vydotwad",
+          "author": "ivymagnapinna",
+          "id": 21773
+        },
+        {
+          "title": "SSS01: Lunar Lights",
+          "author": "Project Lead: Synami Mappers: paymentplan, Hebonky, Ayba, nic15, Synami, Walter, ivymagnapinna, Nape",
+          "id": 21731
+        },
+        {
+          "title": "Serpent's Wake ver. 1.1",
+          "author": "hervoheebo",
+          "id": 19494
+        },
+        {
+          "title": "BITTER DREAM",
+          "author": "LVENdead",
+          "id": 21517
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": 10513,
+      "archivePath": "levels/doom2/megawads/rlmchaos.zip",
+      "size": 1647371,
+      "sha256": "02c4cb840ace42037e698199f4409c21c33e1c640ef01e1937c66f284b9fed3c",
+      "crc32": 110645945
+    },
+    {
+      "id": 10874,
+      "archivePath": "levels/doom2/a-c/cod1-11.zip",
+      "size": 3122301,
+      "sha256": "774911ffe679480328006a694f1cf8743d426b53e65698c6517faf39213f6345",
+      "crc32": 2819280199
+    },
+    {
+      "id": 12291,
+      "archivePath": "themes/TeamTNT/daedalus/daedalus.zip",
+      "size": 19776228,
+      "sha256": "09648313672150e71d2e295d6249e9e508b2cc5b981e309fd02463b833aec334",
+      "crc32": 1144955096
+    },
+    {
+      "id": 12349,
+      "archivePath": "themes/hr/hr2final.zip",
+      "size": 2552449,
+      "sha256": "df1ae9f86f339403c6b472b767e02610312727632c02de273cf722e2e62022d2",
+      "crc32": 1437971648
+    },
+    {
+      "id": 12363,
+      "archivePath": "levels/doom2/Ports/a-c/ch133.zip",
+      "size": 9354488,
+      "sha256": "1e9c7bc16108638bac3fb8282c809e87848b2c7feedbc4b73c359558867462f2",
+      "crc32": 1585709491
+    },
+    {
+      "id": 12371,
+      "archivePath": "levels/doom2/Ports/d-f/dwforums3.zip",
+      "size": 1632462,
+      "sha256": "cf5347e2313c2a58b4feac0fa89811c4b2b252f934a518eecad9ed7a46494cbe",
+      "crc32": 3219205532
+    },
+    {
+      "id": 12430,
+      "archivePath": "levels/doom2/Ports/g-i/grove.zip",
+      "size": 588319,
+      "sha256": "dbc471fdef481a1b352d90dbdf5c600252e5d456a2b37976e66b94ae6162d9c4",
+      "crc32": 1354383442
+    },
+    {
+      "id": 12451,
+      "archivePath": "levels/doom2/deathmatch/Ports/0-9/8bitdm.zip",
+      "size": 653238,
+      "sha256": "f9eaa89f474e78dc92d60e434a0ca09ef743410aa44fabe9589efa4fdd39eb10",
+      "crc32": 1758554251
+    },
+    {
+      "id": 12597,
+      "archivePath": "levels/doom2/Ports/d-f/dv.zip",
+      "size": 6346017,
+      "sha256": "754c07bd4193c3ddaa2615e5ec61962b00fe4e18dfbc8d356b3d7c773cce590d",
+      "crc32": 2380574435
+    },
+    {
+      "id": 12671,
+      "archivePath": "levels/doom2/Ports/a-c/action.zip",
+      "size": 15051314,
+      "sha256": "37ff983d840a6b01314d5977158b860d77aa67f1a0dcfbd25837e1c771b3f310",
+      "crc32": 2327727899
+    },
+    {
+      "id": 12747,
+      "archivePath": "levels/doom2/Ports/0-9/3057hub1.zip",
+      "size": 55309613,
+      "sha256": "78402f26f09ae687e1d16445099a3c19e26d1513860d8f7a76fd8beadec48b63",
+      "crc32": 1106948541
+    },
+    {
+      "id": 12782,
+      "archivePath": "levels/doom2/Ports/s-u/tremor.zip",
+      "size": 872191,
+      "sha256": "f24a49ffbc5c4d7b4e8735b51ae6f3ff55b029407dbb88be11a4244400dca8a3",
+      "crc32": 3141353554
+    },
+    {
+      "id": 12815,
+      "archivePath": "levels/doom2/Ports/v-z/zdmcmp1.zip",
+      "size": 6345825,
+      "sha256": "2ebfb8f322a0e54fccd7b2ab528bad39f0045d220928d6476d824ac36196ffe0",
+      "crc32": 3321435021
+    },
+    {
+      "id": 12835,
+      "archivePath": "levels/doom/p-r/phobos-v.zip",
+      "size": 846216,
+      "sha256": "0bb8d66a07843117e895e4cc314a78416967ede49e9ab783ad33d6b330dcf6a8",
+      "crc32": 77583378
+    },
+    {
+      "id": 12849,
+      "archivePath": "levels/doom2/Ports/d-f/decade.zip",
+      "size": 660468,
+      "sha256": "b7fe8265337d5b785df30d6026b9fad09d58d9dbfe22153ec2afea8569acd7ad",
+      "crc32": 2947918553
+    },
+    {
+      "id": 12870,
+      "archivePath": "levels/doom2/Ports/megawads/hellcore.zip",
+      "size": 23637427,
+      "sha256": "2d06098a85b73270ac1734379fef06fccae1d46b2e87967cd58cb3992d45be7b",
+      "crc32": 3859856751
+    },
+    {
+      "id": 13024,
+      "archivePath": "levels/doom2/Ports/megawads/cchest2.zip",
+      "size": 8915095,
+      "sha256": "db6bbb7f25ae6cc9ea420c60745dc11c6d408029f11ed84d06182f17ce434b54",
+      "crc32": 2125338692
+    },
+    {
+      "id": 13055,
+      "archivePath": "levels/doom2/Ports/m-o/massmas.zip",
+      "size": 3752748,
+      "sha256": "b805a4636bd777f42e033b4c025ca88c0813ac6b53b40a76e097809502170ec9",
+      "crc32": 80249381
+    },
+    {
+      "id": 13056,
+      "archivePath": "levels/doom2/Ports/megawads/sonic.zip",
+      "size": 17961155,
+      "sha256": "32a4ddb0a4490626df730f60bead74c65235e84bd75e553e611bc1044acf24b6",
+      "crc32": 2792429105
+    },
+    {
+      "id": 13290,
+      "archivePath": "levels/doom2/megawads/ksutra.zip",
+      "size": 5033142,
+      "sha256": "d4dd21e41633f497bdb1cf4ec6ed8c96d1065ce30430b96a57f7914f1506ee65",
+      "crc32": 246251986
+    },
+    {
+      "id": 13317,
+      "archivePath": "levels/doom2/Ports/a-c/crmsn37.zip",
+      "size": 1586941,
+      "sha256": "5f0734d527de920e06a616d2f057c8a8d75ce9cf30ee1475a3a59d63c3294ef9",
+      "crc32": 1467748530
+    },
+    {
+      "id": 13402,
+      "archivePath": "levels/doom2/s-u/sp_chao2.zip",
+      "size": 1733113,
+      "sha256": "f773fe5fe6ede07abcf5956c79f53da7b7da53f667bb2cf11851a69358e33e96",
+      "crc32": 1823357166
+    },
+    {
+      "id": 13458,
+      "archivePath": "levels/doom2/Ports/g-i/hedrox.zip",
+      "size": 514622,
+      "sha256": "fa4edbda1ad31a5acdd61f124c921518d17a8dd30c37a9b066252a6c91133ad1",
+      "crc32": 3673069227
+    },
+    {
+      "id": 13488,
+      "archivePath": "levels/doom2/Ports/a-c/circus666.zip",
+      "size": 2614455,
+      "sha256": "a504dbf8204a782d509fdbbefae03b25312763aeddb16e39900d204d2e477a53",
+      "crc32": 461314122
+    },
+    {
+      "id": 13600,
+      "archivePath": "levels/doom2/Ports/megawads/scythe2.zip",
+      "size": 10584383,
+      "sha256": "0d5c1ab9d0152f5f1cf7a0d4ca2f41f5a6ac2986fa6ee850504d1d49e020cd8d",
+      "crc32": 2399546962
+    },
+    {
+      "id": 13603,
+      "archivePath": "levels/doom2/Ports/g-i/hth2.zip",
+      "size": 3220719,
+      "sha256": "95436f773fc6bfb03d7b85f967746ed9c666a8cb463055f3e8c2c2c6cdbcd3c4",
+      "crc32": 1261875239
+    },
+    {
+      "id": 13700,
+      "archivePath": "levels/doom2/Ports/a-c/altar666.zip",
+      "size": 3042304,
+      "sha256": "a586e83319625284991f89f53216254d3f81a826e3b009ef7a1e5d2e91c132d8",
+      "crc32": 3918150927
+    },
+    {
+      "id": 13722,
+      "archivePath": "levels/doom2/Ports/d-f/dmdjm02.zip",
+      "size": 907261,
+      "sha256": "0aa720b8422e65bfa6bc26a845cf3af8944f8245261dec0dbf50ab79220139f5",
+      "crc32": 1275566582
+    },
+    {
+      "id": 13845,
+      "archivePath": "levels/doom2/Ports/s-u/total666.zip",
+      "size": 2275844,
+      "sha256": "7b55735aabaaed297bd7ed6373806ec9aeec68c1d1cd23da29c86f2f34f448a7",
+      "crc32": 3761410746
+    },
+    {
+      "id": 13851,
+      "archivePath": "levels/doom2/s-u/sid.zip",
+      "size": 1924885,
+      "sha256": "a6784083ed1bb418918a0ae7f0d4bb59a71935257cdf46712960b817fc2c34f1",
+      "crc32": 3345210152
+    },
+    {
+      "id": 13934,
+      "archivePath": "levels/doom2/Ports/a-c/belltoll.zip",
+      "size": 1670699,
+      "sha256": "a5a800c686a63c848535c21c84ed3e1365c117cc2f6686f54bacae441a92d93b",
+      "crc32": 2021095812
+    },
+    {
+      "id": 13958,
+      "archivePath": "levels/doom2/Ports/megawads/1024.zip",
+      "size": 3757369,
+      "sha256": "20a96780cf6162036170aa82a3c3513e13e0747516d5bb5b320b7b821d856765",
+      "crc32": 1000506505
+    },
+    {
+      "id": 14015,
+      "archivePath": "deathmatch/skulltag/nimrodpd.zip",
+      "size": 16184942,
+      "sha256": "b2863ea9e51c3c1d5618f8686a7e43b77c1c938e42d64350fc60aa074cf07d31",
+      "crc32": 1059891279
+    },
+    {
+      "id": 14025,
+      "archivePath": "levels/doom2/Ports/g-i/ic2005.zip",
+      "size": 1557019,
+      "sha256": "14065aa24e7252bdadf8023e89470ac5a410381f8dbd9de04cb6d805bf69e526",
+      "crc32": 1645611010
+    },
+    {
+      "id": 14090,
+      "archivePath": "levels/doom/Ports/a-c/class_e2.zip",
+      "size": 1001315,
+      "sha256": "d16e346739bf0f02f22b751c42f7b78605d7e3d6224ab72b29de78076372b998",
+      "crc32": 1622081401
+    },
+    {
+      "id": 14095,
+      "archivePath": "levels/doom2/Ports/m-o/njol.zip",
+      "size": 5554059,
+      "sha256": "61836256b00937906f98b93cfb9c0c5245b7955f3caf860b4732d1ba42b6d507",
+      "crc32": 2232222425
+    },
+    {
+      "id": 14102,
+      "archivePath": "levels/doom2/Ports/megawads/ndcp.zip",
+      "size": 7307946,
+      "sha256": "b23f81545ce3d291681aa113ecdff4855cac227b86d673f381e2a3dde5eaefca",
+      "crc32": 885355387
+    },
+    {
+      "id": 14111,
+      "archivePath": "levels/doom2/Ports/g-i/hntbs.zip",
+      "size": 24976,
+      "sha256": "74370c4f5eeb9eb0fb2321c56997c93d50f86fe785b18d6820de9eed24d15787",
+      "crc32": 1986799925
+    },
+    {
+      "id": 14248,
+      "archivePath": "levels/doom2/Ports/p-r/phobiata.zip",
+      "size": 35975431,
+      "sha256": "db3b3e1f69ed1ab1b20d327c5a949ea37a1b7d860fe6a980aa1dbfac386fae04",
+      "crc32": 731501592
+    },
+    {
+      "id": 14485,
+      "archivePath": "levels/doom2/deathmatch/Ports/megawads/crudream.zip",
+      "size": 9534763,
+      "sha256": "cadfb1542c56d49592f711561a0cf24efabcdb14725992f2612d45e3f5af2766",
+      "crc32": 1202150414
+    },
+    {
+      "id": 14521,
+      "archivePath": "levels/doom2/Ports/m-o/oniria.zip",
+      "size": 296132,
+      "sha256": "3f8e254a5a9c0e7c47ad58576da6d2b6f5f2dc67ef18bac402bc767567e308c7",
+      "crc32": 2088705844
+    },
+    {
+      "id": 14568,
+      "archivePath": "deathmatch/skulltag/dynamite.zip",
+      "size": 3887141,
+      "sha256": "fc81a3e5fa986cf850f12d63f9cc95af55dc71d69ce643f1f903807dd0a93fbd",
+      "crc32": 3264349183
+    },
+    {
+      "id": 14573,
+      "archivePath": "levels/doom/Ports/g-i/gamarra.zip",
+      "size": 47009,
+      "sha256": "b94605b10c0217bf11ce94b3d93f9d49549474a31a490d0d073d5512ae4418c3",
+      "crc32": 1262978103
+    },
+    {
+      "id": 14581,
+      "archivePath": "levels/doom/Ports/g-i/gamarra2.zip",
+      "size": 29574,
+      "sha256": "b5e5cfcce58bcb8fd7476e30a03ab708522b70d840a70e54e6aad8d103144639",
+      "crc32": 3657258506
+    },
+    {
+      "id": 14582,
+      "archivePath": "levels/doom2/Ports/v-z/vv2.zip",
+      "size": 1783274,
+      "sha256": "e193c64030c3ad6ef48fd9bcedf60bade885ffc9567f5ad1d281146d3dcd4b47",
+      "crc32": 3145042046
+    },
+    {
+      "id": 14599,
+      "archivePath": "levels/doom/Ports/g-i/gamarra3.zip",
+      "size": 89310,
+      "sha256": "54338c62979b0e8984877c40c2222445301f5713eab5650963b05c57703cea5b",
+      "crc32": 1924170331
+    },
+    {
+      "id": 14618,
+      "archivePath": "levels/doom/Ports/g-i/gamarra4.zip",
+      "size": 41464,
+      "sha256": "b4e6bfd3f4a90ac0067b6494f3b81d808a51c97cf58c5d3ef64c85ed6638fc42",
+      "crc32": 2167027023
+    },
+    {
+      "id": 14628,
+      "archivePath": "levels/doom/Ports/g-i/gamarra5.zip",
+      "size": 57443,
+      "sha256": "18599fdc4771dbdf456a4ccbb4d6c1e7d0c12e647908e8770051e0a0aba21aaa",
+      "crc32": 1727102251
+    },
+    {
+      "id": 14650,
+      "archivePath": "levels/doom2/Ports/g-i/imposs.zip",
+      "size": 1436601,
+      "sha256": "891521d2cfc9ff8b8956ea98ba1611fa17900ff789882ea76537882df0290542",
+      "crc32": 2774764416
+    },
+    {
+      "id": 14651,
+      "archivePath": "levels/doom2/Ports/g-i/hc20.zip",
+      "size": 11522189,
+      "sha256": "0042fe6f79c7e399db43b06aba18e1d50779a9afe57560262841f2f1de688af3",
+      "crc32": 745734823
+    },
+    {
+      "id": 14657,
+      "archivePath": "levels/doom/Ports/g-i/gamarra6.zip",
+      "size": 47282,
+      "sha256": "f972a4cc34d7fcbd580700202c06329e8f51e072ac601a0616592dd0385d6aa3",
+      "crc32": 2655387160
+    },
+    {
+      "id": 14661,
+      "archivePath": "levels/doom2/Ports/p-r/phocas2.zip",
+      "size": 7197152,
+      "sha256": "dbcd7925649a4bf37df042a3e67831d005b947a31d693fd0f1d377a4238b4aeb",
+      "crc32": 2833896741
+    },
+    {
+      "id": 14665,
+      "archivePath": "levels/doom/Ports/g-i/gamarra7.zip",
+      "size": 68037,
+      "sha256": "aede2e4422cc03d79164d7ea590db64aa6cbbca2067c484f926faae0fab87b3a",
+      "crc32": 1977561159
+    },
+    {
+      "id": 14669,
+      "archivePath": "levels/doom2/Ports/v-z/zendyn_x.zip",
+      "size": 21021984,
+      "sha256": "b135496ddc138ad582c04aef2c8baab8928205d477304dc27dd11d9923a115ee",
+      "crc32": 934597140
+    },
+    {
+      "id": 14671,
+      "archivePath": "levels/doom2/Ports/s-u/turbodem.zip",
+      "size": 1201529,
+      "sha256": "c8830b4cc6e49c4bb0b29afb8260c4ef39e98cdc5657c7855ad3bfdba17ab5a3",
+      "crc32": 3559734091
+    },
+    {
+      "id": 14687,
+      "archivePath": "levels/doom/Ports/g-i/gamarra8.zip",
+      "size": 59065,
+      "sha256": "42063c3a00bb55927de38b1f0eef905ca66006dd463bfafc28e0e5c48b52c7c4",
+      "crc32": 26158618
+    },
+    {
+      "id": 14710,
+      "archivePath": "levels/doom2/Ports/s-u/songs.zip",
+      "size": 1003787,
+      "sha256": "4619853170d6252df462500682aeb25a0ed90cd6b29616698434468589722f67",
+      "crc32": 3971760890
+    },
+    {
+      "id": 14712,
+      "archivePath": "levels/doom/Ports/g-i/gamarra9.zip",
+      "size": 90229,
+      "sha256": "3e02bde436bb61fd3418f78df4c64f479b6c4c816aa448c04510c5aa86257645",
+      "crc32": 2780664773
+    },
+    {
+      "id": 14791,
+      "archivePath": "levels/doom/Ports/g-i/gamara10.zip",
+      "size": 1200718,
+      "sha256": "67c1f5e827f7a50146c5f5c729b701cd24d61798928a22d37493bb49e5ef4cd5",
+      "crc32": 110902514
+    },
+    {
+      "id": 14811,
+      "archivePath": "levels/doom/Ports/j-l/killgama.zip",
+      "size": 89465,
+      "sha256": "b2ed096f364e4986548829324eb7f3a2f62e019995a4e99b410b76e4bab7f533",
+      "crc32": 338775815
+    },
+    {
+      "id": 14842,
+      "archivePath": "levels/doom/Ports/s-u/soulgama.zip",
+      "size": 448987,
+      "sha256": "4cae8eb787529e82df83e3f867aeaf2defe252155a612ea162887b5f7a184967",
+      "crc32": 3611352996
+    },
+    {
+      "id": 14853,
+      "archivePath": "levels/doom/Ports/s-u/soulgam1.zip",
+      "size": 520711,
+      "sha256": "df277869dce87abc205028b905209a646f07966b44d0eeb13c162a0d2fd2ee00",
+      "crc32": 2666009471
+    },
+    {
+      "id": 14866,
+      "archivePath": "levels/doom/Ports/g-i/god_.zip",
+      "size": 3107151,
+      "sha256": "0e45ad4732ab32c58eb3e8a73d01877e454f7618056cc6e8bbcb4046c275bd9c",
+      "crc32": 3146745871
+    },
+    {
+      "id": 14966,
+      "archivePath": "levels/doom/Ports/s-u/soulgam2.zip",
+      "size": 347612,
+      "sha256": "40781d35f65dead18506f5f63dbf914266ee12684031ebf126b611117d957c8d",
+      "crc32": 857135957
+    },
+    {
+      "id": 14997,
+      "archivePath": "levels/doom/Ports/s-u/soulgam3.zip",
+      "size": 285161,
+      "sha256": "e484a386cf20c297a10da4035cf69331a439d39b5cc2934fba1c43a7213f18ff",
+      "crc32": 2080246980
+    },
+    {
+      "id": 15016,
+      "archivePath": "levels/doom2/Ports/s-u/tde-lutz.zip",
+      "size": 573591,
+      "sha256": "83eb7a408c0c4f2f194f661d384fdf7864b59f454a93860b9ba793345c958b64",
+      "crc32": 1784288728
+    },
+    {
+      "id": 15034,
+      "archivePath": "levels/doom2/Ports/g-i/iogw.zip",
+      "size": 3503677,
+      "sha256": "11a844f23ed3d6354b888e3a725db8bbc839042183ef8745be6bab8ee7c1b37b",
+      "crc32": 2096619791
+    },
+    {
+      "id": 15043,
+      "archivePath": "levels/doom2/Ports/megawads/sp_usimp.zip",
+      "size": 15970041,
+      "sha256": "97b50d30a895111b6ccf2d3fbc26f332bfc70d258ac3831cf2b801a817e3a532",
+      "crc32": 3311749057
+    },
+    {
+      "id": 15048,
+      "archivePath": "levels/doom2/Ports/d-f/dop.zip",
+      "size": 10637387,
+      "sha256": "35775188922f8a2e4ef150e778e2c95d06e9a50dc36438e5427615304d98ded6",
+      "crc32": 3514189951
+    },
+    {
+      "id": 15060,
+      "archivePath": "levels/doom2/Ports/a-c/cheogsh.zip",
+      "size": 4586519,
+      "sha256": "e3df260ac489223c41ba5ea57674e7ee75b860cb7d99ca83782aecce9948daaa",
+      "crc32": 2540794518
+    },
+    {
+      "id": 15061,
+      "archivePath": "levels/doom/Ports/m-o/odark.zip",
+      "size": 389487,
+      "sha256": "543c99f717fa0e4c84eee67f78c2df86e5fbb30834c42b9cc03304687c28ac8d",
+      "crc32": 2581273254
+    },
+    {
+      "id": 15093,
+      "archivePath": "levels/doom/Ports/s-u/soulgam4.zip",
+      "size": 1174616,
+      "sha256": "f8ee4d956328d4a7805358ec82c355f6838e00060c64363ad1d3336ddbc0ea24",
+      "crc32": 3012413326
+    },
+    {
+      "id": 15107,
+      "archivePath": "levels/doom2/Ports/s-u/tutnt.zip",
+      "size": 71159498,
+      "sha256": "5fac1f64928ceab07a829c1e0ac467b63b7812c7aeeb3718a94654309b8144d1",
+      "crc32": 955338195
+    },
+    {
+      "id": 15121,
+      "archivePath": "levels/doom/Ports/s-u/soulgam5.zip",
+      "size": 617760,
+      "sha256": "bb070d0d0a36afc94a7e85040cc46c5b0e9d368d2f003eff6a8c10ef3407ddec",
+      "crc32": 3836665263
+    },
+    {
+      "id": 15125,
+      "archivePath": "levels/doom2/Ports/d-f/epic.zip",
+      "size": 3354653,
+      "sha256": "efda6bb990befcda2a4d23fa00f9dd1f8a5aae963d4f59b1cfdc57f256df3707",
+      "crc32": 1714164767
+    },
+    {
+      "id": 15135,
+      "archivePath": "levels/doom2/Ports/s-u/sinedie.zip",
+      "size": 2469647,
+      "sha256": "3503cee0bb20d407d04fe365f4a2ab1b088d39a790e7e3f94e13f069f8f6a8e7",
+      "crc32": 3230276670
+    },
+    {
+      "id": 15152,
+      "archivePath": "levels/doom/Ports/s-u/soulgam6.zip",
+      "size": 612963,
+      "sha256": "7245291f9b0ce625f7cd97dfd2610d44b172d6666fc927817da0661c4d9e634a",
+      "crc32": 3184376590
+    },
+    {
+      "id": 15156,
+      "archivePath": "levels/doom2/Ports/megawads/cchest3.zip",
+      "size": 12386203,
+      "sha256": "d23c6ad4a59e48e89b914510d783e767bc1fd92f74d85bd2b0aad0769faaedb1",
+      "crc32": 3623620090
+    },
+    {
+      "id": 15174,
+      "archivePath": "levels/doom/a-c/b2b.zip",
+      "size": 1456512,
+      "sha256": "96eaafa704eca18d868fa498bcb93eb5e2375a36fc9e41ae743c4d9118ccca45",
+      "crc32": 2039809738
+    },
+    {
+      "id": 15193,
+      "archivePath": "themes/TeamTNT/ed4_rfo/ed4_rfo1.zip",
+      "size": 16182818,
+      "sha256": "c1d2195c75e44c311955b4b423a5c5971f77f5dd14f44455481caa1861f66053",
+      "crc32": 2556215824
+    },
+    {
+      "id": 15220,
+      "archivePath": "levels/doom2/Ports/a-c/crea_one.zip",
+      "size": 692059,
+      "sha256": "1def31e89d108ed058ab26e95c2054d13b89f57bb5e924795e6863d6d0d952ee",
+      "crc32": 642808168
+    },
+    {
+      "id": 15238,
+      "archivePath": "levels/doom2/Ports/d-f/dvii-1i.zip",
+      "size": 79416381,
+      "sha256": "616863b4b9fac45cfa0992a1192ec4e17abab6c121c79de96825099738407209",
+      "crc32": 2724049432
+    },
+    {
+      "id": 15252,
+      "archivePath": "levels/doom2/Ports/megawads/cif3.zip",
+      "size": 47726719,
+      "sha256": "fa702c157ac53c9c31f57c90af9578d9c62effe65a6548b93eea177979b4654a",
+      "crc32": 60212382
+    },
+    {
+      "id": 15397,
+      "archivePath": "levels/doom2/deathmatch/Ports/megawads/32in24-7.zip",
+      "size": 11784320,
+      "sha256": "ca03a04160348489eb060611fb7c751e509fc0e5a44481cf09216e4ea550f741",
+      "crc32": 3740514934
+    },
+    {
+      "id": 15409,
+      "archivePath": "levels/doom2/Ports/s-u/thunpeak.zip",
+      "size": 9255945,
+      "sha256": "14eb5056115fdc67941268f6450c86320593fd7c78be6d95f5f3f2eda39be9f4",
+      "crc32": 1780045661
+    },
+    {
+      "id": 15426,
+      "archivePath": "levels/doom2/Ports/p-r/riii.zip",
+      "size": 9054853,
+      "sha256": "c84275353305f18a597fc9640e4a90e0593f917a0dce4f1368df559e8af3949e",
+      "crc32": 178586817
+    },
+    {
+      "id": 15430,
+      "archivePath": "levels/doom2/Ports/a-c/action2.zip",
+      "size": 104770855,
+      "sha256": "69414878483ed05b0ed39fc15f3b0affb2e7de9b154d9a9064eacb884f28c45c",
+      "crc32": 3585348905
+    },
+    {
+      "id": 15434,
+      "archivePath": "levels/doom2/Ports/a-c/cybersky.zip",
+      "size": 1527829,
+      "sha256": "5e1b7e4681fb0551ab8cfefc2e7a4ae8cebe402a4ded4c8060dc0f6b822d0d58",
+      "crc32": 821113270
+    },
+    {
+      "id": 15457,
+      "archivePath": "levels/doom2/Ports/m-o/njbgpabh.zip",
+      "size": 42441234,
+      "sha256": "9842f3b451d54071d2dd071a5995f52623a623e5a636dd4f68296a5db6e6797d",
+      "crc32": 2682549857
+    },
+    {
+      "id": 15465,
+      "archivePath": "combos/wwhcdiaz.zip",
+      "size": 11565019,
+      "sha256": "4153d1bb6ae977b3f96924304fa4fc5aee81f31719146bcb82749feded045f76",
+      "crc32": 2884050282
+    },
+    {
+      "id": 15467,
+      "archivePath": "levels/doom2/Ports/g-i/gravity.zip",
+      "size": 1341496,
+      "sha256": "70a541065b35692a12d8068ce1369e11590214a128fdd6cc1293caf48ff54f80",
+      "crc32": 3903440175
+    },
+    {
+      "id": 15496,
+      "archivePath": "levels/doom2/Ports/a-c/cah_se.zip",
+      "size": 50416926,
+      "sha256": "d13798a7082b350d55e5045eaa34a06d77c18ffdebec5c91b692a7204d38a198",
+      "crc32": 392846848
+    },
+    {
+      "id": 15549,
+      "archivePath": "levels/doom2/deathmatch/Ports/megawads/udmx.zip",
+      "size": 6797219,
+      "sha256": "27bb88f2427520b511bd601256cd51aa0b4a7a0daaea82b0a460d4020f218c4e",
+      "crc32": 4212050883
+    },
+    {
+      "id": 15550,
+      "archivePath": "levels/doom2/megawads/pl2.zip",
+      "size": 5375859,
+      "sha256": "bb925d13119e6d5dfea69a5ffe17d8954cdc3f2da0a6128a58f6ff6a366a0c66",
+      "crc32": 151220827
+    },
+    {
+      "id": 15553,
+      "archivePath": "deathmatch/skulltag/gvh.zip",
+      "size": 25833487,
+      "sha256": "328eda18e38a6efeb58b2b1c1e436ba1f23c9c6db376928c1b6331b78fd110c7",
+      "crc32": 3944251894
+    },
+    {
+      "id": 15603,
+      "archivePath": "levels/doom2/Ports/s-u/tribute.zip",
+      "size": 10855733,
+      "sha256": "94403da260df027c3e3110e47215cc4c62292ec9d2fa6b60c5e1e40e480e3e5c",
+      "crc32": 1787754165
+    },
+    {
+      "id": 15652,
+      "archivePath": "levels/doom2/Ports/megawads/ndcp2.zip",
+      "size": 19888334,
+      "sha256": "ec50dc929dba67cc1990f620bda357f12bedde9d867b1c8b11941186a1e85bff",
+      "crc32": 1131398362
+    },
+    {
+      "id": 15671,
+      "archivePath": "levels/doom/Ports/m-o/mapgame.zip",
+      "size": 1812136,
+      "sha256": "8d4b4ecfca2bc936a299d5384a5ffbe6b82ccf8358fe022424f93a921bdbadd6",
+      "crc32": 3788875647
+    },
+    {
+      "id": 15846,
+      "archivePath": "levels/doom2/Ports/megawads/killadve.zip",
+      "size": 1284077,
+      "sha256": "c36c59bc9d240eadd4081e21b9c88ec605390303e0ceb78ac13ab27770749e6f",
+      "crc32": 2303299924
+    },
+    {
+      "id": 15855,
+      "archivePath": "levels/doom2/Ports/a-c/circus2.zip",
+      "size": 25538028,
+      "sha256": "98c2ffdb8f12c1625a53815da7dc2092741021e940319df9100b9c5574f31d1d",
+      "crc32": 347782749
+    },
+    {
+      "id": 15862,
+      "archivePath": "levels/doom2/Ports/d-f/dop2.zip",
+      "size": 9711262,
+      "sha256": "209723da11b4690a08720651a2501acdeef6250ec016e5a3991629c9e62b5a73",
+      "crc32": 1599525088
+    },
+    {
+      "id": 15919,
+      "archivePath": "levels/doom2/Ports/g-i/hg.zip",
+      "size": 49755903,
+      "sha256": "315c7971f738c1f16f24e41337edf4b61d23f826e5e85da1bc9ebb9e0f4eb759",
+      "crc32": 747342564
+    },
+    {
+      "id": 15933,
+      "archivePath": "levels/doom2/Ports/a-c/cheogsh2.zip",
+      "size": 26715920,
+      "sha256": "d819542b33f0ec1cd31d3eb944da320f87cd4abef81c6c9be3c22d5fea55993e",
+      "crc32": 2343791634
+    },
+    {
+      "id": 15942,
+      "archivePath": "levels/doom2/Ports/j-l/los.zip",
+      "size": 92081854,
+      "sha256": "329b8060669100a641d113fe7947ab6e13455e02051cd5fc2d03d1a3e6d27924",
+      "crc32": 476860200
+    },
+    {
+      "id": 15950,
+      "archivePath": "levels/doom2/Ports/megawads/wos.zip",
+      "size": 11434706,
+      "sha256": "b9caf90c6cb0a7e16d4834042a0b374765a1cc9015acc7a849553020ba19bd21",
+      "crc32": 553960619
+    },
+    {
+      "id": 15999,
+      "archivePath": "levels/heretic/Ports/curse.zip",
+      "size": 4772021,
+      "sha256": "ba05d0f8616b6d9526adcf7b0ee602706cf7cec8e1d0a12766c35ade5ec2396a",
+      "crc32": 3146921398
+    },
+    {
+      "id": 16038,
+      "archivePath": "levels/doom2/Ports/s-u/uacultra.zip",
+      "size": 2309100,
+      "sha256": "58ebd0fa2fc0ef26fbcd4908a5cb08dbccacc637613db7cb73cec682a863a5a5",
+      "crc32": 3699150687
+    },
+    {
+      "id": 16040,
+      "archivePath": "levels/doom2/Ports/megawads/sodfinal.zip",
+      "size": 9261369,
+      "sha256": "005288821f88e25977a40d817c23dbd5784caf5fe255376d7c6f04ad16b341e0",
+      "crc32": 1148503374
+    },
+    {
+      "id": 16060,
+      "archivePath": "levels/doom2/Ports/s-u/unloved.zip",
+      "size": 42916273,
+      "sha256": "51888638202d7e6063173c01c3177dec33feacbf00c5e82a7db057e50c78a52a",
+      "crc32": 2467196504
+    },
+    {
+      "id": 16084,
+      "archivePath": "levels/doom2/Ports/d-f/dripfeed.zip",
+      "size": 675805,
+      "sha256": "54d3c860e1ade36f556dd58b17138efc110ed602be00b998d116b9cb222504fa",
+      "crc32": 2173054840
+    },
+    {
+      "id": 16174,
+      "archivePath": "levels/doom2/Ports/p-r/roch.zip",
+      "size": 36211070,
+      "sha256": "1c3fb1a3c7a399560a704c6a327d648dde44b2ef22edff5b6d0a1e5d7343fe2e",
+      "crc32": 1267786309
+    },
+    {
+      "id": 16179,
+      "archivePath": "levels/doom2/Ports/a-c/arcadia.zip",
+      "size": 641726,
+      "sha256": "9587cc3d00d4a79e9cdca980e1b027147307e0fe9e3adad1dd763daf33aed962",
+      "crc32": 843229274
+    },
+    {
+      "id": 16196,
+      "archivePath": "levels/doom2/Ports/s-u/scl_top.zip",
+      "size": 42838364,
+      "sha256": "87947d7326db7b5e326cac27de2eccb4569f221cb5c284d447396998637dd64a",
+      "crc32": 3602477092
+    },
+    {
+      "id": 16211,
+      "archivePath": "levels/hexen/s-u/serpent.zip",
+      "size": 66400934,
+      "sha256": "f0811cff6d19d7b928afa5f1f10688e909fdfa65d897e066ee0e55defd934443",
+      "crc32": 2884561098
+    },
+    {
+      "id": 16248,
+      "archivePath": "levels/doom2/Ports/megawads/strhedge.zip",
+      "size": 154717831,
+      "sha256": "da05ae695568cdeca3b6e16d10ac5582e354e247a387394a7cca96be870632de",
+      "crc32": 690271767
+    },
+    {
+      "id": 16255,
+      "archivePath": "levels/doom2/Ports/m-o/ma_val.zip",
+      "size": 9263434,
+      "sha256": "fb6902c41c3c3709f4b787502bf1d4109c3e13cd80c3dbc47f5291239c844dcd",
+      "crc32": 751313369
+    },
+    {
+      "id": 16256,
+      "archivePath": "levels/doom/a-c/bge2.zip",
+      "size": 753306,
+      "sha256": "d94f3af51a0c81ac955b074826ee560d0eaa1fa75c813b46c5005a362bc2a7e2",
+      "crc32": 1003365740
+    },
+    {
+      "id": 16262,
+      "archivePath": "levels/doom2/megawads/epic2.zip",
+      "size": 17293561,
+      "sha256": "678c6dc804687f1bd68f82b739ed75ae3fde0c867be4abbf3311908ee945de4c",
+      "crc32": 1162624277
+    },
+    {
+      "id": 16273,
+      "archivePath": "levels/doom2/Ports/p-r/revival.zip",
+      "size": 4191710,
+      "sha256": "6efa5db10b5d44ddf5b000c675d6170b339795135cb82d1ea438d922000c3752",
+      "crc32": 2236058215
+    },
+    {
+      "id": 16274,
+      "archivePath": "levels/doom2/Ports/j-l/lmtmpl2.zip",
+      "size": 23557548,
+      "sha256": "ff09db5aaeff12767fc34e9222e847e0ad813bb733a38a51be0d103b9f5c883c",
+      "crc32": 3269234614
+    },
+    {
+      "id": 16290,
+      "archivePath": "levels/doom2/Ports/p-r/paranoid.zip",
+      "size": 77976728,
+      "sha256": "06a99a3e67b106e1a2223f75bb43c254bfe95b1453e0d7251c532f0c82152252",
+      "crc32": 4011570477
+    },
+    {
+      "id": 16299,
+      "archivePath": "levels/doom2/Ports/s-u/turbotwo.zip",
+      "size": 1646822,
+      "sha256": "1230f86034198de08e798d5e7a4006d7cd145341849846a36fa04fe6bbe32a3e",
+      "crc32": 2471955993
+    },
+    {
+      "id": 16357,
+      "archivePath": "levels/heretic/Ports/ice-lutz.zip",
+      "size": 1067772,
+      "sha256": "ac6201d2eb67437d6fdb70eb5ff1e07812f7e4a2de49f4f12a468f07f6fe8fa7",
+      "crc32": 3163829512
+    },
+    {
+      "id": 16419,
+      "archivePath": "levels/doom/Ports/d-f/dbimpact.zip",
+      "size": 1374152,
+      "sha256": "d89ba6838a467d8b46129da6fa668a5165b7aa7c17fdc5760241814842c22e67",
+      "crc32": 1096080486
+    },
+    {
+      "id": 16429,
+      "archivePath": "levels/doom2/Ports/megawads/prcp.zip",
+      "size": 5180022,
+      "sha256": "f4c836d17edf5842ae22bb52a92649b31cd102b92b0640845150d2dd528bce6f",
+      "crc32": 1913902083
+    },
+    {
+      "id": 16462,
+      "archivePath": "levels/doom2/Ports/m-o/mandrill.zip",
+      "size": 3510192,
+      "sha256": "692d949936635c289f4ad70bb93d7ed5c6270003a53d07b07fe145906e50ac31",
+      "crc32": 2577931810
+    },
+    {
+      "id": 16463,
+      "archivePath": "levels/doom2/Ports/v-z/vanguard.zip",
+      "size": 9910540,
+      "sha256": "d37b5bd01b7c9902be97f1d42c1c1f68cf4aaeb9ac97ab8cce88fcd1b459dbef",
+      "crc32": 2907237203
+    },
+    {
+      "id": 16551,
+      "archivePath": "levels/doom2/Ports/j-l/lunatic.zip",
+      "size": 4058779,
+      "sha256": "01e393282b23af6e854d8925f958ad7fb769f004cdfaa97b815bb0d9b999e616",
+      "crc32": 2847996437
+    },
+    {
+      "id": 16561,
+      "archivePath": "levels/doom2/Ports/megawads/1994tu.zip",
+      "size": 10939902,
+      "sha256": "dc824d202ed424fa9f07d9cfa490a1ce8eae0a01a0ba9eb1a985eff522bc814e",
+      "crc32": 1980719351
+    },
+    {
+      "id": 16620,
+      "archivePath": "levels/doom2/deathmatch/Ports/megawads/32in2411.zip",
+      "size": 8225222,
+      "sha256": "5ff2cdbe83f6547a09899b3cc3e5fdf85e8d905863e51be18447798695393581",
+      "crc32": 2177662283
+    },
+    {
+      "id": 16630,
+      "archivePath": "levels/doom2/megawads/reverie.zip",
+      "size": 4249440,
+      "sha256": "0e81809597c9119121ecb67fffb3eff8acd8fdae327ae3867e4d2df6de5eb009",
+      "crc32": 736620509
+    },
+    {
+      "id": 16639,
+      "archivePath": "levels/doom2/megawads/kssht.zip",
+      "size": 1161987,
+      "sha256": "a3795fe0a01a1d144becc87c6459543559b32d954ce769673467cd0c94af126c",
+      "crc32": 519129692
+    },
+    {
+      "id": 16640,
+      "archivePath": "levels/doom2/Ports/megawads/jenesis.zip",
+      "size": 6665129,
+      "sha256": "8ab8f60fc3a92bdd7d819932abfe9eacb8e3bdbe0cf2dfc38ce70fe6fa0a26c0",
+      "crc32": 3849082815
+    },
+    {
+      "id": 16642,
+      "archivePath": "levels/doom/megawads/wd13.zip",
+      "size": 1715361,
+      "sha256": "4e2b892f21715eb643bc0fc122a1f353b5956bcec83c4dc4b8e7f7821fd77953",
+      "crc32": 4230704477
+    },
+    {
+      "id": 16694,
+      "archivePath": "levels/doom/megawads/bgcomp.zip",
+      "size": 2157227,
+      "sha256": "d1c6259cfadb2f26016f14dec868f5a8391a4adcdf300bf218c2ce6c515fbbbc",
+      "crc32": 1230589536
+    },
+    {
+      "id": 16721,
+      "archivePath": "levels/doom/megawads/dtwid.zip",
+      "size": 2005606,
+      "sha256": "122b50713026a05423776e5c1330770f74a371d4236c63497f0f7f64bc9a62cb",
+      "crc32": 1837544306
+    },
+    {
+      "id": 16807,
+      "archivePath": "levels/doom2/deathmatch/Ports/megawads/32in24-5.zip",
+      "size": 3811163,
+      "sha256": "79060a6da7aa67c1b798b28c3fe05f45331eb87f90f8529dbf76633c2c9c68d9",
+      "crc32": 1871898917
+    },
+    {
+      "id": 16817,
+      "archivePath": "levels/heretic/Ports/moc11.zip",
+      "size": 13341638,
+      "sha256": "91fb8f9b873922be817a82705f2eaa1231e15b2f35cbfc7231a3efb79f7741ce",
+      "crc32": 614026998
+    },
+    {
+      "id": 16861,
+      "archivePath": "levels/doom2/Ports/0-9/5l1c.zip",
+      "size": 4232838,
+      "sha256": "864f9e7a60ed94eb86db169879d8a30b971b7778e2c499485c51bf0f4f2e7984",
+      "crc32": 3467692520
+    },
+    {
+      "id": 16862,
+      "archivePath": "levels/doom2/Ports/a-c/cafebrk1.zip",
+      "size": 1479661,
+      "sha256": "77f94bc30fc2ccbfaeb422dffd3ce2f427c07b327b8af6abc4969c62919bfa1a",
+      "crc32": 4040488663
+    },
+    {
+      "id": 16911,
+      "archivePath": "levels/doom2/Ports/megawads/cchest4.zip",
+      "size": 23538160,
+      "sha256": "a696d7ce189ea612dfc50c29c499f3924c0bc22b2f5c7510f4db64105ad09f13",
+      "crc32": 251886806
+    },
+    {
+      "id": 16965,
+      "archivePath": "levels/doom2/Ports/m-o/ma_put.zip",
+      "size": 21074692,
+      "sha256": "127d13c1d1472a09098597edd337bda5e2ea0c4ed7901d40af524307b908b4be",
+      "crc32": 752161897
+    },
+    {
+      "id": 16966,
+      "archivePath": "levels/doom2/Ports/a-c/c-shock2.zip",
+      "size": 8686347,
+      "sha256": "877820938ad10399aac9f30c6635c75d1974621baf0e111af14b24f77f2177c1",
+      "crc32": 996148556
+    },
+    {
+      "id": 16974,
+      "archivePath": "levels/doom2/Ports/a-c/brfinal.zip",
+      "size": 21854253,
+      "sha256": "17488a3ee61b907f2b4367dc032a580539c4c42a5de5aad45fd6de7a9f89a048",
+      "crc32": 4185694963
+    },
+    {
+      "id": 17009,
+      "archivePath": "levels/strife/sabord.zip",
+      "size": 24623028,
+      "sha256": "155b0e2b36e3101bf43aedb36fcc591fa22785b69d66d5bd4b7fa5fc5e7285bc",
+      "crc32": 743291043
+    },
+    {
+      "id": 17028,
+      "archivePath": "levels/doom2/Ports/v-z/whodunit.zip",
+      "size": 86866320,
+      "sha256": "323339402f6381f3fbb5576911b61d421783579c3734ed704f6d25d4fc8e87be",
+      "crc32": 3981924239
+    },
+    {
+      "id": 17030,
+      "archivePath": "levels/doom2/Ports/d-f/frozent.zip",
+      "size": 5305990,
+      "sha256": "41091e3c1e67cd57e9af51fcc34e8bc6a360523bba5b4be4a18c15c4e03466bd",
+      "crc32": 2568393077
+    },
+    {
+      "id": 17053,
+      "archivePath": "levels/doom2/Ports/d-f/eye.zip",
+      "size": 946261,
+      "sha256": "1d7db43c64c97e19b47cdbc24256aa4af6d3b15be60ed8f31255ce3dd750a235",
+      "crc32": 2828200207
+    },
+    {
+      "id": 17055,
+      "archivePath": "levels/doom2/Ports/j-l/kuchitsu.zip",
+      "size": 619597,
+      "sha256": "c2a883a84b837b59d157c52d1d523cba97803a6615b80a2af3a78d24529fb3fd",
+      "crc32": 3862470823
+    },
+    {
+      "id": 17060,
+      "archivePath": "levels/doom2/m-o/mbm6yos.zip",
+      "size": 16554,
+      "sha256": "7adf7bf4528e97764f426b2c3e27db6f897a8e4ddf5b6ebf2ccb610823c3be2c",
+      "crc32": 2672143523
+    },
+    {
+      "id": 17082,
+      "archivePath": "levels/doom2/megawads/intercep.zip",
+      "size": 3900355,
+      "sha256": "07b6a762bec739378fb56b12283e5e3f00d1e14d9aa4d6da1beddc603cb8a35d",
+      "crc32": 2637973701
+    },
+    {
+      "id": 17105,
+      "archivePath": "levels/doom2/Ports/megawads/h_phobia.zip",
+      "size": 7304646,
+      "sha256": "76a7a1c88e3ef2b784e3e3685ee114a0c200da5e53336931e8f2ee05a2425801",
+      "crc32": 2695375462
+    },
+    {
+      "id": 17141,
+      "archivePath": "levels/doom2/Ports/s-u/scmain.zip",
+      "size": 105881297,
+      "sha256": "d5f96240ca56783e38473141d93355497e66ebbf887357646140a8367e54258a",
+      "crc32": 1801195475
+    },
+    {
+      "id": 17199,
+      "archivePath": "levels/doom2/Ports/d-f/fsknovlk.zip",
+      "size": 761722,
+      "sha256": "ac1e2687c506bd35d83927e46400058c7f28ec3f1a42a0645b645d0a45f78ecd",
+      "crc32": 3004467960
+    },
+    {
+      "id": 17221,
+      "archivePath": "levels/doom2/Ports/s-u/stardate.zip",
+      "size": 4995637,
+      "sha256": "4e2a73c60b1eab37bbb35a78706cb557020346f6532c293f45e1ec9c9ac3a0d4",
+      "crc32": 3127761798
+    },
+    {
+      "id": 17250,
+      "archivePath": "levels/doom/Ports/megawads/kdizd_12.zip",
+      "size": 24188427,
+      "sha256": "f1163cee170500abb79f2c9f40da79ef1b854183a68c3595fb2ad7440cb67a05",
+      "crc32": 1917741483
+    },
+    {
+      "id": 17259,
+      "archivePath": "levels/doom2/Ports/megawads/hellbnd.zip",
+      "size": 17469632,
+      "sha256": "04484acefb12ee496f662b085660c9f3fad92b519a29bc4a6814de3433d695fd",
+      "crc32": 3985393231
+    },
+    {
+      "id": 17281,
+      "archivePath": "levels/doom2/g-i/highlow5.zip",
+      "size": 461396,
+      "sha256": "851b60e1f16e9c48405a15bf4320ff418e9dd206c74c424464dcf09744de5e90",
+      "crc32": 1992826107
+    },
+    {
+      "id": 17305,
+      "archivePath": "levels/doom2/deathmatch/Ports/d-f/eyedea.zip",
+      "size": 59748,
+      "sha256": "9156766888e387dd48f3298a1f988190d55f7d1ac6ab88dce6d198f9d025684e",
+      "crc32": 771075587
+    },
+    {
+      "id": 17347,
+      "archivePath": "levels/doom2/Ports/d-f/fueldevr.zip",
+      "size": 2304259,
+      "sha256": "a29383bfec1e4247a8fb4de6a4a103dd0e708db998a0b95d657e40aaf8f347cf",
+      "crc32": 1072544294
+    },
+    {
+      "id": 17351,
+      "archivePath": "combos/ewpack.zip",
+      "size": 2925347,
+      "sha256": "4b2b82c7bc5a25f555f965b4792db572a11b423e914f9ba83976a8f45c3d1854",
+      "crc32": 1437266194
+    },
+    {
+      "id": 17390,
+      "archivePath": "levels/doom2/Ports/megawads/wooo.zip",
+      "size": 6914535,
+      "sha256": "6dcd82249f17088a55319af9ddfa268ba1af3a396793c854f9de7cfd97702830",
+      "crc32": 2778536089
+    },
+    {
+      "id": 17412,
+      "archivePath": "levels/doom2/deathmatch/Ports/megawads/32in2413.zip",
+      "size": 5083124,
+      "sha256": "4b89b591b68c07bd058ec54a9537f9a8c2536ffea322685b118cd7226908af71",
+      "crc32": 338623732
+    },
+    {
+      "id": 17415,
+      "archivePath": "levels/doom2/megawads/ur.zip",
+      "size": 9292587,
+      "sha256": "44db4e81a785031cbad4b32531debf9e51847515ff8a1103592dc6f87b93b117",
+      "crc32": 1741574255
+    },
+    {
+      "id": 17424,
+      "archivePath": "levels/doom2/megawads/d2twid.zip",
+      "size": 1964344,
+      "sha256": "e5ef240143640e537ab5b47239967ec9e70ba84a314ee40d3a2acb66757aed32",
+      "crc32": 4195835085
+    },
+    {
+      "id": 17426,
+      "archivePath": "levels/doom2/Ports/s-u/swtw.zip",
+      "size": 2719261,
+      "sha256": "ebd2317a3006614ce4afbd1f8c8294f34949e872860cbc2a17ed8de59d73aef7",
+      "crc32": 1356387717
+    },
+    {
+      "id": 17531,
+      "archivePath": "levels/doom2/Ports/megawads/white2.zip",
+      "size": 43518449,
+      "sha256": "cb42223ddfa3fbe8099e049dfdf41da18522a2083361f2aeabece6aca3cd55ac",
+      "crc32": 2415109974
+    },
+    {
+      "id": 17601,
+      "archivePath": "levels/doom2/Ports/m-o/mohu1.zip",
+      "size": 2643964,
+      "sha256": "9bc4a19d6dcdbada00c42b89cbf739cead78dcaff02bdd5cc72c4cd1e9a0f615",
+      "crc32": 2685519815
+    },
+    {
+      "id": 17625,
+      "archivePath": "levels/doom2/Ports/m-o/mohu2.zip",
+      "size": 1853849,
+      "sha256": "2484e121fe7967ebcdadaea4165d8ad72e75c5e565dc92846b7ae8f89e2ee7df",
+      "crc32": 4143646961
+    },
+    {
+      "id": 17631,
+      "archivePath": "levels/doom/Ports/v-z/wailhord.zip",
+      "size": 361901,
+      "sha256": "f8d1fcd8162d719d4a30a4b41085d3601f25b5fc42874108142f27372db18445",
+      "crc32": 3177475651
+    },
+    {
+      "id": 17641,
+      "archivePath": "themes/terrywads/uacmnnew.zip",
+      "size": 4118440,
+      "sha256": "c439594c92fd6ee7acaecb2305c2d48fbc5f0ffeb0f93521746deb90a9a9daba",
+      "crc32": 3335010146
+    },
+    {
+      "id": 17682,
+      "archivePath": "levels/doom2/Ports/megawads/zdcmp2.zip",
+      "size": 53885520,
+      "sha256": "90f0c41da832b50297deb32c9131590356ac0c8bb244c99b2ea922f9709508e5",
+      "crc32": 1907488851
+    },
+    {
+      "id": 17714,
+      "archivePath": "levels/doom2/megawads/d2ino.zip",
+      "size": 6666460,
+      "sha256": "cf584f4617395fc649fd3dd7c8c7d32a3c0246883aef06d1cc63c57b6ba84d64",
+      "crc32": 711707936
+    },
+    {
+      "id": 17717,
+      "archivePath": "levels/hexen/j-l/kaiser_28.zip",
+      "size": 1298117,
+      "sha256": "ba1e0dd55adf4f6f3e0b585233d196520f1c2fb0e5050201734b681678125efc",
+      "crc32": 1958371368
+    },
+    {
+      "id": 17722,
+      "archivePath": "levels/doom2/Ports/p-r/pirates.zip",
+      "size": 26862774,
+      "sha256": "71df069d040d8dce06584e9bc3a2037fb23f49cfcfe1fa31726b386a3e6f36be",
+      "crc32": 1339413122
+    },
+    {
+      "id": 17768,
+      "archivePath": "levels/doom2/Ports/v-z/youdig.zip",
+      "size": 871259,
+      "sha256": "04612e9bf3a6c8aeff39ebb737f0e4ec7d58296fb7e14ed7f7ba77b9a094db45",
+      "crc32": 3235568119
+    },
+    {
+      "id": 17826,
+      "archivePath": "combos/brutalst.zip",
+      "size": 40079,
+      "sha256": "1c02b37a9ecc5b878683cea632026909dac5a07f616b48e93b997055e59569ff",
+      "crc32": 4137717160
+    },
+    {
+      "id": 17849,
+      "archivePath": "levels/doom2/Ports/a-c/bldstlp.zip",
+      "size": 42126796,
+      "sha256": "a9334d553ce6b870062a19dce726e3c33941f5281a4fc76ae70b4ab1da0b3e07",
+      "crc32": 1918157124
+    },
+    {
+      "id": 17852,
+      "archivePath": "levels/doom2/Ports/megawads/wooo2.zip",
+      "size": 13402768,
+      "sha256": "360277887cc90d30bccaec2f7353d6662ab817893e892e41571d329563369ede",
+      "crc32": 1519537529
+    },
+    {
+      "id": 17868,
+      "archivePath": "levels/doom2/Ports/megawads/resurge.zip",
+      "size": 13860290,
+      "sha256": "4d3e4bfed4a1b6c21a764379fbc394fd660cab602e276102f2feaceb35259aaa",
+      "crc32": 1211130483
+    },
+    {
+      "id": 17914,
+      "archivePath": "levels/doom2/deathmatch/Ports/p-r/ragectf.zip",
+      "size": 8231628,
+      "sha256": "e1f080de7f43db9e4cbc75a3eb29f9b5943380c3608ef156cbb5a5fb6f2d2269",
+      "crc32": 2306268164
+    },
+    {
+      "id": 17915,
+      "archivePath": "levels/doom/Ports/d-f/draftex.zip",
+      "size": 1800609,
+      "sha256": "b776fcf267e56e6cfa2243edc13abe8b09f26456d02f4f3bd744acd4397902e0",
+      "crc32": 3787112569
+    },
+    {
+      "id": 17917,
+      "archivePath": "levels/doom2/Ports/megawads/gd.zip",
+      "size": 8832905,
+      "sha256": "48accac85af296534565e4c6cbc4cb7312e70756012c327b3d7c1c14c9872dc9",
+      "crc32": 1972924133
+    },
+    {
+      "id": 17943,
+      "archivePath": "levels/doom2/Ports/megawads/mayhem14.zip",
+      "size": 7311629,
+      "sha256": "ce8d722d62d49d62b7a1c00f21ab505e949ced3c2445d3c002e1e037ba162377",
+      "crc32": 2188268904
+    },
+    {
+      "id": 17954,
+      "archivePath": "levels/doom2/Ports/a-c/bauhaus.zip",
+      "size": 2970454,
+      "sha256": "4e98608d0c9e88033f0c89c25b58fc9340f8ceb0d7ccc47a1f7c1fe03fe452e6",
+      "crc32": 657865189
+    },
+    {
+      "id": 17969,
+      "archivePath": "levels/doom2/Ports/megawads/32in2414.zip",
+      "size": 14169778,
+      "sha256": "5be5d47e87048a751c976a55be1ce68400ff8a9de9e4a9ad071e3d361cf8c962",
+      "crc32": 720895258
+    },
+    {
+      "id": 18049,
+      "archivePath": "levels/doom2/Ports/megawads/valiant.zip",
+      "size": 25605504,
+      "sha256": "067d649f2a845386ea20ad20b458125143ead3e6f1dbfb4e161ca0eb8f159121",
+      "crc32": 3161551614
+    },
+    {
+      "id": 18069,
+      "archivePath": "levels/doom2/Ports/a-c/crumpets.zip",
+      "size": 1447751,
+      "sha256": "0b147d5bd7e893cf93ef26b07393228657811ca33821245bc579fc6312d98ce8",
+      "crc32": 3630608008
+    },
+    {
+      "id": 18079,
+      "archivePath": "levels/doom2/Ports/p-r/rc-dc.zip",
+      "size": 5887037,
+      "sha256": "79abf275409dc66fc4bdf5f060af18e572ca831c55374fe79fb8c1083e796661",
+      "crc32": 3924625769
+    },
+    {
+      "id": 18080,
+      "archivePath": "levels/doom2/Ports/p-r/pinnacle.zip",
+      "size": 10265936,
+      "sha256": "5266ff4a24dff9540a45b7ed8afabcfa56eb3c556d38a9e2904962c54442ce3e",
+      "crc32": 3109801339
+    },
+    {
+      "id": 18117,
+      "archivePath": "levels/doom/Ports/g-i/hadron.zip",
+      "size": 1013020,
+      "sha256": "cb1186dd06735c223abc52a12a4edadbe80b610c5258514be26c0a7ab4d47c6c",
+      "crc32": 783607026
+    },
+    {
+      "id": 18126,
+      "archivePath": "levels/doom2/Ports/g-i/ge5-pd.zip",
+      "size": 36743795,
+      "sha256": "949ec43892308b39c80441a871a9dc9be04d5f5698cb7393954da9a8202ddcdd",
+      "crc32": 2576785956
+    },
+    {
+      "id": 18168,
+      "archivePath": "levels/doom2/Ports/megawads/sunlust.zip",
+      "size": 24388254,
+      "sha256": "46bc1fe72abec5ad06739b91657f3ed2fed1fda967cd38e6faa4a1701999d64a",
+      "crc32": 4133116689
+    },
+    {
+      "id": 18174,
+      "archivePath": "levels/doom2/Ports/p-r/plasmap.zip",
+      "size": 2668452,
+      "sha256": "af45008bca63299a76ad060efdd60f705977ebe5a40d49bf0e9389e00e229af0",
+      "crc32": 1367003003
+    },
+    {
+      "id": 18189,
+      "archivePath": "levels/doom2/deathmatch/Ports/d-f/dbabrm.zip",
+      "size": 37180948,
+      "sha256": "0c89fb9a8e19b02a4d30c8619c9eeb03d7191da2c649fb394f91dc6205b3cb66",
+      "crc32": 3758148119
+    },
+    {
+      "id": 18192,
+      "archivePath": "levels/doom2/d-f/erkatane.zip",
+      "size": 1271126,
+      "sha256": "276da5fc69ba5ba6808e9a9d686e252a292cb5402d25be41786a976fe4ff8ae2",
+      "crc32": 2805046687
+    },
+    {
+      "id": 18197,
+      "archivePath": "levels/doom2/Ports/s-u/spacwars.zip",
+      "size": 57859435,
+      "sha256": "e3dde3a6723538b7fd1d23d4da6c0d53d15346c5571985c6a325b734146070ca",
+      "crc32": 466567209
+    },
+    {
+      "id": 18205,
+      "archivePath": "levels/doom2/Ports/megawads/50shades.zip",
+      "size": 5464818,
+      "sha256": "e599ab0498bf8edb86eca2933ca7c400c121201e55848bd931cc09778e2b36d5",
+      "crc32": 125788502
+    },
+    {
+      "id": 18249,
+      "archivePath": "levels/doom2/Ports/megawads/skuldash.zip",
+      "size": 19038255,
+      "sha256": "5e2950a68eae30dd5300ea526277ffcbd1643526abfe56c004b55337f3b77b94",
+      "crc32": 646997068
+    },
+    {
+      "id": 18265,
+      "archivePath": "levels/doom2/Ports/megawads/swideath.zip",
+      "size": 1586524,
+      "sha256": "54f52b19891ed0541c3d26bf1148cf747ab38c24ae38bbe65686058f94429125",
+      "crc32": 1329949229
+    },
+    {
+      "id": 18292,
+      "archivePath": "combos/instadm.zip",
+      "size": 1034454,
+      "sha256": "bd17782ef50e57f5478bf2be5613d89f6243cdb264f75b1717bf52b0e15f93de",
+      "crc32": 655212134
+    },
+    {
+      "id": 18294,
+      "archivePath": "levels/doom2/Ports/j-l/ludicrm.zip",
+      "size": 974824,
+      "sha256": "9a640c2bac5cfc62e13d3a138da8e2af9b2aaa3abf39cab5e3a4f440085ce816",
+      "crc32": 1374302063
+    },
+    {
+      "id": 18301,
+      "archivePath": "levels/doom/s-u/shpo1.zip",
+      "size": 454333,
+      "sha256": "ab7228ef1041f14ef02f71db942fc0f12ea8a3ce27719b2ba93615c71643cd4b",
+      "crc32": 2716780460
+    },
+    {
+      "id": 18315,
+      "archivePath": "levels/doom2/Ports/megawads/bstain.zip",
+      "size": 11661669,
+      "sha256": "ba5f3d0fcb34ac23f0a6addccb67a246583fe69f10edc663f7c960724e66de8a",
+      "crc32": 3263827090
+    },
+    {
+      "id": 18328,
+      "archivePath": "levels/doom/Ports/d-f/e1m8b.zip",
+      "size": 220162,
+      "sha256": "ac2f59b0f7218bad8a3958b87f829191f74f0a1dc327a1c5a9e9ae6fc47bba70",
+      "crc32": 1463666850
+    },
+    {
+      "id": 18331,
+      "archivePath": "levels/doom2/Ports/a-c/comatose.zip",
+      "size": 7226464,
+      "sha256": "f223ffcfb50b338a9943ce916fe4cfc89e1fecfcbea10b547eb0ef0688a78428",
+      "crc32": 857986716
+    },
+    {
+      "id": 18363,
+      "archivePath": "levels/heretic/Ports/elfgp.zip",
+      "size": 3776722,
+      "sha256": "db706b598edfe2e366cd0ff2fac4deaaa22fa877b24e471730ddd2c3cd187649",
+      "crc32": 278770104
+    },
+    {
+      "id": 18385,
+      "archivePath": "levels/doom/Ports/megawads/dtwid-le.zip",
+      "size": 3840489,
+      "sha256": "e2c8076a6a1b20f23df011025bec149df98149c154772e67f22792b95099c394",
+      "crc32": 1236676019
+    },
+    {
+      "id": 18491,
+      "archivePath": "levels/doom/Ports/j-l/killed.zip",
+      "size": 714062,
+      "sha256": "a1f0ffd6e05f8efaf693dee461e2f579ecc94e6447defb43f107c4894181c84e",
+      "crc32": 3132658073
+    },
+    {
+      "id": 18503,
+      "archivePath": "levels/doom2/Ports/megawads/jpcp.zip",
+      "size": 13575267,
+      "sha256": "2d9d54a4092252031cc038197d6bddc25cd692f4071eec76726cdca4bb70ce63",
+      "crc32": 3745127628
+    },
+    {
+      "id": 18505,
+      "archivePath": "levels/doom2/Ports/megawads/aaliens.zip",
+      "size": 39885868,
+      "sha256": "1c9d1e256a44bab531c8017e5a590cdcc51ac4411f154446c694589054ec2884",
+      "crc32": 1555373544
+    },
+    {
+      "id": 18515,
+      "archivePath": "levels/doom2/Ports/megawads/thtthren.zip",
+      "size": 13639403,
+      "sha256": "52f91943748504855a68ede761e86c228931ed898ca2b1ee577909f1d3928650",
+      "crc32": 377520838
+    },
+    {
+      "id": 18547,
+      "archivePath": "levels/doom/Ports/a-c/aa_e1.zip",
+      "size": 3137565,
+      "sha256": "c262eabc985ae79c5b6af5145329f401c0c28d8e5b5b4bd987547c871b43d7b3",
+      "crc32": 2827801218
+    },
+    {
+      "id": 18564,
+      "archivePath": "levels/doom2/Ports/megawads/mutiny.zip",
+      "size": 5553765,
+      "sha256": "40d20af83cbbb5ff0dd0c9ffae29b47bc6176042a26fa0cd9f6ef090652a03ca",
+      "crc32": 1011740996
+    },
+    {
+      "id": 18589,
+      "archivePath": "levels/doom2/Ports/megawads/echelon.zip",
+      "size": 7699472,
+      "sha256": "53273178bf3a47acb5a499dece6bff2ebd0cdb6672bfbd6777e437f46b8a98f1",
+      "crc32": 1956827705
+    },
+    {
+      "id": 18615,
+      "archivePath": "levels/doom2/Ports/j-l/legher.zip",
+      "size": 7157117,
+      "sha256": "6e485aabd244c9e0f1b6b204e0f455de4ddd0027bc8c5d8ecd740112156bdc58",
+      "crc32": 176611214
+    },
+    {
+      "id": 18622,
+      "archivePath": "levels/doom2/Ports/m-o/ma_wrp.zip",
+      "size": 11531183,
+      "sha256": "0495d18b6af75fcda3ad5bc7bb34019de2d4cb51b2e90e0a23e9a63adfaa9055",
+      "crc32": 1421567510
+    },
+    {
+      "id": 18645,
+      "archivePath": "levels/doom/Ports/megawads/neis.zip",
+      "size": 6431036,
+      "sha256": "2cbc625a7bb5f0796046fc42b478f5b375060899366d652432375f26f50da66a",
+      "crc32": 3989750233
+    },
+    {
+      "id": 18652,
+      "archivePath": "levels/doom/Ports/g-i/hadrone2.zip",
+      "size": 1095210,
+      "sha256": "0088d86b9563b37c2e9138c8217b52349b37a2a8cdb615ba09426d3dc0207ee4",
+      "crc32": 4258643839
+    },
+    {
+      "id": 18656,
+      "archivePath": "levels/doom2/deathmatch/Ports/megawads/aeondm.zip",
+      "size": 88678964,
+      "sha256": "6c7f20aeb47b779b7ad3dc538fa8abf085e9f48ba7fbe11a00dbac0239b3664d",
+      "crc32": 230671734
+    },
+    {
+      "id": 18665,
+      "archivePath": "levels/doom2/Ports/m-o/miasma.zip",
+      "size": 2535793,
+      "sha256": "75568a9fe44eccd0f7ceb0fba46a2de5deb223da9de8e7a122700580853bcfbd",
+      "crc32": 909242234
+    },
+    {
+      "id": 18697,
+      "archivePath": "levels/doom2/Ports/s-u/satchap.zip",
+      "size": 1873131,
+      "sha256": "123ba2b74c5e07e7c16e7210a540018f8034946613de0663a417a80b462466ee",
+      "crc32": 1012037819
+    },
+    {
+      "id": 18724,
+      "archivePath": "levels/doom2/Ports/v-z/watrsp.zip",
+      "size": 7398134,
+      "sha256": "99bcfadc9bbc8a87708f19aa21e1ac8e275e9482ed4e74074b718bd28bf903bb",
+      "crc32": 2477521207
+    },
+    {
+      "id": 18726,
+      "archivePath": "levels/doom2/Ports/m-o/mek-catk.zip",
+      "size": 8424134,
+      "sha256": "96ceaa083e86b6d2cbe38782971fe90162e868f659ec03d709204bbf72bb8ac3",
+      "crc32": 3649824023
+    },
+    {
+      "id": 18728,
+      "archivePath": "levels/doom2/Ports/d-f/dhs-lutz.zip",
+      "size": 11240319,
+      "sha256": "fcac19f07d92a2e0a33e10426160f4c6c6f53456df63c5409562d63a2e4d0bae",
+      "crc32": 2597295032
+    },
+    {
+      "id": 18729,
+      "archivePath": "levels/doom2/Ports/d-f/disjunct.zip",
+      "size": 11194507,
+      "sha256": "5d1bb17f6df76877f935b4dd13681640107f1adcfcaf486031364daba7f91ebb",
+      "crc32": 3128127522
+    },
+    {
+      "id": 18738,
+      "archivePath": "levels/doom2/Ports/megawads/suitcgor.zip",
+      "size": 10352978,
+      "sha256": "8b3c98d16be02a751262e2fb88087c13d6cbc95c6be8710eb78700f7b5ddeae5",
+      "crc32": 2448921732
+    },
+    {
+      "id": 18746,
+      "archivePath": "levels/doom2/Ports/p-r/planisf2.zip",
+      "size": 759446,
+      "sha256": "2bbbd79eb9688f4d6edbc2c22c1a40e45d9ead56d95804847080c5869ba81a7c",
+      "crc32": 1033880326
+    },
+    {
+      "id": 18748,
+      "archivePath": "levels/doom2/megawads/btsx_e1.zip",
+      "size": 18652774,
+      "sha256": "9f6d2fba63e20e2fddd5a1012813da1087b751f9311d3d8bf4757f69373c2c9a",
+      "crc32": 3261313579
+    },
+    {
+      "id": 18805,
+      "archivePath": "levels/doom2/Ports/m-o/olnoname.zip",
+      "size": 5333464,
+      "sha256": "abbfbc3977480f5f80251f9a7305c2cfb1f1a32dd8643520ff61790e6f8ffc1f",
+      "crc32": 3742524955
+    },
+    {
+      "id": 18807,
+      "archivePath": "levels/doom2/Ports/s-u/sd20x7.zip",
+      "size": 7900619,
+      "sha256": "d3c4e31327348feace4d3acda2dc44310ec93421816aeca80a71f8b641858cf5",
+      "crc32": 3548834570
+    },
+    {
+      "id": 18808,
+      "archivePath": "levels/doom2/Ports/s-u/sotnr.zip",
+      "size": 36322986,
+      "sha256": "0ff5be1b9204f00af3251d69a61a2cbe85dd699cbf7fd8d498e7d717a422374a",
+      "crc32": 2417696935
+    },
+    {
+      "id": 18810,
+      "archivePath": "levels/doom2/megawads/tntr.zip",
+      "size": 8619240,
+      "sha256": "aa64d4f3e713e4c7349c86d02731428c19e1f403f87e7d589d22e663a446cba8",
+      "crc32": 3356701738
+    },
+    {
+      "id": 18816,
+      "archivePath": "levels/hexen/a-c/curse2.zip",
+      "size": 4796696,
+      "sha256": "d99e4f39ff92828d0f132b51f40b9fc62491de4b248bc1040249612992fe12e5",
+      "crc32": 3668305003
+    },
+    {
+      "id": 18866,
+      "archivePath": "levels/doom2/Ports/j-l/lilith.zip",
+      "size": 41452572,
+      "sha256": "3a888662e3eef7eb35abd193de210a458f3ad7bb2df9d608d6e7371fcc902d2d",
+      "crc32": 1674151402
+    },
+    {
+      "id": 18910,
+      "archivePath": "levels/doom2/deathmatch/Ports/megawads/32in2416.zip",
+      "size": 11136954,
+      "sha256": "2cbb0c5ba3e10fb3ddb73082a0f497b9caa6c8d215e90b94f06c397d4817b79a",
+      "crc32": 2745088642
+    },
+    {
+      "id": 18927,
+      "archivePath": "levels/doom2/Ports/d-f/dt-lutz.zip",
+      "size": 1946052,
+      "sha256": "4ab851b8c124f559f3d6da33efdfc21435a0754589d0d16b2885db59177ff4bb",
+      "crc32": 2036193290
+    },
+    {
+      "id": 18929,
+      "archivePath": "levels/doom2/deathmatch/Ports/p-r/pyrrhic.zip",
+      "size": 731797,
+      "sha256": "f9551af5cb649719481bbc78e99b934053e9578da2093a9eb5779474e3c9cd0d",
+      "crc32": 955672110
+    },
+    {
+      "id": 18938,
+      "archivePath": "levels/doom2/Ports/a-c/cryogenics.zip",
+      "size": 6315888,
+      "sha256": "07c20074779362e1784394f34fdf108d63f5509f69ab19fa988f1805be31a797",
+      "crc32": 2991063619
+    },
+    {
+      "id": 18968,
+      "archivePath": "levels/doom2/Ports/a-c/breach.zip",
+      "size": 10297510,
+      "sha256": "b25397294f3804055e24dd5bb70993a43decefe391b67b1da9b1021a2418c932",
+      "crc32": 2924161823
+    },
+    {
+      "id": 19013,
+      "archivePath": "levels/doom2/Ports/s-u/thegiven.zip",
+      "size": 4501931,
+      "sha256": "d64b5cdff40af2281c8cc6f15f4e4dce32f50702105c22bb440fdd9c4e152af9",
+      "crc32": 1374793034
+    },
+    {
+      "id": 19023,
+      "archivePath": "levels/doom2/deathmatch/Ports/megawads/progduel2.zip",
+      "size": 38438590,
+      "sha256": "db7144c1a46ac1ec0857128261bffcb88bf0957417d66cb75e8d2a4e48c62e3e",
+      "crc32": 3749910933
+    },
+    {
+      "id": 19060,
+      "archivePath": "levels/doom2/Ports/d-f/dupart1.zip",
+      "size": 24583494,
+      "sha256": "b0357dc87eb685c473a46ad7e4ddc2b7e4ea435478bf2d3802401f43442735d8",
+      "crc32": 2150966971
+    },
+    {
+      "id": 19061,
+      "archivePath": "levels/doom2/Ports/m-o/maskimxul.zip",
+      "size": 11021103,
+      "sha256": "e7a88350a59dc56bc5a21a51291bfe896734457748a49633afb046f39b82be67",
+      "crc32": 967586280
+    },
+    {
+      "id": 19070,
+      "archivePath": "levels/doom2/Ports/p-r/portglacia.zip",
+      "size": 5149863,
+      "sha256": "7fc8140cee7bd3d9fdea8e8f9442c712ceb20c8acd9e054bc9ee499f5f41a3c7",
+      "crc32": 1952501390
+    },
+    {
+      "id": 19083,
+      "archivePath": "levels/doom2/Ports/s-u/uof.zip",
+      "size": 41141122,
+      "sha256": "1c526f624d3f27bbf6b175848a4a8a993e6ae361645805cd207867f36dc75a1f",
+      "crc32": 2618264009
+    },
+    {
+      "id": 19179,
+      "archivePath": "levels/doom2/Ports/megawads/strg.zip",
+      "size": 20710259,
+      "sha256": "a742467fbd6ed4b274acd5902597469ab8c5e4723cfb3e86aa2c8e5fbfe8603a",
+      "crc32": 2697745105
+    },
+    {
+      "id": 19185,
+      "archivePath": "levels/doom/megawads/rekkr.zip",
+      "size": 14152590,
+      "sha256": "c28a32699a58c976c135f8d5bcc270f2801a88019fc8a1d7b4805a54cb0b8429",
+      "crc32": 4028109310
+    },
+    {
+      "id": 19188,
+      "archivePath": "levels/doom2/Ports/s-u/supplydp.zip",
+      "size": 9318838,
+      "sha256": "0cf15bc151434788caa9b0e54a43a931d73e40a66ed4a3f963597bbbef6b6c04",
+      "crc32": 4020088851
+    },
+    {
+      "id": 19212,
+      "archivePath": "levels/doom2/Ports/d-f/demonastery.zip",
+      "size": 2458233,
+      "sha256": "307ba01a522f0c659ecb339254c7155f6e398d98507727a34763fe32232041bf",
+      "crc32": 2360962509
+    },
+    {
+      "id": 19225,
+      "archivePath": "levels/doom2/Ports/s-u/t-maya.zip",
+      "size": 6519099,
+      "sha256": "899872ed9a22dcad232874d26f96497b76b63fe06739116e0d5862464ad2e81d",
+      "crc32": 203358525
+    },
+    {
+      "id": 19234,
+      "archivePath": "levels/doom2/Ports/megawads/exomoon.zip",
+      "size": 9779562,
+      "sha256": "6ea4d282d170c13a7da49d6a71386d1d1b5eda8cdeae35147a539e2c4e9dc4f2",
+      "crc32": 2919448591
+    },
+    {
+      "id": 19238,
+      "archivePath": "levels/doom2/Ports/m-o/motm.zip",
+      "size": 6360544,
+      "sha256": "ca44dfa3c93e7740af824eca94484f669ff30ab4b5c086c8b1837c1d7027fa16",
+      "crc32": 2867048571
+    },
+    {
+      "id": 19248,
+      "archivePath": "levels/doom2/megawads/doom404.zip",
+      "size": 1097423,
+      "sha256": "a06be54cb8c0885e85f793f3c91a63a37f842369414e3c2898b3ae8935e82ba6",
+      "crc32": 2184591738
+    },
+    {
+      "id": 19249,
+      "archivePath": "levels/doom2/Ports/p-r/preacher.zip",
+      "size": 15743862,
+      "sha256": "1d4e34b077d0f4c36af0b7345803277b3be5cbe27eab08d53154ac9ecb9d0938",
+      "crc32": 3032588918
+    },
+    {
+      "id": 19266,
+      "archivePath": "levels/doom2/Ports/d-f/dead-wire.zip",
+      "size": 11119108,
+      "sha256": "c851408020cb2f9a2c3be38b70b67d60aaeae2ad5d779147d9e9a79f320977b5",
+      "crc32": 462057173
+    },
+    {
+      "id": 19278,
+      "archivePath": "levels/doom/Ports/s-u/sgnsym.zip",
+      "size": 2249176,
+      "sha256": "e22b5f70852bdec19ed57ba7c467b7da0ea95dfaa6a4457379d16ee6888073b3",
+      "crc32": 537473872
+    },
+    {
+      "id": 19304,
+      "archivePath": "levels/doom2/Ports/megawads/eviternity.zip",
+      "size": 49938319,
+      "sha256": "ad2f8b73108df7e4d3843d46a9e903238ac7e321ae9281f8c61f67fb92983656",
+      "crc32": 351361465
+    },
+    {
+      "id": 19334,
+      "archivePath": "levels/doom2/deathmatch/Ports/megawads/32in24-17.zip",
+      "size": 11818410,
+      "sha256": "62951a705f8f9724857b2723a49eaad5466e86f6296081324e9dd8b53da4e180",
+      "crc32": 3693746834
+    },
+    {
+      "id": 19353,
+      "archivePath": "levels/doom2/Ports/d-f/entropy.zip",
+      "size": 6060774,
+      "sha256": "c9a03ea68f512bfe4ebb578793bbe034c2b8ffc2f38ae5e014ab2c03c7bdb5d0",
+      "crc32": 38997920
+    },
+    {
+      "id": 19364,
+      "archivePath": "levels/doom2/Ports/v-z/vercit.zip",
+      "size": 12244537,
+      "sha256": "0e3945a003b426cd1f2741a7a41ba0c1dc16f30e9d30d453072d8621ea41e8b3",
+      "crc32": 3004810657
+    },
+    {
+      "id": 19369,
+      "archivePath": "levels/doom/Ports/s-u/sigil_v1_23.zip",
+      "size": 3270168,
+      "sha256": "4e3fef70a8a20abbf91c48562334f69d631c7b483a020642044dd4da9df7cf76",
+      "crc32": 1079371293
+    },
+    {
+      "id": 19382,
+      "archivePath": "levels/heretic/Ports/wayfarer.zip",
+      "size": 18370516,
+      "sha256": "3119dfa24dcfff05da37d7fe946dea3214b13e28021a70c24c82280f6fa97e53",
+      "crc32": 3381631821
+    },
+    {
+      "id": 19386,
+      "archivePath": "levels/doom/Ports/megawads/lunar.zip",
+      "size": 1764463,
+      "sha256": "8bafb9869ed61f3f9ced019b3acc9b91810d86cb6649617c7479ba925355172c",
+      "crc32": 4054520090
+    },
+    {
+      "id": 19409,
+      "archivePath": "levels/doom2/Ports/d-f/droom.zip",
+      "size": 922613,
+      "sha256": "e0d59b88dc69179eaa905b14eeb16ae7eb4902ff989216c7994ccfaab7cd536a",
+      "crc32": 2122911755
+    },
+    {
+      "id": 19453,
+      "archivePath": "levels/doom2/Ports/g-i/hf-v100b.zip",
+      "size": 23985037,
+      "sha256": "0ab8a557c642b6b018b159e0ea68a94e462977f28c9aa7822b90626507bf7d6f",
+      "crc32": 655802103
+    },
+    {
+      "id": 19459,
+      "archivePath": "levels/doom2/Ports/p-r/remnant.zip",
+      "size": 6085656,
+      "sha256": "9db6bcc08ce51ea95640725948c15d154b65689738ec2b19a3e26a36d7b28a18",
+      "crc32": 3485919770
+    },
+    {
+      "id": 19487,
+      "archivePath": "levels/doom2/Ports/a-c/alienated.zip",
+      "size": 27302415,
+      "sha256": "61ac8a544ac2c1946ff7d173f33d3729e317c229bd87740cd6a96f6e48fc4270",
+      "crc32": 2538957026
+    },
+    {
+      "id": 19493,
+      "archivePath": "levels/doom2/Ports/megawads/hocus.zip",
+      "size": 36237700,
+      "sha256": "d4fa3e652c98ed93026e9f3609a0135ac1b19b783a44d203a39f7c707381473f",
+      "crc32": 402060107
+    },
+    {
+      "id": 19494,
+      "archivePath": "levels/heretic/Ports/swake.zip",
+      "size": 4614338,
+      "sha256": "05d1adcfff8584c1a4d63606d93f3a7dd3405a38f4fe0460bd91021c7462e579",
+      "crc32": 3519538943
+    },
+    {
+      "id": 19517,
+      "archivePath": "levels/doom2/Ports/megawads/joi_lstcv15.zip",
+      "size": 39900946,
+      "sha256": "76e100fc4d29d73f357474347d58388442be355749bcf77a58ce438ac105c01a",
+      "crc32": 2964659797
+    },
+    {
+      "id": 19544,
+      "archivePath": "levels/doom2/Ports/s-u/tartarus.zip",
+      "size": 2541830,
+      "sha256": "53e8076c9d6ddcbee4f27a65907349a60d2d9965f15a6c7a58f7b994884ab2ed",
+      "crc32": 51394510
+    },
+    {
+      "id": 19559,
+      "archivePath": "levels/doom2/Ports/megawads/rl2.zip",
+      "size": 12737259,
+      "sha256": "f2dad0284e24ee08c776de0b60cf0c0d5874866dbc95b28bec59e982ba8a8301",
+      "crc32": 2440589723
+    },
+    {
+      "id": 19567,
+      "archivePath": "levels/doom2/Ports/megawads/nova3.zip",
+      "size": 23827362,
+      "sha256": "234df07d3c13fb97ec43a3abf129114b2169af597ef1db02521cb4dd9bf0814b",
+      "crc32": 2076288486
+    },
+    {
+      "id": 19580,
+      "archivePath": "levels/doom2/Ports/g-i/infra01.zip",
+      "size": 2864753,
+      "sha256": "3959c264a983ece8c1ee4df37df88687e098a308f9758e84df4ee1dd8699cddc",
+      "crc32": 3895600641
+    },
+    {
+      "id": 19582,
+      "archivePath": "levels/doom2/m-o/mutabor.zip",
+      "size": 1542042,
+      "sha256": "ab78b4e2cac9de4e6af4b3d3d54e5311dd74c6691be79efdd5bf9c80f32dd61b",
+      "crc32": 3378140367
+    },
+    {
+      "id": 19590,
+      "archivePath": "levels/heretic/Ports/her_qfcs.zip",
+      "size": 2883316,
+      "sha256": "174985c598fc5f864132c3d881b8c00ec61ab2763ca71c3d45becbebcb96b642",
+      "crc32": 2251541036
+    },
+    {
+      "id": 19603,
+      "archivePath": "levels/doom2/Ports/d-f/dzintxen.zip",
+      "size": 19489510,
+      "sha256": "5e6af2b4d2ff02b2d7a03fd442fc5b3b21921af3c6eaabd84b7bd2917087b68f",
+      "crc32": 2928551079
+    },
+    {
+      "id": 19627,
+      "archivePath": "levels/doom2/megawads/akeldama.zip",
+      "size": 7637985,
+      "sha256": "ddfd46af46b1126da8bdd7403754d407ea447a572872c828c854618cb8b29e96",
+      "crc32": 372940155
+    },
+    {
+      "id": 19637,
+      "archivePath": "levels/doom2/Ports/s-u/technicolor.zip",
+      "size": 47478542,
+      "sha256": "25d896052b1753bdf078be3c29eaa21eff6490b8aadd8c70ee1322ff3f7e9f4e",
+      "crc32": 1966407870
+    },
+    {
+      "id": 19641,
+      "archivePath": "levels/doom2/Ports/a-c/anta_req.zip",
+      "size": 12793564,
+      "sha256": "f81e4a3e818b308438d322a1a716c53c43327ffa8e1ed04ab880a5221ea37f2e",
+      "crc32": 115785295
+    },
+    {
+      "id": 19681,
+      "archivePath": "levels/doom2/megawads/btsx_e2.zip",
+      "size": 27988469,
+      "sha256": "2365b9ff5884027523553519830884cc85106c483fdf19c0f2bbe75155b60331",
+      "crc32": 1311639690
+    },
+    {
+      "id": 19695,
+      "archivePath": "levels/doom/Ports/g-i/hadrone3.zip",
+      "size": 2065041,
+      "sha256": "dac509a77d11d72130d848b1977a3d6b09b853ab53e32059624880756bd9b9e3",
+      "crc32": 1487409706
+    },
+    {
+      "id": 19703,
+      "archivePath": "levels/doom2/Ports/s-u/shangril.zip",
+      "size": 3231847,
+      "sha256": "00199b7d49e2df45ec4370f30ebbe0640483047e259cf4254f504c15d56765d3",
+      "crc32": 3583856849
+    },
+    {
+      "id": 19710,
+      "archivePath": "levels/doom2/Ports/megawads/ph_25yoe.zip",
+      "size": 3437480,
+      "sha256": "353412beabad4095a6e91587ddcbc4c32aa4dd0ed8aeb2e6230bb6fe9873b6a2",
+      "crc32": 838510973
+    },
+    {
+      "id": 19711,
+      "archivePath": "levels/doom2/megawads/3iac.zip",
+      "size": 3563813,
+      "sha256": "5845c4cf82c91bbe16288b5433730b8b4ef0d44c950b6f84b82c675d46b65a24",
+      "crc32": 1764091073
+    },
+    {
+      "id": 19736,
+      "archivePath": "levels/doom2/Ports/megawads/180mpv.zip",
+      "size": 10032263,
+      "sha256": "6dab268edd19bb78bea3634ceba57616a7993178ac37d876f43dbd947b67c263",
+      "crc32": 1161609593
+    },
+    {
+      "id": 19737,
+      "archivePath": "levels/doom2/megawads/rudy2.zip",
+      "size": 6579416,
+      "sha256": "e52eb5ea6247845c6591a27020b408a1bcf4664e11b755bec71240acaf0745aa",
+      "crc32": 2685927617
+    },
+    {
+      "id": 19778,
+      "archivePath": "levels/doom2/Ports/megawads/boatyboat.zip",
+      "size": 14482865,
+      "sha256": "2233a4d5fa4fa18a9d3ec5e61a7ce164e489a39ab7c00ddb0aec4ef78ddf63e1",
+      "crc32": 3385938945
+    },
+    {
+      "id": 19852,
+      "archivePath": "levels/doom2/deathmatch/megawads/bourgfix.zip",
+      "size": 26997595,
+      "sha256": "9d874ec62d3a2ee20c9a17a32cd4a4099c35a3596ebd8b8333cf8cfce9a633b5",
+      "crc32": 864116431
+    },
+    {
+      "id": 19867,
+      "archivePath": "levels/doom2/Ports/g-i/heartland.zip",
+      "size": 47443751,
+      "sha256": "55743d3ca71f9d72aad70ed454f61765d9d0a1eeb87121acb38939f823dec728",
+      "crc32": 1965393547
+    },
+    {
+      "id": 19868,
+      "archivePath": "levels/doom2/Ports/a-c/at.zip",
+      "size": 26472466,
+      "sha256": "dae5b79b19df37d476580bb4ea5d2b1037fa3deff2f55fa66f6df40550c86091",
+      "crc32": 1555636415
+    },
+    {
+      "id": 19884,
+      "archivePath": "levels/doom/s-u/ure2020.zip",
+      "size": 3273385,
+      "sha256": "af527ab06cf1eccaef2e3846aa13917c9ddc44e86c5a27e582624004068b234d",
+      "crc32": 2185611101
+    },
+    {
+      "id": 19892,
+      "archivePath": "levels/doom2/Ports/megawads/mscp_v1b.zip",
+      "size": 25051502,
+      "sha256": "0e708e0e871a583d522b09c45ba2f00466a66c957f408aad5f710e19fb1a09cc",
+      "crc32": 468070924
+    },
+    {
+      "id": 19901,
+      "archivePath": "levels/doom2/Ports/s-u/testy_p.zip",
+      "size": 1033078,
+      "sha256": "765394c246a55ff630da697f49bb4ce618941cba6ab17fcdd0a75fb705340934",
+      "crc32": 2082684771
+    },
+    {
+      "id": 19909,
+      "archivePath": "levels/doom2/Ports/g-i/infra02.zip",
+      "size": 4824549,
+      "sha256": "1d1312ed6b4225e06b751a0cc739637b49a8430e0128419655dc1ab1447a5a1c",
+      "crc32": 4238893987
+    },
+    {
+      "id": 19918,
+      "archivePath": "levels/doom2/Ports/s-u/tetraptykon.zip",
+      "size": 8664741,
+      "sha256": "c86aed7a5bab89b1134f6bd78ef23790614f044d14bc24c492f83f0e5ee399f9",
+      "crc32": 1150563742
+    },
+    {
+      "id": 19920,
+      "archivePath": "levels/doom2/Ports/d-f/ehorizon.zip",
+      "size": 3064601,
+      "sha256": "747d4c04cda86e0f9a515f37a94d538cf6f5da490acc22d6286904451ed4a9d7",
+      "crc32": 758220923
+    },
+    {
+      "id": 19932,
+      "archivePath": "levels/doom2/Ports/d-f/dzintxn2.zip",
+      "size": 21038131,
+      "sha256": "6fb9138d30fb614202b5204f2c50eb982eeaab042fe3ab2f73c63cce5e589380",
+      "crc32": 2293256022
+    },
+    {
+      "id": 19951,
+      "archivePath": "levels/doom2/Ports/megawads/tnto.zip",
+      "size": 35975603,
+      "sha256": "1cc0e834f74de19d4f28d2e141f6098f9fc0b59c8d52a1a3c3894e6603dc09b3",
+      "crc32": 921988742
+    },
+    {
+      "id": 19973,
+      "archivePath": "levels/doom2/Ports/a-c/criticality.zip",
+      "size": 2823986,
+      "sha256": "b3b8c180bab16da8026b0c8171dec0da2ced3ddf8b9202a8589917a0b6145768",
+      "crc32": 2261800253
+    },
+    {
+      "id": 19981,
+      "archivePath": "levels/doom2/megawads/zone400.zip",
+      "size": 1775102,
+      "sha256": "aa24a0c6fa1f266fd37a88a02197899471d37cefd35f601d168e151fc9e40ca6",
+      "crc32": 2187772417
+    },
+    {
+      "id": 19987,
+      "archivePath": "levels/doom2/Ports/megawads/dbp37_augzen.zip",
+      "size": 12771737,
+      "sha256": "7dfb36408a9cd33a6ef429ada3aa68b4745be6abba03b0a3236dacb03872aeb9",
+      "crc32": 4272150335
+    },
+    {
+      "id": 19994,
+      "archivePath": "levels/doom2/deathmatch/Ports/d-f/doomware_100.zip",
+      "size": 56933743,
+      "sha256": "326eb3f9d5bc786b10fe7c4220927da78ad9f47db1bee8747cf91ae8178b711a",
+      "crc32": 1511923966
+    },
+    {
+      "id": 19995,
+      "archivePath": "levels/doom2/Ports/s-u/sckrpnch2.zip",
+      "size": 6410203,
+      "sha256": "d56414dcabd4f24eeb852618a14e67c65b24d041debe86542421b7a1836fcd04",
+      "crc32": 4278763574
+    },
+    {
+      "id": 19996,
+      "archivePath": "levels/doom/Ports/s-u/standrd3.zip",
+      "size": 3150879,
+      "sha256": "77fe9dc6cb8fb887f4f091854c5613ce83e7f1e7e056bc1e84a2435a10d8391c",
+      "crc32": 2516285361
+    },
+    {
+      "id": 20001,
+      "archivePath": "levels/doom2/Ports/megawads/skulltiverse.zip",
+      "size": 12492080,
+      "sha256": "2fefe442a717af4e1772a7a70eae051db417224a1e898349f5a85d16863daf21",
+      "crc32": 942834246
+    },
+    {
+      "id": 20020,
+      "archivePath": "levels/doom2/Ports/s-u/syringe.zip",
+      "size": 2007382,
+      "sha256": "ae252010622f3e907e38466f1ea3c5744819c7993bf7d343ebef7f5bd0761b5d",
+      "crc32": 3908455785
+    },
+    {
+      "id": 20031,
+      "archivePath": "levels/doom2/megawads/d2isov2.zip",
+      "size": 3941436,
+      "sha256": "6ca6d5a76d4c7a44848b0328d7eae60e2d5e4cb859230e3f4fcc63302484f95b",
+      "crc32": 1531745033
+    },
+    {
+      "id": 20034,
+      "archivePath": "levels/doom2/Ports/megawads/perpet.zip",
+      "size": 39027610,
+      "sha256": "e8efa239e3bc2289aab8027cf303ef06895770349e49b23abd62d0d15c6a5b19",
+      "crc32": 3207840219
+    },
+    {
+      "id": 20041,
+      "archivePath": "levels/heretic/Ports/soldsoul.zip",
+      "size": 25466715,
+      "sha256": "ea210ef630b4734ba7e041a0df0e5310e58652424811104f7543c2f2921e6368",
+      "crc32": 3577285540
+    },
+    {
+      "id": 20042,
+      "archivePath": "levels/doom2/Ports/v-z/vel_aex.zip",
+      "size": 22600546,
+      "sha256": "4fe95e48a283214528ac7fabf478f334f47e6c9e167131f044baa0c6a8c5ffb3",
+      "crc32": 3343759218
+    },
+    {
+      "id": 20048,
+      "archivePath": "levels/doom2/megawads/longtrek.zip",
+      "size": 3730915,
+      "sha256": "cf6634318d1b6f474f32dd2658e425ea25b286311fb3fd109e242df52b8c0c52",
+      "crc32": 2395753442
+    },
+    {
+      "id": 20053,
+      "archivePath": "levels/doom2/Ports/a-c/arceon.zip",
+      "size": 7223885,
+      "sha256": "69eeaf5bdfe5475ee4f2689859c9c5a42d215423e5a102003c8eba1a70d8a62a",
+      "crc32": 185419218
+    },
+    {
+      "id": 20076,
+      "archivePath": "levels/doom2/Ports/megawads/nosp3.zip",
+      "size": 21424997,
+      "sha256": "573681bc5b40973112c50c4c80085bfba15ef5ffba99d83c27d0953adcf86f18",
+      "crc32": 3327938633
+    },
+    {
+      "id": 20097,
+      "archivePath": "levels/doom2/Ports/d-f/fw.zip",
+      "size": 14298788,
+      "sha256": "18db2647518c8bac62a29249d320ae4120ccc4ea6055251c9a865037aa1799bc",
+      "crc32": 374637560
+    },
+    {
+      "id": 20102,
+      "archivePath": "levels/doom2/megawads/drn.zip",
+      "size": 1246183,
+      "sha256": "a9685de7e4e04c260073bcb653c9b1be5b4671e7f9f3c57c136084f64d2c89b3",
+      "crc32": 896718539
+    },
+    {
+      "id": 20113,
+      "archivePath": "levels/doom2/megawads/mohawks2.zip",
+      "size": 6999823,
+      "sha256": "0cd6f2a7125f0b4dfc18ac23df1eff8541affeec6a4e3d73776819452e2f19f9",
+      "crc32": 4212761779
+    },
+    {
+      "id": 20114,
+      "archivePath": "levels/doom2/Ports/d-f/dtybotc.zip",
+      "size": 1738806,
+      "sha256": "d9d7ef621a347f1503769372d477cd68e959963199676d810bc916184b96d02d",
+      "crc32": 2863244493
+    },
+    {
+      "id": 20118,
+      "archivePath": "levels/doom2/Ports/megawads/sot.zip",
+      "size": 47258724,
+      "sha256": "305b77e114cc19dc14dba0d8add5767f7e0973b94ed7a4a714e30915660c249f",
+      "crc32": 3716356758
+    },
+    {
+      "id": 20134,
+      "archivePath": "levels/doom2/Ports/megawads/judgment.zip",
+      "size": 28708028,
+      "sha256": "ebaf7e63ad3f0554a3b201e7135a4e9c2da7cd98a4ac187c2ddfd72210ae5bb8",
+      "crc32": 3373811533
+    },
+    {
+      "id": 20141,
+      "archivePath": "levels/doom2/Ports/megawads/haste.zip",
+      "size": 5519763,
+      "sha256": "f71eb1623da6c5fc02c998499dc123b45db5c8f56ad3d8a5f92bbc800f033f12",
+      "crc32": 1915811637
+    },
+    {
+      "id": 20142,
+      "archivePath": "levels/doom2/Ports/megawads/cydonia.zip",
+      "size": 1409566,
+      "sha256": "12c521f4fcb1c5bae6453e2b27dbc8f71144a809cb8c5c97fe43489abeb71ff1",
+      "crc32": 1616047199
+    },
+    {
+      "id": 20204,
+      "archivePath": "levels/doom2/Ports/megawads/tphwin98.zip",
+      "size": 37702524,
+      "sha256": "4d2578d4a9f6bffed1e774b466e90fc17d608a02fdb67e1c4285024dff98a725",
+      "crc32": 71092199
+    },
+    {
+      "id": 20211,
+      "archivePath": "levels/doom2/Ports/d-f/dustdevil.zip",
+      "size": 4650782,
+      "sha256": "342c08c08e536c53dabfcc49b599e4239e9d4d12c8394ed02ca078a4800360cb",
+      "crc32": 2719250598
+    },
+    {
+      "id": 20219,
+      "archivePath": "levels/doom2/Ports/megawads/uprising.zip",
+      "size": 9462523,
+      "sha256": "b80b0f431c0cb3b930b63636de7e2bd0711cf1a0bfe5f27f067dae6ed45c67d4",
+      "crc32": 2791874823
+    },
+    {
+      "id": 20236,
+      "archivePath": "levels/doom2/Ports/a-c/cis-lutz.zip",
+      "size": 4934687,
+      "sha256": "f1e77ee904b53ed7ad067c1b5debe0e3b8968a6c9594136d9e2f5c6664f7524a",
+      "crc32": 2894315737
+    },
+    {
+      "id": 20237,
+      "archivePath": "levels/doom2/Ports/m-o/nameless.zip",
+      "size": 3288870,
+      "sha256": "633a5b96c5edd955dbad74bf71809df5a073f2894ff9be78ff687488408d0000",
+      "crc32": 1936291043
+    },
+    {
+      "id": 20244,
+      "archivePath": "levels/doom2/Ports/g-i/infectio.zip",
+      "size": 4885227,
+      "sha256": "617f2334d3b27ca7dfaf6e7edc2b84d68b7c452733bfbfa6b89f5a9a3292e4d0",
+      "crc32": 3795351077
+    },
+    {
+      "id": 20247,
+      "archivePath": "levels/doom2/Ports/megawads/negativeone.zip",
+      "size": 19789292,
+      "sha256": "5b685ed3da4b543c206d732344bfe3a38030796c6c849304085e6c6739d8b883",
+      "crc32": 3334518596
+    },
+    {
+      "id": 20253,
+      "archivePath": "levels/doom2/megawads/100lnm.zip",
+      "size": 969307,
+      "sha256": "3e5202e4f85a24bd046bcb94eec82c70eafe1eaa7b9554536b6c855cb29ec5d0",
+      "crc32": 2486267397
+    },
+    {
+      "id": 20269,
+      "archivePath": "levels/doom2/Ports/s-u/shallowwe1.zip",
+      "size": 8797578,
+      "sha256": "2d273e94792d50bf0e87d4eb1a769daa80205470a818dc83a1fd107e13218656",
+      "crc32": 1877008678
+    },
+    {
+      "id": 20276,
+      "archivePath": "levels/doom2/megawads/ar.zip",
+      "size": 3815033,
+      "sha256": "68457b16951e460c8f73f3c6da1ce00e8211b71bbbe2ebc00b38f88e3e3736f3",
+      "crc32": 4057180377
+    },
+    {
+      "id": 20277,
+      "archivePath": "levels/doom2/Ports/g-i/irkalla.zip",
+      "size": 10141681,
+      "sha256": "3c955b41369939eed20358b9a5d38eace92c678ebf12f24c805343aeee57a3f8",
+      "crc32": 2308603548
+    },
+    {
+      "id": 20281,
+      "archivePath": "levels/doom2/Ports/g-i/hydrosphere.zip",
+      "size": 6205108,
+      "sha256": "4a06584e790bc61ab5e2c75d61485af78d31185b227d8622cbd324ae928b8562",
+      "crc32": 2020589119
+    },
+    {
+      "id": 20293,
+      "archivePath": "levels/doom2/p-r/pagodia.zip",
+      "size": 4654693,
+      "sha256": "7be3b98cb9f5982a3ecb61e42841b3c46a692dd35dc4a0ea90242f239be4a3e9",
+      "crc32": 1499223899
+    },
+    {
+      "id": 20303,
+      "archivePath": "levels/doom2/Ports/megawads/poogers.zip",
+      "size": 30847916,
+      "sha256": "00ded4c26ceadb652442a57312906a2789303b445cec0574e99f49bcd6f22e3e",
+      "crc32": 3270224815
+    },
+    {
+      "id": 20314,
+      "archivePath": "levels/doom2/Ports/d-f/dna.zip",
+      "size": 33283497,
+      "sha256": "b581fa9f37326242487305e9229140460675f9d53cd673072dc7facf4d15435c",
+      "crc32": 69537093
+    },
+    {
+      "id": 20322,
+      "archivePath": "levels/doom2/Ports/0-9/10x10.zip",
+      "size": 6399619,
+      "sha256": "1435ee1d7cea48eb048ccf47545c780c0165cc98c588692d63bf7d7914925fad",
+      "crc32": 2268104010
+    },
+    {
+      "id": 20327,
+      "archivePath": "levels/doom2/Ports/d-f/dotw.zip",
+      "size": 14304260,
+      "sha256": "6244b66f3b038df9f90c971438a436a63fad7dd08c0f313f8413c9cbca511d47",
+      "crc32": 734373232
+    },
+    {
+      "id": 20337,
+      "archivePath": "levels/doom64/the_unmaking.zip",
+      "size": 16700014,
+      "sha256": "923b2ba7701ea2556d8934a71b109f0597b62c74d4cea4657086a3db38afeb77",
+      "crc32": 80245771
+    },
+    {
+      "id": 20344,
+      "archivePath": "levels/doom/Ports/megawads/sstruggle.zip",
+      "size": 10930592,
+      "sha256": "58dc0d2dd4b27cc646704eeb1b3f26f1e8d1065799b31fe2651a8dd47e352d2f",
+      "crc32": 1104089258
+    },
+    {
+      "id": 20345,
+      "archivePath": "levels/doom2/Ports/a-c/aom.zip",
+      "size": 8895790,
+      "sha256": "0d5ed85db0e97341e4cf91babbb3e67d27e1cc8713f4a6299d703d9edb49b68b",
+      "crc32": 3367687825
+    },
+    {
+      "id": 20353,
+      "archivePath": "levels/doom2/Ports/v-z/wretchedflsh.zip",
+      "size": 2342487,
+      "sha256": "d6fefb470c463de54baddd4c85de83d541feb846208bc06d305370e16f58e629",
+      "crc32": 2765434360
+    },
+    {
+      "id": 20363,
+      "archivePath": "levels/doom2/Ports/m-o/nensha.zip",
+      "size": 1154206,
+      "sha256": "47c93e491859aa93f98da6cc83736d3e683d0e36c6643e90c1bd8039088f58b9",
+      "crc32": 2203379894
+    },
+    {
+      "id": 20366,
+      "archivePath": "levels/doom2/Ports/d-f/dereliction.zip",
+      "size": 1875638,
+      "sha256": "077822436617485ef13a189ac7157aa5e7006315efb1d2bdd2a6260c116a882d",
+      "crc32": 2717336960
+    },
+    {
+      "id": 20404,
+      "archivePath": "levels/doom2/Ports/megawads/prcp2.zip",
+      "size": 14479834,
+      "sha256": "d955d3496e7fd3cacc4e4aa3da723eb7db3ea9c43ce6dd43209f6dd33af379de",
+      "crc32": 2561836445
+    },
+    {
+      "id": 20406,
+      "archivePath": "levels/doom2/Ports/megawads/nostalgia.zip",
+      "size": 3608526,
+      "sha256": "01c8b6911f906267c92bdb4fdfb049389deb2f1fc0bf8f42c42e2ba3e6902da5",
+      "crc32": 3069055837
+    },
+    {
+      "id": 20416,
+      "archivePath": "levels/doom2/Ports/a-c/caf_inj.zip",
+      "size": 2390658,
+      "sha256": "67adefdec84e031a510c5f70b5864821f62a38a60ad8c509c8cbb72c89ccc3a0",
+      "crc32": 871816108
+    },
+    {
+      "id": 20425,
+      "archivePath": "levels/doom2/Ports/megawads/azazeldescen.zip",
+      "size": 31376184,
+      "sha256": "1056277ad3e4e92311030b054ab032f36870b12348a3896d4d2ad849ea851aa3",
+      "crc32": 2203857701
+    },
+    {
+      "id": 20430,
+      "archivePath": "levels/doom2/Ports/megawads/capybara.zip",
+      "size": 12550478,
+      "sha256": "cf0afbaef16408fff42f28bd4f7aa0ac531cc31619cde01307c88a22e11889ba",
+      "crc32": 2568127102
+    },
+    {
+      "id": 20431,
+      "archivePath": "levels/doom2/Ports/megawads/overboard.zip",
+      "size": 7728312,
+      "sha256": "9dddda5bb754192c97507646c65f214a378206015d5fa1995bf75269bb02356a",
+      "crc32": 1371351487
+    },
+    {
+      "id": 20460,
+      "archivePath": "levels/doom2/Ports/a-c/arrival.zip",
+      "size": 2552025,
+      "sha256": "3907dbe4dfb39129ef2ff3b957640ddea7a7cad4e7d00e4a7b04adaa431992aa",
+      "crc32": 2353084462
+    },
+    {
+      "id": 20468,
+      "archivePath": "levels/doom2/Ports/megawads/diy.zip",
+      "size": 14934016,
+      "sha256": "9e7b80f37e55c1703b444f91eee96db1a8b28831ef9f646ed04a7c50a14848f8",
+      "crc32": 1497430466
+    },
+    {
+      "id": 20486,
+      "archivePath": "levels/doom/Ports/megawads/2022ado.zip",
+      "size": 14156946,
+      "sha256": "51dc7b099279fe58716bcac4f18f7565a2a8e2bbe68e3c9c860a040c3113919a",
+      "crc32": 1299203069
+    },
+    {
+      "id": 20489,
+      "archivePath": "levels/doom2/a-c/bx_e1.zip",
+      "size": 1757229,
+      "sha256": "b2f41421f1877009a0737f847891121b33f4132dc97daf92438b884051d9815e",
+      "crc32": 3329061135
+    },
+    {
+      "id": 20495,
+      "archivePath": "levels/doom2/Ports/megawads/ozonia.zip",
+      "size": 17180670,
+      "sha256": "f5bbc36ecf8d79652275a98a91672ee6ed6062132ac727069471a28c8f007228",
+      "crc32": 188265000
+    },
+    {
+      "id": 20516,
+      "archivePath": "levels/doom2/Ports/megawads/hordamex.zip",
+      "size": 53029379,
+      "sha256": "f193b9166d1f133c747f2f980da6588b46edb477af3cf4269fc08001ea69b713",
+      "crc32": 3371868132
+    },
+    {
+      "id": 20518,
+      "archivePath": "levels/doom2/Ports/megawads/magspire.zip",
+      "size": 9497718,
+      "sha256": "702704030e1760a02a92c676248dabc57783585fd9dedd5c2b5549cca24c9892",
+      "crc32": 690636844
+    },
+    {
+      "id": 20527,
+      "archivePath": "levels/doom2/megawads/atone.zip",
+      "size": 5913817,
+      "sha256": "36afd6b783385f12eaedd0d3a18f0f95a6ace8071c0290c4d67fc6e358e36fa1",
+      "crc32": 3585512755
+    },
+    {
+      "id": 20553,
+      "archivePath": "levels/doom2/Ports/megawads/tlm.zip",
+      "size": 8402221,
+      "sha256": "8f28c40074fbbf20a82424bf36cea680b44094f38f4995550e1b0565328a9caf",
+      "crc32": 4186677248
+    },
+    {
+      "id": 20561,
+      "archivePath": "levels/doom2/Ports/d-f/fallenleaves.zip",
+      "size": 2955743,
+      "sha256": "57bb48bdc18c818a7fcee55b3aa1ebc40f7626f4981988f2442479f87f05665a",
+      "crc32": 2389708312
+    },
+    {
+      "id": 20567,
+      "archivePath": "levels/doom2/Ports/megawads/pckslgt-v2.zip",
+      "size": 1413695,
+      "sha256": "f914275b16c738fbb4dd8e59aaf1f0ac3ba2784bbdd4540f861fd16b266e3eed",
+      "crc32": 1001121032
+    },
+    {
+      "id": 20577,
+      "archivePath": "levels/doom2/Ports/megawads/junkfood.zip",
+      "size": 12119046,
+      "sha256": "4327167be14f6f3283d114333e1857b6e5fcd8aa6a4cf5b90837b8886a475ac6",
+      "crc32": 274597166
+    },
+    {
+      "id": 20586,
+      "archivePath": "levels/doom2/Ports/s-u/uroboros.zip",
+      "size": 9737895,
+      "sha256": "fb374068a884a4edee37e1dce6072fc78652e285c5d80c08159bbf45117eef8c",
+      "crc32": 528842129
+    },
+    {
+      "id": 20587,
+      "archivePath": "levels/doom2/Ports/s-u/tdac1632.zip",
+      "size": 5848778,
+      "sha256": "a5f12a0cb6a39f9d6ab7fbcac49d52564cf43c2863547f255951ef925042b622",
+      "crc32": 860375507
+    },
+    {
+      "id": 20591,
+      "archivePath": "levels/doom2/Ports/a-c/breakpoint.zip",
+      "size": 72683852,
+      "sha256": "22b159935de32c1e7d131e08d8e1fa6f5b6ac7917fc5ffc1ec054b3593b39167",
+      "crc32": 713831659
+    },
+    {
+      "id": 20612,
+      "archivePath": "levels/doom2/Ports/megawads/machetefinal.zip",
+      "size": 7143009,
+      "sha256": "d7dba584a9f773e0759e6ca815ea5c1fe41548cab85c58c221d8d3cd6dc2147f",
+      "crc32": 96213325
+    },
+    {
+      "id": 20614,
+      "archivePath": "levels/doom2/deathmatch/Ports/megawads/vodm.zip",
+      "size": 2337770,
+      "sha256": "8a9733c9bfa0d55d53035f2eeb453ee7101391f9be3cbc67ba0e231dfd9917d9",
+      "crc32": 3561644882
+    },
+    {
+      "id": 20661,
+      "archivePath": "levels/doom2/Ports/megawads/pussix-warp.zip",
+      "size": 40921394,
+      "sha256": "512645ae176aadd18550386f6084265ef60200076be54537eea11174fcb1134f",
+      "crc32": 4203794145
+    },
+    {
+      "id": 20662,
+      "archivePath": "levels/doom2/Ports/a-c/boomer.zip",
+      "size": 11140732,
+      "sha256": "901c2dfff6ad225864ec0b69c37ab4cb94ca451041d33566e42d0a1b977966d3",
+      "crc32": 3240239233
+    },
+    {
+      "id": 20663,
+      "archivePath": "levels/doom2/d-f/demolit.zip",
+      "size": 2683234,
+      "sha256": "87472a0f4a873c6fe70c08a12d57ec3b14b4ac8e7fc083af716041584a016ec6",
+      "crc32": 380361829
+    },
+    {
+      "id": 20675,
+      "archivePath": "levels/doom2/megawads/kdikdizd.zip",
+      "size": 14395971,
+      "sha256": "5e9cd3d12dcfdb9545f59b43082faebec098b747dff85bb905bfb38f985dfdd3",
+      "crc32": 3189429091
+    },
+    {
+      "id": 20690,
+      "archivePath": "levels/doom2/Ports/megawads/sepia.zip",
+      "size": 17843395,
+      "sha256": "07c4d7b722104d70f40286d66c34a08c870f60848d02fcbe0bc85965206abb5d",
+      "crc32": 2386944757
+    },
+    {
+      "id": 20699,
+      "archivePath": "levels/doom2/Ports/megawads/goodwad.zip",
+      "size": 6291631,
+      "sha256": "2e5aaa5f2794b8174b88716d754b23b598d00ba50a2b39165d2fc7dae487aead",
+      "crc32": 2225840293
+    },
+    {
+      "id": 20701,
+      "archivePath": "levels/doom2/Ports/megawads/abandon.zip",
+      "size": 46212925,
+      "sha256": "9ef49a28f7852b074470abf21b02de895f2cf9a2a6eb8300c65b12c833dfbd27",
+      "crc32": 141225014
+    },
+    {
+      "id": 20717,
+      "archivePath": "levels/doom2/Ports/g-i/glaive3.zip",
+      "size": 1615937,
+      "sha256": "751ea6872c6b186901deecb1aae739659be69ae4ffaa98f2e831a7d3e5989b06",
+      "crc32": 1253115201
+    },
+    {
+      "id": 20722,
+      "archivePath": "levels/doom2/Ports/megawads/literalism.zip",
+      "size": 12344569,
+      "sha256": "4917d4b850d4413b92c240c836bc4d97c9ee81961b8f2c0682c7926bf093ec27",
+      "crc32": 1976601806
+    },
+    {
+      "id": 20754,
+      "archivePath": "levels/doom2/megawads/abscission.zip",
+      "size": 4299370,
+      "sha256": "7b6ec663d0da9edb82224f07c00841810acc070ec1aa9aca7174cf156ad5919c",
+      "crc32": 4040928377
+    },
+    {
+      "id": 20787,
+      "archivePath": "levels/doom2/Ports/v-z/whatlies.zip",
+      "size": 9725572,
+      "sha256": "71c95738f1f70fb2324fcc8815c023c453ae03460292ed62f02dade38d511814",
+      "crc32": 3813247379
+    },
+    {
+      "id": 20790,
+      "archivePath": "levels/doom2/Ports/megawads/corruption.zip",
+      "size": 24090944,
+      "sha256": "b5bcc9e376d82bb913eb8a5807e144230262d9a998366c581abce64b7f087807",
+      "crc32": 3659361799
+    },
+    {
+      "id": 20807,
+      "archivePath": "levels/doom2/Ports/s-u/settlements.zip",
+      "size": 2761181,
+      "sha256": "21c1b17fccc5189ed2a57b1597890abf3501d68bab6c7a1ce5e05dad8cc9f90e",
+      "crc32": 3349785787
+    },
+    {
+      "id": 20809,
+      "archivePath": "levels/doom2/v-z/viaje.zip",
+      "size": 1413053,
+      "sha256": "f166d5f7dd2de7d9093b571a8bc97f62b7ef05f808cc95afe381f87497a2c2aa",
+      "crc32": 3602252204
+    },
+    {
+      "id": 20816,
+      "archivePath": "levels/doom2/Ports/d-f/dbreth.zip",
+      "size": 2420502,
+      "sha256": "51db3a1d98e0be431b4e119ea65af6ed9974b1569dfa17c6d5382c53db264a1f",
+      "crc32": 1160158001
+    },
+    {
+      "id": 20817,
+      "archivePath": "levels/doom2/Ports/megawads/bythehour.zip",
+      "size": 2356794,
+      "sha256": "b1717b95670ac44566358299441fd03a1c936bb84017fb2296db34824b57ea95",
+      "crc32": 2509057216
+    },
+    {
+      "id": 20834,
+      "archivePath": "levels/doom2/Ports/megawads/junkfood2.zip",
+      "size": 29923839,
+      "sha256": "7ee2a69a15ef9fa48705e18ee81e1bfac789fdc1cdea2feb1d9ccdbb69c59c6d",
+      "crc32": 1485472111
+    },
+    {
+      "id": 20835,
+      "archivePath": "levels/doom2/deathmatch/Ports/megawads/vesperdm.zip",
+      "size": 10421430,
+      "sha256": "82b82ba61e90b23e6d1f9878fe81293d4f0843acf3bf0c60051b0395741419d7",
+      "crc32": 3190862189
+    },
+    {
+      "id": 20836,
+      "archivePath": "levels/doom2/s-u/ttns.zip",
+      "size": 5199017,
+      "sha256": "43b46b175ef1bc80ff58e434c10b6604c095fee78859a290aab75a50c236f59f",
+      "crc32": 3333353526
+    },
+    {
+      "id": 20852,
+      "archivePath": "levels/doom2/Ports/m-o/mudman.zip",
+      "size": 4964972,
+      "sha256": "6c24f064f76b61a7f367032c3a88f36e116addcbead96b4304736863633d42c3",
+      "crc32": 907321065
+    },
+    {
+      "id": 20860,
+      "archivePath": "levels/doom2/Ports/megawads/icgya.zip",
+      "size": 20159727,
+      "sha256": "fbc3e8ff38665336265f1912f42ec3692385e7ec9e79f58906bb8838f2355e6e",
+      "crc32": 2899723714
+    },
+    {
+      "id": 20863,
+      "archivePath": "levels/doom2/Ports/megawads/boa2kd.zip",
+      "size": 33520698,
+      "sha256": "54240a05ab71bb930be87958a93c203a42c282c2ed8c2d3e572fe3bd47181a67",
+      "crc32": 3461153951
+    },
+    {
+      "id": 20865,
+      "archivePath": "levels/doom/Ports/s-u/solvetco.zip",
+      "size": 1361867,
+      "sha256": "15bc906fa9c7f3bcad7c94bc7d5617eebf79144f4313eb5c068d924d1a1fdd21",
+      "crc32": 2755875059
+    },
+    {
+      "id": 20879,
+      "archivePath": "levels/doom2/Ports/megawads/1x1.zip",
+      "size": 45414309,
+      "sha256": "2c26583c8de1d0e699dbc2764f381456c2abd0d74a1bc138ad67c38d3616ff0f",
+      "crc32": 1342339778
+    },
+    {
+      "id": 20901,
+      "archivePath": "levels/doom2/Ports/megawads/nost2.zip",
+      "size": 6675191,
+      "sha256": "4246f8441b52c85867967357a19bedd49dc0f571b5755cf0a88e03fc2e0415c8",
+      "crc32": 2903244027
+    },
+    {
+      "id": 20917,
+      "archivePath": "levels/doom2/Ports/megawads/pinacola.zip",
+      "size": 29946482,
+      "sha256": "eb6c53f87bf7c799e92c2ae69f032f8571660632bc633d14f38d5aed281a387a",
+      "crc32": 335597444
+    },
+    {
+      "id": 20928,
+      "archivePath": "levels/hexen/g-i/hexenvod.zip",
+      "size": 15767755,
+      "sha256": "80bc055ae7144c59d810a0170ebac01ee90f0e4b944de74d15794dfba7ce8193",
+      "crc32": 612219566
+    },
+    {
+      "id": 20931,
+      "archivePath": "levels/doom2/Ports/j-l/jaded.zip",
+      "size": 4215677,
+      "sha256": "fa4fa0ee150a9db6c181930834ce3b2a0e4f6e2b6e8cd9ea5cc2ae4dee14abd6",
+      "crc32": 1288771488
+    },
+    {
+      "id": 20936,
+      "archivePath": "levels/heretic/Ports/puss28_qtr.zip",
+      "size": 28457589,
+      "sha256": "e56ea6833f90ebe6846d763b2f831d088191c7ec5be6d8c7cc002eafe75267ff",
+      "crc32": 2526937435
+    },
+    {
+      "id": 20938,
+      "archivePath": "levels/doom2/Ports/g-i/ht.zip",
+      "size": 7112256,
+      "sha256": "1426e8a4dbc475a8b0816fafdbc210d099636d09fac40d489db73783846bb745",
+      "crc32": 3625316856
+    },
+    {
+      "id": 20953,
+      "archivePath": "levels/doom/Ports/megawads/udino.zip",
+      "size": 14864518,
+      "sha256": "8f234c836e332d9ca6114cdef5b99267097d5750f7f59eb2d0cd8e5759d387fb",
+      "crc32": 892261327
+    },
+    {
+      "id": 20959,
+      "archivePath": "levels/doom2/Ports/s-u/uduvudu.zip",
+      "size": 1087428,
+      "sha256": "69d8e6c887cd491c6242ba3fef642fb12f4c0601622008a35204bd2ca815e7f8",
+      "crc32": 972354857
+    },
+    {
+      "id": 20985,
+      "archivePath": "levels/doom2/Ports/a-c/alcazar.zip",
+      "size": 8770410,
+      "sha256": "cb1f7486ecb84cdbb70d6fcb0cb672de36456fab192e40c96fb429ab7220bacc",
+      "crc32": 851854193
+    },
+    {
+      "id": 21006,
+      "archivePath": "levels/doom2/Ports/megawads/fhc.zip",
+      "size": 13659818,
+      "sha256": "6726a1ed1fcbe3b57a86ebd734128aa7a87dcceb03ffaa122e8c9955ec36499b",
+      "crc32": 2138314915
+    },
+    {
+      "id": 21015,
+      "archivePath": "levels/doom2/Ports/megawads/nerf.zip",
+      "size": 24114636,
+      "sha256": "ea35c0050f2db325ad6092fcb1d3167c58dcb1c8437bef8f79046492d42a7c43",
+      "crc32": 3876911614
+    },
+    {
+      "id": 21024,
+      "archivePath": "levels/doom2/Ports/megawads/30years.zip",
+      "size": 37608885,
+      "sha256": "5fe5253aac66103c9508f607e849885a73dba24afb443d3793ad0f2af2e0c470",
+      "crc32": 739910119
+    },
+    {
+      "id": 21040,
+      "archivePath": "levels/doom2/Ports/megawads/hdlschkn.zip",
+      "size": 38085270,
+      "sha256": "de8926c8d3c22dc739718eb06c18da994f3a9fcd12c0f404cbc4c342ec5c4659",
+      "crc32": 1823491789
+    },
+    {
+      "id": 21064,
+      "archivePath": "levels/doom2/Ports/d-f/dbk01-ds.zip",
+      "size": 27487599,
+      "sha256": "c3ae895144f447873a5755d4e127878dd418d920ab8d574cb7000cdecb84846d",
+      "crc32": 1220115817
+    },
+    {
+      "id": 21088,
+      "archivePath": "levels/doom/Ports/g-i/gcanyon.zip",
+      "size": 2111937,
+      "sha256": "236d340c3ecb64717ce1a4f0f3301a0a9b7d7de305d17f8d859f901f1aa76c4c",
+      "crc32": 2088645115
+    },
+    {
+      "id": 21092,
+      "archivePath": "levels/doom2/Ports/megawads/hardfest2.zip",
+      "size": 39377906,
+      "sha256": "795e64adc0d26c8aa5b377c8311e9b4888dd84d725b29cd1df92156ea2632919",
+      "crc32": 2712529149
+    },
+    {
+      "id": 21099,
+      "archivePath": "levels/doom2/Ports/megawads/tqc.zip",
+      "size": 13284836,
+      "sha256": "db9596a6895acbc85696e9d0328fe4ce0d2dfb7bbb2f06c523f21d5b095016f0",
+      "crc32": 3736142967
+    },
+    {
+      "id": 21106,
+      "archivePath": "levels/doom2/Ports/g-i/ics.zip",
+      "size": 5336149,
+      "sha256": "1013c00b77803205a968603d325575656c37c335bcc61be00fe191d2996a3236",
+      "crc32": 4014779847
+    },
+    {
+      "id": 21115,
+      "archivePath": "levels/doom2/Ports/megawads/dominusd.zip",
+      "size": 16963834,
+      "sha256": "0a067e80aa596615e05423e98aa5f3ff7c18934f03066b846c74654ca94a9e72",
+      "crc32": 1877222253
+    },
+    {
+      "id": 21116,
+      "archivePath": "levels/doom2/Ports/g-i/imp_dreams.zip",
+      "size": 4943314,
+      "sha256": "8680b355b71c7a152c3120013b1f2accdba9cdb29b1f0a60d33ee9829c82c1b8",
+      "crc32": 2700689435
+    },
+    {
+      "id": 21128,
+      "archivePath": "levels/doom2/Ports/megawads/auavian.zip",
+      "size": 37430419,
+      "sha256": "1fb00ad0b32f27e042300a4b82eb3e1131ee7e7a225ce4c3e35e2569906a6062",
+      "crc32": 833052829
+    },
+    {
+      "id": 21156,
+      "archivePath": "levels/doom/Ports/j-l/lgqafd_lc.zip",
+      "size": 15237578,
+      "sha256": "41dcdf8b2938df340f55a06d7cba834bb7bfa5813845964d70456b301ed916f6",
+      "crc32": 1964864949
+    },
+    {
+      "id": 21162,
+      "archivePath": "levels/doom/Ports/a-c/compound.zip",
+      "size": 1924214,
+      "sha256": "0ec48e4f9025df633aed5c20e497a9deb30cae7a93c151bdc2dc2e53f0090b9c",
+      "crc32": 1453863280
+    },
+    {
+      "id": 21176,
+      "archivePath": "levels/doom2/Ports/megawads/d2ico.zip",
+      "size": 51153148,
+      "sha256": "2e1caf5dc420d7cc0cd119c971cf0339dabfb2567ef1b29fef4e7fe4e3b43509",
+      "crc32": 741871399
+    },
+    {
+      "id": 21189,
+      "archivePath": "levels/doom2/Ports/p-r/polishcp.zip",
+      "size": 17424189,
+      "sha256": "fff4e4b0db44c36469a2c54863eaf765e4b9baca26f49b699fad1a0bb0e9fd03",
+      "crc32": 1032194491
+    },
+    {
+      "id": 21192,
+      "archivePath": "levels/doom2/Ports/megawads/canned.zip",
+      "size": 5612281,
+      "sha256": "3abcca886e8424c742f0f6ea5da572ad3f6909151d4303a237a7cf1f30e4717e",
+      "crc32": 2071729468
+    },
+    {
+      "id": 21222,
+      "archivePath": "levels/doom2/Ports/megawads/freudslp2.zip",
+      "size": 11378627,
+      "sha256": "17f905643f4429024065844b744707b576e10a21cc27eae20b2dc069c1ce48aa",
+      "crc32": 1757379799
+    },
+    {
+      "id": 21230,
+      "archivePath": "levels/doom2/Ports/megawads/simulacrum.zip",
+      "size": 40979073,
+      "sha256": "f08373e4e18330985c78048e76d112bae8ac1cbab7e20dda34beefb6f36aafe0",
+      "crc32": 4213944267
+    },
+    {
+      "id": 21233,
+      "archivePath": "levels/doom2/Ports/j-l/ld2.zip",
+      "size": 8838962,
+      "sha256": "634e8b28c8ebbe461deef0a05ec1829b699480fb29c74ead140f301bfada9118",
+      "crc32": 3626441782
+    },
+    {
+      "id": 21234,
+      "archivePath": "levels/doom2/Ports/d-f/duality.zip",
+      "size": 8758221,
+      "sha256": "b1b9a8ca1f6fd682b1b8d02f49d0caeb65a80eb1e6f1347184b0e4712977cc28",
+      "crc32": 3687151741
+    },
+    {
+      "id": 21235,
+      "archivePath": "levels/doom2/Ports/megawads/rth.zip",
+      "size": 6352235,
+      "sha256": "d38cf63c713c05a1cb2cd8964b1690685a766e1159fcef79dac2d009daa9549f",
+      "crc32": 219645484
+    },
+    {
+      "id": 21254,
+      "archivePath": "levels/doom2/Ports/megawads/specdesc.zip",
+      "size": 14387899,
+      "sha256": "d80b7fcb488820fea2dd5116175a63b4ceadb35cff9d95901af89a8d87095690",
+      "crc32": 1559466087
+    },
+    {
+      "id": 21263,
+      "archivePath": "levels/doom2/Ports/d-f/dbk03-sotscp.zip",
+      "size": 10107683,
+      "sha256": "fb1e4321e1f8bad29edaf34a74b2633b5ac6faa4a851116a0ccbe6b93ade2dc5",
+      "crc32": 1280544925
+    },
+    {
+      "id": 21319,
+      "archivePath": "levels/doom2/megawads/1k3v1a.zip",
+      "size": 14156631,
+      "sha256": "f037653e4e97656163759b46ae7606e19d1dbc1f407bff103f0f509cade6dff7",
+      "crc32": 3982979419
+    },
+    {
+      "id": 21356,
+      "archivePath": "levels/doom2/Ports/v-z/vik.zip",
+      "size": 10099152,
+      "sha256": "ff362fd7a9e146be35059bf6219fe2f4ac94ba900bf63baa7ec3cae329d92348",
+      "crc32": 2946762630
+    },
+    {
+      "id": 21362,
+      "archivePath": "levels/doom2/Ports/megawads/cnst1024.zip",
+      "size": 20035114,
+      "sha256": "d317e12651b6a1a925b95d9791e8ff6868ae664414d74dc4f654c3413a649f19",
+      "crc32": 2042308529
+    },
+    {
+      "id": 21407,
+      "archivePath": "levels/doom2/Ports/d-f/formless.zip",
+      "size": 36465833,
+      "sha256": "d55e5b8390f8d742654493626a73de05b8ed805c3d2b15cbecc3ac653726e950",
+      "crc32": 261784270
+    },
+    {
+      "id": 21409,
+      "archivePath": "levels/doom2/Ports/m-o/oops.zip",
+      "size": 17911954,
+      "sha256": "74f13508ddf7cb94a891b26596962d9584572920714842de2de787c2702c25eb",
+      "crc32": 4294826442
+    },
+    {
+      "id": 21420,
+      "archivePath": "levels/doom2/Ports/megawads/hfront.zip",
+      "size": 4452550,
+      "sha256": "e2f405923c2803cea41c155131d0dbebd00cc37cdef795c43ea1a37e896aeac5",
+      "crc32": 3388699228
+    },
+    {
+      "id": 21426,
+      "archivePath": "levels/doom2/Ports/d-f/firefly.zip",
+      "size": 10690116,
+      "sha256": "b8061bb552461f97afe9078d658707007c85bce55daccfdbb994b75140aabf3e",
+      "crc32": 4153440722
+    },
+    {
+      "id": 21429,
+      "archivePath": "levels/doom2/Ports/d-f/deadskin.zip",
+      "size": 2127451,
+      "sha256": "e37ee71698c62885d19ad66070cb0b3d983a1f21d86bd31730e6d95eaa00ffa7",
+      "crc32": 716529635
+    },
+    {
+      "id": 21430,
+      "archivePath": "levels/doom2/megawads/plerbtonia.zip",
+      "size": 1227882,
+      "sha256": "eb6bb034b8c3aa5ec532e7536f719270404be989f177868f026a6af6fb6a68fe",
+      "crc32": 1802710695
+    },
+    {
+      "id": 21431,
+      "archivePath": "levels/doom2/Ports/a-c/brigandine.zip",
+      "size": 8221350,
+      "sha256": "05a1c9ce1ea7e744d37d0d22166cd3d8e903417853603f7c1e93b3338ed4a01b",
+      "crc32": 2355008305
+    },
+    {
+      "id": 21436,
+      "archivePath": "levels/doom2/Ports/megawads/eviternityii.zip",
+      "size": 121166110,
+      "sha256": "0fb738712c9007e8c238b6a88fb57842148ef3d6036a17f9a82c9949f131e9c9",
+      "crc32": 1408574887
+    },
+    {
+      "id": 21437,
+      "archivePath": "levels/doom2/Ports/s-u/sleepwalking.zip",
+      "size": 8830186,
+      "sha256": "91513f016b2404d89d4f8815fa7ef8587b57ce06a6fc783d994e54335192db0f",
+      "crc32": 3951849439
+    },
+    {
+      "id": 21443,
+      "archivePath": "levels/doom2/Ports/megawads/paintitdoom.zip",
+      "size": 16627721,
+      "sha256": "d680ac5439656d85d28d58f855ab926fef90a92e6ce013ccca43964ed74ad3f6",
+      "crc32": 3291151334
+    },
+    {
+      "id": 21450,
+      "archivePath": "levels/doom2/Ports/megawads/axodius.zip",
+      "size": 13145543,
+      "sha256": "90d6e766e028496bd1a4466bb93d039486e510c58ebd3f5a23c59fbe6fad3e88",
+      "crc32": 3971829761
+    },
+    {
+      "id": 21459,
+      "archivePath": "levels/doom2/Ports/megawads/pd2.zip",
+      "size": 34255435,
+      "sha256": "36fb6c768452fb10ba49d855003b04e5ad63098e0ad3fa1954c3a7105d58af5e",
+      "crc32": 2057978432
+    },
+    {
+      "id": 21460,
+      "archivePath": "levels/doom2/Ports/s-u/tsdp2.zip",
+      "size": 24848775,
+      "sha256": "430a3ec1051951bf2412efeb99567d4dcca64f46f2ceb28759dbc6f3dd4dcc89",
+      "crc32": 2828786585
+    },
+    {
+      "id": 21466,
+      "archivePath": "levels/doom2/Ports/p-r/rcnditus.zip",
+      "size": 6392721,
+      "sha256": "c923252a09424da3a62ba1093cfccc47e0738efa4c942e3baa399d2af8a216de",
+      "crc32": 897152915
+    },
+    {
+      "id": 21481,
+      "archivePath": "levels/doom2/Ports/megawads/durbxr1.zip",
+      "size": 16213790,
+      "sha256": "4c12c4b09fe928c79f2cfc16ea8e50823bd7e041cfb474ee68f2e119d1691289",
+      "crc32": 271356933
+    },
+    {
+      "id": 21483,
+      "archivePath": "levels/heretic/Ports/iod.zip",
+      "size": 3198755,
+      "sha256": "043546a7803799db8bde6907df3438ba24d4059e1732ba750f807157c5726e58",
+      "crc32": 2103658295
+    },
+    {
+      "id": 21511,
+      "archivePath": "levels/doom2/Ports/m-o/ne2.zip",
+      "size": 4956473,
+      "sha256": "d00d97ca6a1a9b3f240da10d5d162ed16d1df962feb0413f788c30c388f3cda4",
+      "crc32": 1623944506
+    },
+    {
+      "id": 21517,
+      "archivePath": "levels/doom2/Ports/a-c/bitter.zip",
+      "size": 8057164,
+      "sha256": "f78fd7bccc4681f850a6d717bd07daafcd312c0ea79816ec01b622d3df9af6e1",
+      "crc32": 2777891151
+    },
+    {
+      "id": 21566,
+      "archivePath": "levels/doom2/Ports/s-u/tm.zip",
+      "size": 3701501,
+      "sha256": "671658ddc62c780336d6e765c9fca04e5363651a08c7c030286f57beddc3222c",
+      "crc32": 180097746
+    },
+    {
+      "id": 21579,
+      "archivePath": "levels/doom2/Ports/s-u/tpatv.zip",
+      "size": 1422037,
+      "sha256": "59f1419873db5372e5866a5a4d42d0ae6656986344497a7064e207562c672e60",
+      "crc32": 675762030
+    },
+    {
+      "id": 21583,
+      "archivePath": "levels/doom2/Ports/megawads/pod.zip",
+      "size": 38799585,
+      "sha256": "19cf4d9f25e00904aaff5ecd317a41fbbc5c30fa8d75deb20a968ee5a86f229d",
+      "crc32": 3841989557
+    },
+    {
+      "id": 21601,
+      "archivePath": "levels/doom/m-o/marrowrt.zip",
+      "size": 1718388,
+      "sha256": "241f5452ce1c82eb79cdba6cdd4b174a143731f672fe849ff5266f33ed14f8e3",
+      "crc32": 171993303
+    },
+    {
+      "id": 21617,
+      "archivePath": "levels/doom2/Ports/v-z/witchinghour.zip",
+      "size": 3392092,
+      "sha256": "5a820513b43940433a14640b0eb0f41af0f9eedef51071c0f7a876ebb13b21ed",
+      "crc32": 4183521489
+    },
+    {
+      "id": 21625,
+      "archivePath": "levels/doom2/Ports/s-u/towoit.zip",
+      "size": 17484148,
+      "sha256": "c55e248f833d73bb065c0f5ead97a7d05c536b10ee5ea4fa5e65d336d5771448",
+      "crc32": 955891419
+    },
+    {
+      "id": 21631,
+      "archivePath": "levels/doom2/Ports/megawads/ppss2.zip",
+      "size": 86166400,
+      "sha256": "32aa415966b1e97ecc64ee71f010933798340cf5ea06e47e49308a27e053da2d",
+      "crc32": 2562953484
+    },
+    {
+      "id": 21632,
+      "archivePath": "levels/doom2/Ports/megawads/hardfest3.zip",
+      "size": 33277719,
+      "sha256": "77cf1b699d8f4a7cea7bec6242c0cf8c9e0eb59c30890a3fbac399ed14a4584c",
+      "crc32": 1732936516
+    },
+    {
+      "id": 21654,
+      "archivePath": "levels/doom2/Ports/megawads/doghouse.zip",
+      "size": 22511684,
+      "sha256": "58b478652f4275bb9ee87d05e2b0755a0a41f099782b04ee961292a6cb297ca8",
+      "crc32": 2492602806
+    },
+    {
+      "id": 21662,
+      "archivePath": "levels/doom2/Ports/m-o/occula.zip",
+      "size": 8288093,
+      "sha256": "7030828a29c82511dc636263dde8296fe6330c7276c221d0b593e72b91ec0bbf",
+      "crc32": 3981428771
+    },
+    {
+      "id": 21663,
+      "archivePath": "levels/doom2/Ports/g-i/i_want.zip",
+      "size": 2896186,
+      "sha256": "a3dde98e3ce6a9f518f58bbdf8692fdc7fe64ca85753369fc41d80c20c0387b8",
+      "crc32": 3416370290
+    },
+    {
+      "id": 21665,
+      "archivePath": "levels/doom2/Ports/d-f/duskmeadow.zip",
+      "size": 1818914,
+      "sha256": "f830423602ea6bdd4afe82ee4e52ff4f5b1bf59b3ce1fc0b2db8dd3e31cea961",
+      "crc32": 4053327148
+    },
+    {
+      "id": 21670,
+      "archivePath": "levels/doom2/megawads/jj.zip",
+      "size": 24193246,
+      "sha256": "81ce5acedbdd325e93b478466b086b9ef5fb1d69afb42740fd96577fc99a6508",
+      "crc32": 1770098677
+    },
+    {
+      "id": 21671,
+      "archivePath": "levels/doom2/Ports/g-i/infernalody.zip",
+      "size": 22278613,
+      "sha256": "07c769ceda90c031d441b9f1f1567cf9b2caec63aca0ba4ec27ebe42f4f14c78",
+      "crc32": 2197260961
+    },
+    {
+      "id": 21686,
+      "archivePath": "levels/doom2/Ports/a-c/content.zip",
+      "size": 1090356,
+      "sha256": "4f5bc2428e529e84bd0d00d2620dcb3424ba88d26b450a56764fbb7e8ef53355",
+      "crc32": 937761667
+    },
+    {
+      "id": 21691,
+      "archivePath": "levels/doom2/Ports/megawads/earthless.zip",
+      "size": 5196273,
+      "sha256": "edf3d32a9f9aaf19a8b940f97bc13397364ae719065e6f8089892fb5ffb21c68",
+      "crc32": 4035054067
+    },
+    {
+      "id": 21692,
+      "archivePath": "levels/doom2/a-c/combust.zip",
+      "size": 2890628,
+      "sha256": "bce4d4dea7eea8dafd61773a564cdab844dbff0d7f9aa52d651971520b41244c",
+      "crc32": 291221091
+    },
+    {
+      "id": 21702,
+      "archivePath": "levels/doom2/m-o/osterity.zip",
+      "size": 8228207,
+      "sha256": "26879bddfb554d7e9b506f716b48ea96ce2511137ef48d4ce4fb94e367f0baac",
+      "crc32": 3134091202
+    },
+    {
+      "id": 21714,
+      "archivePath": "levels/doom2/Ports/megawads/squench.zip",
+      "size": 7224093,
+      "sha256": "e13982f4ccf98294f7a43c2a61f085e66013828dc32bbe5678e97e5c507e89af",
+      "crc32": 70283161
+    },
+    {
+      "id": 21727,
+      "archivePath": "levels/doom2/Ports/megawads/cynights.zip",
+      "size": 1673337,
+      "sha256": "0ba8384bc3f01e8f6086c869670804c4de4771c8d0b5b84aa0884d2bed22ba3a",
+      "crc32": 614041859
+    },
+    {
+      "id": 21731,
+      "archivePath": "levels/doom2/Ports/megawads/sss01.zip",
+      "size": 9614862,
+      "sha256": "01b233655965d83e723a29fc689b90efe6c9de711e7283e5ff97a933a15a1a07",
+      "crc32": 2897712517
+    },
+    {
+      "id": 21753,
+      "archivePath": "levels/doom2/megawads/pg-resurge.zip",
+      "size": 4522593,
+      "sha256": "dcb96ddf9bea9e86a2728fc2205c0119eec630a5a6afa599b898ed2627676a25",
+      "crc32": 1408004779
+    },
+    {
+      "id": 21758,
+      "archivePath": "levels/doom2/Ports/p-r/remanence.zip",
+      "size": 29811612,
+      "sha256": "189c8c75531922d2307b4a2fcfb7c4252839d5bc1a72488b07c16b2ceff0957e",
+      "crc32": 557585143
+    },
+    {
+      "id": 21764,
+      "archivePath": "levels/doom2/Ports/megawads/d2iro.zip",
+      "size": 43201450,
+      "sha256": "07c63eeb4ddc553e2dc07bb85d9e10f2171f279df8df6108de9bf94b2a2e032d",
+      "crc32": 3146125544
+    },
+    {
+      "id": 21773,
+      "archivePath": "levels/doom2/Ports/0-9/2vydotwad.zip",
+      "size": 4097188,
+      "sha256": "4c627926b0967fce04367727585ee55bfb8da09e03eedaa4c83da9f0443e904f",
+      "crc32": 1852189784
+    },
+    {
+      "id": 21796,
+      "archivePath": "levels/doom2/Ports/s-u/sunless.zip",
+      "size": 13730716,
+      "sha256": "d2dd75254f58294b96ce9587cd746c8f32d38d7a656e6f246c6125eafddbe940",
+      "crc32": 1412015392
+    },
+    {
+      "id": 21800,
+      "archivePath": "levels/doom2/Ports/p-r/prwinter.zip",
+      "size": 1801189,
+      "sha256": "f40a8d1d4d9a627a3b009faee557be35f06bf8b3483c0f34c5ca0d7f537a8f1e",
+      "crc32": 1765731358
+    },
+    {
+      "id": 21804,
+      "archivePath": "levels/doom2/Ports/m-o/onicry.zip",
+      "size": 23916220,
+      "sha256": "4be2dd28a9b6fcc90c940f02bb85c8e7badcc0baea5041de9fb2430f634ca1d3",
+      "crc32": 1255194771
+    },
+    {
+      "id": 21807,
+      "archivePath": "levels/doom/d-f/dss.zip",
+      "size": 4934393,
+      "sha256": "2a7b50cf2cb3967d2f047917d7466290091c4192195d78a7c230c91196e260d0",
+      "crc32": 812892559
+    },
+    {
+      "id": 21818,
+      "archivePath": "levels/doom2/Ports/s-u/twfo.zip",
+      "size": 5718103,
+      "sha256": "e375272529ce4d588b0eb52f52edcdb182f64c225dd749a7b8399adaa0ee899c",
+      "crc32": 1854815377
+    },
+    {
+      "id": 21828,
+      "archivePath": "levels/doom2/Ports/megawads/nt.zip",
+      "size": 49021001,
+      "sha256": "248fd175d5f1916145fd51384d09be3a151bf01948d2539ba8b62ed2000f208f",
+      "crc32": 1815479558
+    },
+    {
+      "id": 21829,
+      "archivePath": "levels/doom2/Ports/a-c/crimhor.zip",
+      "size": 42607355,
+      "sha256": "c69b8e33d2dcba8dd89165ffe06d7c34846289707643cc841bfa76c4f85d0a8b",
+      "crc32": 915057537
+    },
+    {
+      "id": 21837,
+      "archivePath": "levels/doom2/Ports/0-9/105.zip",
+      "size": 1946352,
+      "sha256": "705c777a993c5d7ee252014b5f61e89f91bf77e70c2e826d0ccf0c0420cea01f",
+      "crc32": 1361988722
+    },
+    {
+      "id": 21842,
+      "archivePath": "levels/doom2/megawads/tnt2.zip",
+      "size": 18477038,
+      "sha256": "63d538fc6b531c05374af4ea09edc7c8f4409a72874de600384bbda3b593dba2",
+      "crc32": 893935884
+    },
+    {
+      "id": 21859,
+      "archivePath": "levels/doom2/Ports/megawads/amalgoom.zip",
+      "size": 69612727,
+      "sha256": "f8752b8dcdad55178e990e6c506db6ac914caca4a56bb32339996332752ffbae",
+      "crc32": 171509913
+    },
+    {
+      "id": 21865,
+      "archivePath": "levels/doom2/Ports/j-l/ledge.zip",
+      "size": 12050437,
+      "sha256": "c58eccd0a78103ae21900fe6e669416673efef10676c56879d9e431f0b51f341",
+      "crc32": 2539496017
+    },
+    {
+      "id": 21867,
+      "archivePath": "levels/doom2/Ports/megawads/skullcity.zip",
+      "size": 7206888,
+      "sha256": "28bcced63bcf5f41b05c5f6dab782f5f3de6c350f17ce6df2644fc84d5a49402",
+      "crc32": 587526729
+    },
+    {
+      "id": 21881,
+      "archivePath": "levels/doom2/Ports/megawads/neonover.zip",
+      "size": 31198554,
+      "sha256": "aacb54e095a84a467a83cdffd642182add72565893b40e6afe7cf8ca8182a2f1",
+      "crc32": 2621381611
+    },
+    {
+      "id": 21927,
+      "archivePath": "levels/doom2/Ports/megawads/bb2025.zip",
+      "size": 64768869,
+      "sha256": "fb8e3a8c552f6c9fb3f74da9e850c694eb0a2f19777efc9826ab056b5cd58fb2",
+      "crc32": 2490609884
+    },
+    {
+      "id": 21945,
+      "archivePath": "levels/doom2/Ports/d-f/eschaton.zip",
+      "size": 2518674,
+      "sha256": "a8c83b4c88153f1b5aba7ad2084aa9dc08ae89b25d13cdc0079960695feef6d6",
+      "crc32": 1695898636
+    },
+    {
+      "id": 21946,
+      "archivePath": "levels/doom2/Ports/s-u/sysfoxes.zip",
+      "size": 2427672,
+      "sha256": "638ab085328547fc898f0b72bb3b369e70a85c8a940ee1eec1d9aecaeef99abc",
+      "crc32": 3417990724
+    },
+    {
+      "id": 21958,
+      "archivePath": "levels/doom2/Ports/megawads/thewarpgidg.zip",
+      "size": 99894422,
+      "sha256": "6555b9a2feb50216fc64d3291b4fce3baf54e3887cb6b60f9dc8439226d73fd3",
+      "crc32": 3662757461
+    },
+    {
+      "id": 21967,
+      "archivePath": "levels/doom2/Ports/megawads/nova4.zip",
+      "size": 56844316,
+      "sha256": "5169e7f27ef857bf094b85f696288e487616a6ccecd286cfd4f19b10be77baa6",
+      "crc32": 314169020
+    },
+    {
+      "id": 21974,
+      "archivePath": "levels/doom2/Ports/megawads/denapsed.zip",
+      "size": 50745847,
+      "sha256": "f566594715c14a100c5198f405dcf7018d5d87f9baadde8d1e7d37150604f0fc",
+      "crc32": 2619669898
+    },
+    {
+      "id": 21978,
+      "archivePath": "levels/doom2/Ports/s-u/unhallowed.zip",
+      "size": 3769999,
+      "sha256": "468f1a47fe43ebd2437aaec55563ccdffa267818074596273593f4837050dba0",
+      "crc32": 2040681248
+    },
+    {
+      "id": 21986,
+      "archivePath": "levels/doom2/Ports/a-c/be2.zip",
+      "size": 2132721,
+      "sha256": "64f60d8b11e8a0d01940e03029864eee64a4ba031ee52ff943a4a6ea374cbf22",
+      "crc32": 3048220421
+    },
+    {
+      "id": 22060,
+      "archivePath": "levels/doom2/Ports/g-i/gossip_v1_5.zip",
+      "size": 246042005,
+      "sha256": "9dbb8874eadd2b0dd2bc5198b5b8e6c330fe554292676e1b694bff9b0d7637b3",
+      "crc32": 3474059881
+    },
+    {
+      "id": 22128,
+      "archivePath": "levels/doom2/Ports/a-c/apf.zip",
+      "size": 8348799,
+      "sha256": "f1ea93abbf784b1e96ad49e7bc6951d9b3a027fe6609660537534580d2ff702f",
+      "crc32": 2585732342
+    },
+    {
+      "id": 22175,
+      "archivePath": "levels/doom2/Ports/j-l/ka_bor2024.zip",
+      "size": 70322939,
+      "sha256": "a8f4405bc51c3c275ad7518062c5bd72661520237008da3719020fbda9c2ab4a",
+      "crc32": 637855970
+    },
+    {
+      "id": 22180,
+      "archivePath": "levels/doom2/Ports/megawads/cob.zip",
+      "size": 19862283,
+      "sha256": "c96b4682692a2faf0050c20ce3b2938ab349ccd2aeb20196324518cd0008d73c",
+      "crc32": 4294368966
+    }
+  ]
+}

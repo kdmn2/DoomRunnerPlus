@@ -17,6 +17,8 @@
 #include <QPushButton>
 #include <QStringBuilder>
 #include <QColor>
+#include <QCloseEvent>
+#include <QPointer>
 
 
 //======================================================================================================================
@@ -60,6 +62,8 @@ ProcessOutputWindow::ProcessOutputWindow( QWidget * parent, bool closeOnSuccess 
 {
 	logDebug( u"ProcessOutputWindow()" );
 
+	qRegisterMetaType< ProcessOutcome >( "ProcessOutcome" );
+
 	ui = new Ui::ProcessOutputWindow;
 	ui->setupUi( this );
 	abortBtn = ui->buttonBox->button( QDialogButtonBox::StandardButton::Abort );
@@ -70,6 +74,8 @@ ProcessOutputWindow::ProcessOutputWindow( QWidget * parent, bool closeOnSuccess 
 	ui->textEdit->setFont( font );
 	ui->textEdit->clear();
 	ui->textEdit->setOverwriteMode( true );
+	// Keep the visible scrollback bounded; input forwarding is unaffected.
+	ui->textEdit->setMaximumBlockCount( maxOutputBlocks );
 
 	// capture key presses so that we can send them to the process
 	keyPressFilter.toggleKeyPressSupression( true );  // stop Enter/Esc key events, otherwise they would close the window
@@ -93,10 +99,13 @@ ProcessOutputWindow::~ProcessOutputWindow()
 
 	if (process.state() != QProcess::NotRunning)
 	{
-		// last resort, window is quiting, we cannot let the process continue
+		// Last resort. User-initiated close is blocked while the process is active (see closeEvent()),
+		// so this normally only happens when the whole application is shutting down. The terminal
+		// outcome cannot be delivered safely from a destructor, hence no completed() is emitted here.
 		logInfo() << "    killing process";
 		this->ownStatus = ProcessStatus::Dying;
 		process.kill();
+		process.waitForFinished( 3000 );
 	}
 
 	delete ui;
@@ -186,10 +195,22 @@ void ProcessOutputWindow::setOwnStatus( ProcessStatus status, const QString & de
 	}
 }
 
-ProcessStatus ProcessOutputWindow::runProcess(
-	const QString & executable, const QStringList & arguments, const QString & workingDir, const EnvVars & envVars
+bool ProcessOutputWindow::prepareLaunch(
+	const QString & executable, const QStringList & arguments, const QString & workingDir,
+	const EnvVars & envVars, bool modalErrorDialogs
 ){
-	logDebug( u"runProcess" ) << executable;
+	if (launchAttempted)
+	{
+		logRuntimeError() << "ProcessOutputWindow can only be launched once";
+		return false;
+	}
+
+	launchAttempted = true;
+	completionEmitted = false;
+	processWasStarted = false;
+	modalErrors = modalErrorDialogs;
+	lastOutcome = ProcessOutcome();
+	errorString.clear();
 
 	executableName = fs::getFileNameFromPath( executable );
 	this->setWindowTitle( executableName % " output" );
@@ -212,22 +233,70 @@ ProcessStatus ProcessOutputWindow::runProcess(
 	connect( &process, &QProcess::errorOccurred, this, &ThisClass::onErrorOccurred );
 
 	setOwnStatus( ProcessStatus::Starting );
+	return true;
+}
 
-	// start asynchronously and wait for signals
+bool ProcessOutputWindow::issueStart()
+{
+	// Start asynchronously and let the signals drive the rest. The monotonic timer starts before
+	// start() so that a synchronous FailedToStart is still represented by an outcome.
+	durationTimer.start();
+
+	QPointer< ThisClass > self( this );
 	process.start();
 
-	// When the error occurs early and the signal is sent from within process.start(),
-	// the accept()/reject()/done() call does not initiate closing the dialog because "fuck yea Qt".
-	// So we have to manually return here, otherwise the dialog would never quit.
-	if (ownStatus != ProcessStatus::Starting && ownStatus != ProcessStatus::Running)
-	{
-		return ownStatus;
-	}
+	// A completed() receiver may have deleted the dialog synchronously. Do not touch members then.
+	if (!self)
+		return false;
 
-	// start dialog event loop and wait for the process to finish or for the user to close it
+	// QProcess can emit errorOccurred(FailedToStart) synchronously from start(). In that case the
+	// terminal outcome has already been published; do not enter any event loop.
+	return !completionEmitted;
+}
+
+ProcessStatus ProcessOutputWindow::runProcess(
+	const QString & executable, const QStringList & arguments, const QString & workingDir, const EnvVars & envVars
+){
+	logDebug( u"runProcess" ) << executable;
+
+	// Legacy modal API: keep the old behavior, including modal error dialogs and a nested event loop.
+	if (!prepareLaunch( executable, arguments, workingDir, envVars, true ))
+		return ownStatus;
+
+	if (!issueStart())
+		return ownStatus;
+
+	// When the error occurs early and the signal is sent from within process.start(), Qt's
+	// done()/reject() does not initiate closing a dialog that is not yet in exec(). We already
+	// returned above in that case, so there is no event loop to enter.
 	this->exec();
 
 	return ownStatus;
+}
+
+bool ProcessOutputWindow::startProcess(
+	const QString & executable, const QStringList & arguments, const QString & workingDir, const EnvVars & envVars
+){
+	logDebug( u"startProcess" ) << executable;
+
+	if (!prepareLaunch( executable, arguments, workingDir, envVars, false ))
+		return false;
+
+	// Show the viewer first, then issue the launch. If start() fails synchronously, the window is
+	// already visible with the failure status and the caller has received completed().
+	show();
+
+	return issueStart();
+}
+
+void ProcessOutputWindow::requestStop()
+{
+	if (isProcessActive() && process.state() != QProcess::NotRunning)
+	{
+		setOwnStatus( ProcessStatus::ShuttingDown );
+		logDebug() << "    terminating process";
+		process.terminate();
+	}
 }
 
 bool startDetachedProcess(
@@ -261,7 +330,17 @@ void ProcessOutputWindow::onProcessStarted()
 {
 	logDebug( u"processStarted" );
 
+	if (completionEmitted)
+		return;
+
+	processWasStarted = true;
 	setOwnStatus( ProcessStatus::Running );
+
+	QPointer< ThisClass > self( this );
+	emit started();
+	// If a receiver deleted the dialog, do not touch members after this point.
+	if (!self)
+		return;
 }
 
 void ProcessOutputWindow::readProcessOutput()
@@ -304,54 +383,96 @@ void ProcessOutputWindow::onKeyPressed( int key, uint8_t modifiers )
 	}
 }
 
+bool ProcessOutputWindow::finishLaunch(
+	ProcessStatus status, int exitCode, QProcess::ExitStatus exitStatus
+){
+	if (!launchAttempted || completionEmitted)
+		return true;
+
+	completionEmitted = true;
+
+	ProcessOutcome result;
+	result.status = status;
+	result.started = processWasStarted;
+	result.hasExit = status == ProcessStatus::Finished
+	              || status == ProcessStatus::ExitedWithError
+	              || status == ProcessStatus::Crashed
+	              || status == ProcessStatus::Terminated
+	              || status == ProcessStatus::Killed;
+	result.exitCode = exitCode;
+	result.exitStatus = exitStatus;
+	result.durationMs = durationTimer.isValid() ? durationTimer.elapsed() : 0;
+	result.finishedUtc = QDateTime::currentDateTimeUtc();
+	result.errorString = errorString;
+	result.countable = processWasStarted && result.hasExit
+	                && result.durationMs >= countableThresholdMs;
+	lastOutcome = result;
+
+	// Publish before any close/done call so that consumers always observe the terminal state.
+	QPointer< ThisClass > self( this );
+	emit completed( lastOutcome );
+	return !self.isNull();
+}
+
 void ProcessOutputWindow::onProcessFinished( int exitCode, QProcess::ExitStatus exitStatus )
 {
 	logDebug( u"processFinished" ) << exitCode << ", " << exitStatus;
 
 	// This callback can be called even from destructor when destroying QProcess.
 	// In that case, don't do anything and abort because our own data are already destroyed.
-	if (ui == nullptr)
+	if (ui == nullptr || completionEmitted)
 		return;
 
+	// Drain anything still buffered before the terminal status is published.
+	readProcessOutput();
+
+	ProcessStatus terminalStatus;
 	if (ownStatus == ProcessStatus::ShuttingDown)  // user requested to terminate the process and now it finally shut down
 	{
-		setOwnStatus( ProcessStatus::Terminated );
+		terminalStatus = ProcessStatus::Terminated;
 	}
 	else if (ownStatus == ProcessStatus::Dying)    // user requested to kill the process and now it finally died
 	{
-		setOwnStatus( ProcessStatus::Killed );
+		terminalStatus = ProcessStatus::Killed;
 	}
-	else if (ownStatus == ProcessStatus::UnknownErrorShtDn)  // process was terminated due to unexpected error and has finally shut down
+	else if (ownStatus == ProcessStatus::UnknownErrorShtDn || ownStatus == ProcessStatus::UnknownError)
 	{
-		setOwnStatus( ProcessStatus::UnknownError );
+		terminalStatus = ProcessStatus::UnknownError;
 	}
-
-	if (ownStatus == ProcessStatus::Terminated || ownStatus == ProcessStatus::Killed)  // the Terminate/Kill button was clicked
+	else if (exitStatus == QProcess::CrashExit)
 	{
-		closeDialog( QDialog::Rejected );
+		terminalStatus = ProcessStatus::Crashed;
 	}
-	else if (ownStatus == ProcessStatus::UnknownError)  // process was terminated due to unexpected error
-	{
-		closeDialog( QDialog::Accepted );
-	}
-	/*else if (exitStatus == QProcess::CrashExit)  // already handled in onErrorOccurred
-	{
-		setOwnStatus( ProcessStatus::Crashed );
-		reportRuntimeError( "Program crashed", "\""%executableName%"\" has crashed." );
-		//closeDialog( QDialog::Accepted );
-	}*/
 	else if (exitCode != 0)
 	{
-		setOwnStatus( ProcessStatus::ExitedWithError, QString::number( exitCode ) );
-		//reportRuntimeError( "Program exited with error",
-		//	"\""%executableName%"\" has exited with error code "%QString::number( exitCode )%"." );
-		//closeDialog( QDialog::Accepted );
+		terminalStatus = ProcessStatus::ExitedWithError;
 	}
 	else
 	{
-		setOwnStatus( ProcessStatus::Finished );
-		if (ui->closeOnSuccessChkBox->isChecked())
-			closeDialog( QDialog::Accepted );
+		terminalStatus = ProcessStatus::Finished;
+	}
+
+	if (terminalStatus == ProcessStatus::Crashed && errorString.isEmpty())
+		errorString = process.errorString();
+
+	setOwnStatus( terminalStatus, terminalStatus == ProcessStatus::ExitedWithError ? QString::number( exitCode ) : QString() );
+
+	if (terminalStatus == ProcessStatus::Crashed && modalErrors)
+	{
+		reportRuntimeError( "Program crashed", "\""%executableName%"\" has crashed." );
+	}
+
+	if (!finishLaunch( terminalStatus, exitCode, exitStatus ))
+		return;
+
+	if (terminalStatus == ProcessStatus::Terminated || terminalStatus == ProcessStatus::Killed
+	    || terminalStatus == ProcessStatus::UnknownError)
+	{
+		closeDialog( QDialog::Rejected );
+	}
+	else if (terminalStatus == ProcessStatus::Finished && ui->closeOnSuccessChkBox->isChecked())
+	{
+		closeDialog( QDialog::Accepted );
 	}
 }
 
@@ -362,7 +483,7 @@ void ProcessOutputWindow::onErrorOccurred( QProcess::ProcessError error )
 
 	// This callback can be called even from destructor when destroying QProcess.
 	// In that case, don't do anything and abort because our own data are already destroyed.
-	if (ui == nullptr)
+	if (ui == nullptr || completionEmitted)
 		return;
 
 	// When we kill the process, Qt consideres it crashed, so it calls this function.
@@ -370,40 +491,77 @@ void ProcessOutputWindow::onErrorOccurred( QProcess::ProcessError error )
 	if (ownStatus == ProcessStatus::Dying)
 		return;
 
+	errorString = process.errorString();
+
+	auto failToStart = [ this ]( const char * title, const QString & message )
+	{
+		setOwnStatus( ProcessStatus::FailedToStart, errorString );
+		if (modalErrors)
+			reportRuntimeError( title, message );
+
+		const bool alive = finishLaunch( ProcessStatus::FailedToStart, 0, QProcess::NormalExit );
+		if (alive && modalErrors)
+			closeDialog( QDialog::Accepted );
+	};
+
 	switch (error)
 	{
 		case QProcess::FailedToStart:
-			setOwnStatus( ProcessStatus::FailedToStart );
-			reportRuntimeError( "Process start error", "Failed to start \""%executableName%"\" ("%process.errorString()%")" );
-			closeDialog( QDialog::Accepted );
+			failToStart( "Process start error",
+				"Failed to start \""%executableName%"\" ("%process.errorString()%")" );
 			break;
 		case QProcess::Timedout:
-			setOwnStatus( ProcessStatus::FailedToStart );
-			reportRuntimeError( "Process start timeout", "\""%executableName%"\" process has timed out while starting." );
-			closeDialog( QDialog::Accepted );
+			failToStart( "Process start timeout",
+				"\""%executableName%"\" process has timed out while starting." );
 			break;
 		case QProcess::Crashed:
-			setOwnStatus( ProcessStatus::Crashed );
-			reportRuntimeError( "Program crashed", "\""%executableName%"\" has crashed." );
-			//closeDialog( QDialog::Accepted );
+			// finished() follows and publishes the terminal outcome; just keep the detail for it.
 			break;
 		case QProcess::ReadError:
-			setOwnStatus( ProcessStatus::UnknownError );
-			reportRuntimeError( "Cannot read process output", "Failed to read output of the process." );
-			logDebug() << "    terminating process";
-			process.terminate();  // wait for the process to quit, then close dialog
-			break;
 		case QProcess::WriteError:
-			setOwnStatus( ProcessStatus::UnknownError );
-			reportRuntimeError( "Cannot write to process input", "Failed to write to the process input." );
-			logDebug() << "    terminating process";
-			process.terminate();  // wait for the process to quit, then close dialog
+		case QProcess::UnknownError:
+			if (modalErrors)
+			{
+				if (error == QProcess::ReadError)
+					reportRuntimeError( "Cannot read process output", "Failed to read output of the process." );
+				else if (error == QProcess::WriteError)
+					reportRuntimeError( "Cannot write to process input", "Failed to write to the process input." );
+				else
+					reportRuntimeError( "Unknown error", "Unknown error occured while executing command: "%process.errorString() );
+			}
+
+			if (process.state() == QProcess::NotRunning)
+			{
+				setOwnStatus( ProcessStatus::UnknownError, errorString );
+				const bool alive = finishLaunch( ProcessStatus::UnknownError, 0, QProcess::NormalExit );
+				if (alive)
+					closeDialog( QDialog::Accepted );
+			}
+			else
+			{
+				// Keep the Kill button available while the process reacts to terminate().
+				setOwnStatus( ProcessStatus::UnknownErrorShtDn, errorString );
+				logDebug() << "    terminating process";
+				process.terminate();  // wait for the process to quit, then close dialog
+			}
 			break;
 		default:
-			setOwnStatus( ProcessStatus::UnknownError );
-			reportRuntimeError( "Unknown error", "Unknown error occured while executing command: "%process.errorString() );
-			logDebug() << "    terminating process";
-			process.terminate();  // wait for the process to quit, then close dialog
+			if (modalErrors)
+				reportRuntimeError( "Unknown error", "Unknown error occured while executing command: "%process.errorString() );
+
+			if (process.state() == QProcess::NotRunning)
+			{
+				setOwnStatus( ProcessStatus::UnknownError, errorString );
+				const bool alive = finishLaunch( ProcessStatus::UnknownError, 0, QProcess::NormalExit );
+				if (alive)
+					closeDialog( QDialog::Accepted );
+			}
+			else
+			{
+				setOwnStatus( ProcessStatus::UnknownErrorShtDn, errorString );
+				logDebug() << "    terminating process";
+				process.terminate();  // wait for the process to quit, then close dialog
+			}
 			break;
 	}
 }
@@ -441,7 +599,40 @@ void ProcessOutputWindow::closeDialog( int resultCode )
 {
 	logDebug() << "    closeDialog: " << resultCode;
 
+	// Never let an accidental path close the viewer while the child is still alive.
+	if (isProcessActive())
+	{
+		logDebug() << "    refusing to close while the process is active";
+		return;
+	}
+
 	this->done( resultCode );
+}
+
+void ProcessOutputWindow::closeEvent( QCloseEvent * event )
+{
+	if (isProcessActive())
+	{
+		// The Close button is disabled while running, but the window manager close action is not.
+		// Keep the viewer alive; the user can still use Terminate/Kill to end the process first.
+		logDebug() << "    refusing closeEvent while the process is active";
+		event->ignore();
+		return;
+	}
+
+	QDialog::closeEvent( event );
+}
+
+void ProcessOutputWindow::reject()
+{
+	if (isProcessActive())
+	{
+		// Escape or another reject path must not dismiss a running viewer either.
+		logDebug() << "    refusing reject while the process is active";
+		return;
+	}
+
+	QDialog::reject();
 }
 
 void ProcessOutputWindow::onDialogClosed( int resultCode )

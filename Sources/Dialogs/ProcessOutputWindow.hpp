@@ -14,7 +14,10 @@
 #include "UserData.hpp"  // EnvVars
 #include "Utils/EventFilters.hpp"
 
+#include <QDateTime>
 #include <QDialog>
+#include <QElapsedTimer>
+#include <QMetaType>
 #include <QProcess>
 class QPushButton;
 class QCloseEvent;
@@ -50,6 +53,34 @@ const char * toString( ProcessStatus status );
 
 
 //======================================================================================================================
+/// Final result of one attempted process launch, delivered by ProcessOutputWindow::completed().
+/**
+  * The same snapshot is available through ProcessOutputWindow::outcome() after the signal fired.
+  * `durationMs` is measured with a monotonic clock from the launch attempt until the terminal
+  * event, and `finishedUtc` is a wall-clock UTC timestamp of that event.
+  *
+  * `countable` follows the detached game-session helper's policy: it is true only when the
+  * process actually started, reached a terminal exit (normal exit, nonzero exit, crash, or an
+  * explicit user terminate/kill), and ran for at least ProcessOutputWindow::countableThresholdMs.
+  * A failed start and a quick exit (shorter than the threshold) are never countable.
+  */
+struct ProcessOutcome
+{
+	ProcessStatus status = ProcessStatus::NotStarted;
+	bool started = false;        ///< true once QProcess reported the child as started
+	bool hasExit = false;        ///< true when exitStatus/exitCode are meaningful (not a failed start)
+	int exitCode = 0;
+	QProcess::ExitStatus exitStatus = QProcess::NormalExit;
+	qint64 durationMs = 0;       ///< monotonic launch-to-terminal duration
+	QDateTime finishedUtc;       ///< UTC wall-clock time of the terminal event
+	QString errorString;         ///< QProcess error detail, empty when there was none
+	bool countable = false;      ///< see the class documentation above
+};
+
+Q_DECLARE_METATYPE( ProcessOutcome )
+
+
+//======================================================================================================================
 /** Dialog that displays process state and its standard output and error output as if it was a terminal. */
 
 class ProcessOutputWindow : public QDialog, private DialogCommon {
@@ -60,14 +91,20 @@ class ProcessOutputWindow : public QDialog, private DialogCommon {
 
  public:
 
+	/// Minimum lifetime of a successfully started process for it to be reported as countable.
+	static constexpr qint64 countableThresholdMs = 5000;
+
+	/// Maximum number of lines kept in the visible output view; older lines are discarded.
+	static constexpr int maxOutputBlocks = 5000;
+
 	explicit ProcessOutputWindow( QWidget * parent, bool closeOnSuccess );
 	virtual ~ProcessOutputWindow() override;
 
 	/// Starts a process and shows a window displaying its standard output until the process finishes.
 	/**
-	  * The process is started asynchronously, but this dialog will keep running until it quits and this function
-	  * will return when the dialog quits.
-	  * Any errors with starting the process are handled by this function.
+	  * This is the legacy modal API. The process is started asynchronously, but this function enters
+	  * a nested QDialog event loop and returns only after the dialog is closed. Any errors with
+	  * starting the process are reported with a modal message box, as before.
 	  *
 	  * \param executable Path to the executable file. Must be either absolute or relative to the current working dir.
 	  * \param arguments Program arguments. Any file paths must be either absolute or relative to the workingDir argument.
@@ -79,6 +116,59 @@ class ProcessOutputWindow : public QDialog, private DialogCommon {
 	ProcessStatus runProcess(
 		const QString & executable, const QStringList & arguments, const QString & workingDir = {}, const EnvVars & envVars = {}
 	);
+
+	/// Starts a process and shows the dialog non-modally (without QDialog::exec()).
+	/**
+	  * The caller owns the dialog. Connect to started()/completed() before calling this, then keep
+	  * the dialog alive until completed() has fired (delete it with deleteLater() from that slot).
+	  *
+	  * This function does not show a modal error box for a launch failure; the failure is reflected
+	  * in the dialog status line, in outcome(), and in the completed() signal instead. This keeps the
+	  * normal launch path free of nested modal event loops.
+	  *
+	  * If QProcess fails synchronously from start(), completed() is emitted before this function
+	  * returns and the function returns false. Exactly one completed() signal is emitted for every
+	  * attempted launch, regardless of whether the launch failed, exited normally, crashed, or was
+	  * stopped by the user. A second call on the same dialog is rejected without emitting anything.
+	  *
+	  * \return true if the launch was issued without a synchronous failure, false otherwise.
+	  */
+	bool startProcess(
+		const QString & executable, const QStringList & arguments, const QString & workingDir = {}, const EnvVars & envVars = {}
+	);
+
+	/// Requests a graceful stop; if the process ignores terminate, the user can still use Kill.
+	void requestStop();
+
+	/// True from the launch attempt until completed() has been emitted.
+	bool isProcessActive() const { return launchAttempted && !completionEmitted; }
+
+	/// True once QProcess has reported that the child actually started.
+	bool hasStarted() const { return processWasStarted; }
+
+	/// True once the one terminal notification has been emitted.
+	bool isCompleted() const { return completionEmitted; }
+
+	/// Snapshot of the last terminal result (valid after completed() fired).
+	const ProcessOutcome & outcome() const { return lastOutcome; }
+
+ signals:
+
+	/// Emitted once when QProcess reports that the child actually started.
+	void started();
+
+	/// Emitted exactly once for every attempted launch; always before the dialog closes/deletes.
+	void completed( const ProcessOutcome & outcome );
+
+ protected:
+
+	/// Prevents the user from dismissing a running viewer (the Terminate/Kill buttons remain available).
+	void closeEvent( QCloseEvent * event ) override;
+
+ public slots:
+
+	/// Ignores Escape/close requests while the process is still active.
+	void reject() override;
 
  private slots:
 
@@ -95,6 +185,18 @@ class ProcessOutputWindow : public QDialog, private DialogCommon {
 
  private: // methods
 
+	/// Configures QProcess and the dialog for one launch. Returns false if a launch was already attempted.
+	bool prepareLaunch(
+		const QString & executable, const QStringList & arguments, const QString & workingDir,
+		const EnvVars & envVars, bool modalErrors
+	);
+
+	/// Issues process.start() and reports whether it did not fail synchronously.
+	bool issueStart();
+
+	/// Publishes the single terminal outcome and emits completed(). Returns false if a receiver deleted this dialog.
+	bool finishLaunch( ProcessStatus status, int exitCode, QProcess::ExitStatus exitStatus );
+
 	void closeDialog( int resultCode );
 
 	void setOwnStatus( ProcessStatus status, const QString & detail = QString() );
@@ -108,10 +210,19 @@ class ProcessOutputWindow : public QDialog, private DialogCommon {
 	QProcess process;
 
 	QString executableName;
+	QString errorString;
 
 	ProcessStatus ownStatus;
 
 	KeyPressFilter keyPressFilter;
+
+	QElapsedTimer durationTimer;
+	ProcessOutcome lastOutcome;
+
+	bool launchAttempted = false;
+	bool processWasStarted = false;
+	bool completionEmitted = false;
+	bool modalErrors = false;
 
  public: // return values from this dialog
 

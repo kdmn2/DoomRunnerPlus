@@ -26,17 +26,23 @@
 #include "UpdateChecker.hpp"
 #include "Themes.hpp"
 #include "GamepadInput.hpp"
+#include "GameSession.hpp"  // detached game-session helper and status document
+#include "GameSessionReceipt.hpp"  // durable per-launch attribution receipt
 #include "EngineTraits.hpp"
 #include "DoomFiles.hpp"
 #include "IdgamesTab.hpp"
 #include "CacowardsTab.hpp"
 #include "TopWadsTab.hpp"
+#include "LocalLibrary.hpp"
+#include "LocalLibraryDialog.hpp"
+#include "Widgets/SavePreviewWidget.hpp"
 
 #include <QTabWidget>
 #include <QPlainTextEdit>
 #include <QScrollBar>
 #include <QCheckBox>
 #include <QDateTime>
+#include <QUuid>
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 
@@ -57,14 +63,26 @@
 
 #include <QStringBuilder>
 #include <QTextStream>  // exportPresetToScript, loadMonitorInfo
-#include <QFile>
+#include <QCoreApplication>
 #include <QDir>
+#include <QFile>
+#include <QJsonDocument>
+#include <QJsonParseError>
 #include <QStandardPaths>
 #include <QMessageBox>
 #include <QInputDialog>
 #include <QShortcut>
+#include <QAction>
+#include <QTemporaryDir>
 #include <QTimer>
 #include <QProcess>  // startDetached
+
+#ifdef Q_OS_UNIX
+# include <cerrno>
+# include <csignal>
+# include <sys/stat.h>
+# include <unistd.h>
+#endif
 
 
 //======================================================================================================================
@@ -79,6 +97,73 @@ enum EnvVarsColumn
 	VarName = 0,
 	VarValue = 1,
 };
+
+// Bounds for cataloguing the contents of an extracted download directory.  The scan only looks below the
+// directory reported by the downloader, does not follow symlinks and stops after a fixed number of entries.
+static constexpr int maxLibraryScanDepth = 6;
+static constexpr int maxLibraryScanEntries = 200;
+
+static bool isArchiveFileSuffix( const QString & suffix )
+{
+	const QString lower = suffix.toLower();
+	return lower == "zip" || lower == "7z" || lower == "pk7";
+}
+
+static bool isLoadableModFile( const QFileInfo & file )
+{
+	const QString suffix = file.suffix().toLower();
+	return doom::getModSuffixes().contains( suffix ) && !isArchiveFileSuffix( suffix );
+}
+
+static bool isPathInside( const QString & rootKey, const QString & pathKey )
+{
+	if (rootKey.isEmpty() || pathKey.isEmpty())
+		return false;
+	if (pathKey == rootKey)
+		return true;
+
+	const QString prefix = rootKey.endsWith( '/' ) ? rootKey : rootKey + '/';
+	return pathKey.startsWith( prefix );
+}
+
+/// Appends loadable files below dirPath to out, without leaving the extracted output directory.
+static void collectLoadableFilesBounded(
+	const QString & dirPath, const QString & rootKey, int depth, int & remaining, QStringList & out
+){
+	if (remaining <= 0 || depth > maxLibraryScanDepth)
+		return;
+
+	const QDir dir( dirPath );
+	const QFileInfoList entries = dir.entryInfoList(
+		QDir::Files | QDir::Dirs | QDir::NoDotAndDotDot | QDir::NoSymLinks, QDir::Name
+	);
+	for (const QFileInfo & entry : entries)
+	{
+		if (remaining <= 0)
+			return;
+
+		--remaining;
+
+		// NoSymLinks already filters these, but keep the explicit check so a platform with different
+		// filter semantics cannot make the traversal leave the output directory.
+		if (entry.isSymLink())
+			continue;
+
+		if (entry.isDir())
+		{
+			collectLoadableFilesBounded( entry.absoluteFilePath(), rootKey, depth + 1, remaining, out );
+			continue;
+		}
+		if (!entry.isFile())
+			continue;
+
+		const QString key = LocalLibrary::pathKey( entry.absoluteFilePath() );
+		if (!isPathInside( rootKey, key ))
+			continue;
+		if (isLoadableModFile( entry ))
+			out.append( entry.absoluteFilePath() );
+	}
+}
 
 
 //======================================================================================================================
@@ -921,6 +1006,12 @@ MainWindow::MainWindow()
 	connect( ui->aboutAction, &QAction::triggered, this, &ThisClass::onAboutActionTriggered );
 	connect( ui->exitAction, &QAction::triggered, this, &ThisClass::close );
 
+	// Add the local-library browser to the existing main menu without touching the .ui file.
+	QAction * localLibraryAction = new QAction( "Local library...", this );
+	localLibraryAction->setToolTip( "Browse, import and manage downloaded or local WADs and mods" );
+	connect( localLibraryAction, &QAction::triggered, this, &ThisClass::onLocalLibraryActionTriggered );
+	ui->mainMenu->insertAction( ui->exportPresetToScriptAction, localLibraryAction );
+
 	ui->exportPresetToShortcutAction->setEnabled( IS_WINDOWS );  // Windows-only feature
 
 	// setup key shortcuts for switching focus
@@ -1040,6 +1131,40 @@ MainWindow::MainWindow()
 	connect( cacowardsTab, &CacowardsTab::activityLogged, this, appendToLog );
 	connect( topWadsTab, &TopWadsTab::activityLogged, this, appendToLog );
 
+	// Catalogue successful downloads in the persistent local library.  This only records files; it never
+	// modifies a preset, because adding a file to a preset must remain an explicit user action.
+	connect( idgamesTab, &IdgamesTab::downloadFinished, this, [ this ]( const QString & path )
+	{
+		catalogueDownloadedPath( path, QStringLiteral("idgames"), { QStringLiteral("IdGames") } );
+	});
+	connect( topWadsTab, &TopWadsTab::downloadFinished, this, [ this ]( const QString & path )
+	{
+		catalogueDownloadedPath( path, QStringLiteral("topwads"), { QStringLiteral("Top Lists") } );
+	});
+	// Successful unpacking reports only the extracted directory through downloadFinished(), so also
+	// catalogue the original archive when it was retained.  Like the handlers above, this only
+	// records the file and never touches a preset.
+	connect( idgamesTab, &IdgamesTab::retainedArchiveReady, this, [ this ]( const QString & archivePath )
+	{
+		catalogueDownloadedPath( archivePath, QStringLiteral("idgames"), { QStringLiteral("IdGames") } );
+	});
+	connect( topWadsTab, &TopWadsTab::retainedArchiveReady, this, [ this ]( const QString & archivePath )
+	{
+		catalogueDownloadedPath( archivePath, QStringLiteral("topwads"), { QStringLiteral("Top Lists") } );
+	});
+	connect( cacowardsTab, &CacowardsTab::downloadFinished, this, [ this ]( const QString & path )
+	{
+		// The archive itself is catalogued by archivePublished() together with its metadata.
+		// Only an extracted output directory is handled here, so the two signals cannot create duplicate records.
+		if (QFileInfo( path ).isDir())
+			catalogueExtractedDir( path, QStringLiteral("cacowards"), { QStringLiteral("Cacowards") } );
+	});
+	connect( cacowardsTab, &CacowardsTab::archivePublished, this,
+		[ this ]( const QString & archivePath, int archiveId, const QString & title, const QString & author, bool verified )
+	{
+		catalogueCacowardsArchive( archivePath, archiveId, title, author, verified );
+	});
+
 	connect( downloaderLogChk_, &QCheckBox::toggled, this, [ this ]( bool checked )
 	{
 		downloaderLogView_->setVisible( checked );
@@ -1082,6 +1207,12 @@ MainWindow::MainWindow()
 
 	ui->saveFileCmbBox->setModel( &saveModel );
 	connect( ui->saveFileCmbBox, QOverload<int>::of( &QComboBox::currentIndexChanged ), this, &ThisClass::onSavedGameSelected );
+
+	// Optional preview of the selected .zds save.  It sits in its own row of the launch-mode grid so the
+	// save combo box, its model and the generated -loadgame path are left exactly as they were.
+	savePreview_ = new SavePreviewWidget( this );
+	ui->gridLayout->addWidget( savePreview_, 6, 0, 1, 2 );
+	savePreview_->hide();
 
 	// we can re-use the same model for these two combo boxes
 	ui->demoFileCmbBox_replay->setModel( &demoModel );
@@ -1260,7 +1391,7 @@ MainWindow::MainWindow()
 	connect( ui->addToSteamBtn, &QPushButton::clicked, this, &ThisClass::onAddToSteamBtnClicked );
 	ui->addToSteamBtn->setVisible( IS_LINUX );  // this feature only works on Linux
 
-	connect( &crashWatchTimer_, &QTimer::timeout, this, &ThisClass::onCrashWatchTick );
+	connect( &detachedStatusTimer_, &QTimer::timeout, this, &ThisClass::pollDetachedGameSession );
 
 	// gamepad shoulder buttons cycle the main tab bar
 	connect( &gamepadInput, &GamepadInput::nextTab, this, &ThisClass::nextMainTab );
@@ -1627,6 +1758,187 @@ void MainWindow::initAppDataDir()
 	cacheFilePath = appDataDir.filePath( defaultCacheFileName );
 	cacowardsTab->setDataFilePath( appDataDir.filePath( defaultCacowardsFileName ) );
 	topWadsTab->setDataFilePath( appDataDir.filePath( defaultTopWadsFileName ) );
+
+	initLocalLibrary();
+}
+
+void MainWindow::initLocalLibrary()
+{
+	localLibrary_ = std::make_unique< LocalLibrary >( appDataDir.filePath( LocalLibrary::defaultFileName() ) );
+
+	QString error;
+	if (!localLibrary_->load( &error ))
+	{
+		reportLibraryError( QStringLiteral("Could not load the local library: ") + error );
+		return;
+	}
+
+	// A previous launcher run may have exited while a detached engine was still
+	// running, or failed to write the receipt before closing. Credit any terminal
+	// sessions it left behind; a running or malformed one is left untouched.
+	reconcileDetachedSessions();
+}
+
+void MainWindow::appendToDownloaderLog( const QString & message )
+{
+	if (!downloaderLogView_)
+		return;
+
+	downloaderLogView_->appendPlainText(
+		QString( "[%1] %2" ).arg( QDateTime::currentDateTime().toString( "HH:mm:ss" ), message )
+	);
+	if (QScrollBar * bar = downloaderLogView_->verticalScrollBar())
+		bar->setValue( bar->maximum() );
+}
+
+void MainWindow::reportLibraryError( const QString & message )
+{
+	::logRuntimeError() << message;
+	appendToDownloaderLog( QStringLiteral("Local library: ") + message );
+}
+
+void MainWindow::catalogueCacowardsArchive(
+	const QString & archivePath, int archiveId, const QString & title, const QString & author, bool verified
+){
+	if (!localLibrary_ || archivePath.isEmpty())
+		return;
+
+	if (localLibrary_->isReadOnly())
+	{
+		reportLibraryError( QStringLiteral("The local library is read-only: ") + localLibrary_->errorString() );
+		return;
+	}
+
+	LocalLibrary::ImportInfo import;
+	import.path = archivePath;
+	import.title = title;
+	import.author = author;
+	import.source = QStringLiteral("cacowards");
+	import.collections = { QStringLiteral("Cacowards") };
+	if (archiveId > 0)
+		import.sourceId = QString::number( archiveId );
+
+	QString error;
+	if (localLibrary_->importDownload( import, &error ).isEmpty())
+	{
+		reportLibraryError(
+			QStringLiteral("Could not add the Cacowards archive \"%1\" to the local library: %2")
+				.arg( archivePath, error )
+		);
+		return;
+	}
+
+	appendToDownloaderLog(
+		QStringLiteral("Local library: catalogued Cacowards archive \"%1\"%2.")
+			.arg( archivePath, verified ? QStringLiteral(" (verified)") : QString() )
+	);
+}
+
+void MainWindow::catalogueExtractedDir(
+	const QString & dirPath, const QString & source, const QStringList & collections
+){
+	if (!localLibrary_ || dirPath.isEmpty())
+		return;
+
+	if (localLibrary_->isReadOnly())
+	{
+		reportLibraryError( QStringLiteral("The local library is read-only: ") + localLibrary_->errorString() );
+		return;
+	}
+
+	const QString rootKey = LocalLibrary::pathKey( dirPath );
+	if (rootKey.isEmpty())
+	{
+		reportLibraryError( QStringLiteral("Could not inspect extracted directory \"%1\".").arg( dirPath ) );
+		return;
+	}
+
+	QStringList files;
+	int remaining = maxLibraryScanEntries;
+	collectLoadableFilesBounded( dirPath, rootKey, 0, remaining, files );
+
+	QList< LocalLibrary::LocalImport > imports;
+	imports.reserve( files.size() );
+	for (const QString & filePath : files)
+	{
+		LocalLibrary::LocalImport import;
+		import.path = filePath;
+		import.title = QFileInfo( filePath ).completeBaseName();
+		imports.append( import );
+	}
+
+	int importedCount = 0;
+	QString error;
+	if (!localLibrary_->importLocalPaths( imports, source, collections, &error ))
+	{
+		reportLibraryError(
+			QStringLiteral("Could not add the extracted files from \"%1\" to the local library: %2")
+				.arg( dirPath, error )
+		);
+	}
+	else
+	{
+		importedCount = files.size();
+	}
+
+	if (remaining <= 0)
+	{
+		appendToDownloaderLog(
+			QStringLiteral("Local library: stopped cataloguing \"%1\" after %2 entries; "
+				"remaining files were not added.").arg( dirPath ).arg( maxLibraryScanEntries )
+		);
+	}
+
+	if (importedCount > 0)
+	{
+		appendToDownloaderLog(
+			QStringLiteral("Local library: catalogued %1 extracted file(s) from \"%2\".")
+				.arg( importedCount ).arg( dirPath )
+		);
+	}
+}
+
+void MainWindow::catalogueDownloadedPath(
+	const QString & path, const QString & source, const QStringList & collections
+){
+	if (!localLibrary_ || path.isEmpty())
+		return;
+
+	if (localLibrary_->isReadOnly())
+	{
+		reportLibraryError( QStringLiteral("The local library is read-only: ") + localLibrary_->errorString() );
+		return;
+	}
+
+	const QFileInfo info( path );
+	if (info.isDir())
+	{
+		catalogueExtractedDir( path, source, collections );
+		return;
+	}
+
+	if (!info.isFile())
+	{
+		reportLibraryError( QStringLiteral("Downloaded output \"%1\" is not a file or directory.").arg( path ) );
+		return;
+	}
+
+	LocalLibrary::ImportInfo import;
+	import.path = path;
+	import.title = info.completeBaseName();
+	import.source = source;
+	import.collections = collections;
+
+	QString error;
+	if (localLibrary_->importDownload( import, &error ).isEmpty())
+	{
+		reportLibraryError(
+			QStringLiteral("Could not add downloaded file \"%1\" to the local library: %2").arg( path, error )
+		);
+		return;
+	}
+
+	appendToDownloaderLog( QStringLiteral("Local library: catalogued \"%1\".").arg( path ) );
 }
 
 // This is called when the window layout is initialized and widget sizes calculated,
@@ -1788,6 +2100,37 @@ void MainWindow::timerEvent( QTimerEvent * event )  // called once per second
 
 void MainWindow::closeEvent( QCloseEvent * event )
 {
+	if (outputWindow_ && outputWindow_->isProcessActive())
+	{
+		// The non-modal output window owns a live child process. Destroying the window
+		// would destroy the dialog and kill the engine, so never do that silently.
+		const auto answer = QMessageBox::question(
+			this, "Engine is still running",
+			"The game engine is still running. Stop it before closing DoomRunner?",
+			QMessageBox::Yes | QMessageBox::No,
+			QMessageBox::No
+		);
+		if (answer != QMessageBox::Yes)
+		{
+			event->ignore();
+			return;
+		}
+
+		// The engine may have finished (and the viewer may have been deleted) while the
+		// modal prompt was open, so re-check before touching it.
+		if (outputWindow_ && outputWindow_->isProcessActive())
+		{
+			outputWindow_->requestStop();
+			event->ignore();
+			return;
+		}
+		// It is no longer active; fall through and close normally.
+	}
+
+	// Reject any in-flight save-preview read instead of letting its result reach a widget that is going away.
+	if (savePreview_)
+		savePreview_->cancelPendingPreview();
+
 	if (!optionsCorrupted)  // don't overwrite existing file with empty data, just because there was a syntax error
 		saveOptions( optionsFilePath );
 
@@ -1803,6 +2146,8 @@ void MainWindow::closeEvent( QCloseEvent * event )
 
 MainWindow::~MainWindow()
 {
+	if (savePreview_)
+		savePreview_->cancelPendingPreview();
 	delete ui;
 }
 
@@ -3113,6 +3458,24 @@ void MainWindow::onOptsStorageActionTriggered()
 	runOptsStorageDialog();
 }
 
+void MainWindow::onLocalLibraryActionTriggered()
+{
+	if (!localLibrary_)
+	{
+		reportUserError( "Local library is not available",
+			"The local library has not been initialized yet. Try again after the main window has fully loaded." );
+		return;
+	}
+
+	// A failed load leaves the store read-only and remembers why.  The dialog shows this error and keeps the
+	// non-mutating actions available so the user can inspect or reveal existing records.
+	const QString loadError = localLibrary_->isLoaded() ? QString() : localLibrary_->errorString();
+
+	showLocalLibraryDialog( this, *localLibrary_, loadError,
+		[ this ]( const QString & path ){ addLocalFileToSelectedPreset( path ); }
+	);
+}
+
 void MainWindow::onExportToScriptTriggered()
 {
 	exportPresetToScript();
@@ -4041,6 +4404,46 @@ void MainWindow::modAdd()
 	updateLaunchCommand();
 }
 
+void MainWindow::addLocalFileToSelectedPreset( const QString & path )
+{
+	// The dialog already checked this, but the file may have disappeared or been replaced while the dialog
+	// was open, and the path must never be trusted without rechecking it.
+	const QFileInfo file( path );
+	if (!file.isFile() || !isLoadableModFile( file ))
+	{
+		reportUserError( "Cannot add file to preset",
+			"\"%path%\" is no longer a present, engine-loadable file. Generic ZIP/7z archives must be "
+			"extracted first." );
+		return;
+	}
+
+	// Do not create or switch presets here; adding a library file must not silently change the preset state.
+	if (!selectedPreset || selectedPreset->isSeparator)
+	{
+		reportUserError( "No preset selected",
+			"Select a non-separator preset before adding a library file to it." );
+		return;
+	}
+
+	Mod mod( path, /*checked*/true );
+
+	// Same append/update path as modAdd(): keep the mod list widget and the selected preset in sync without
+	// replacing or reordering any existing entries.
+	wdg::appendItem( ui->modListView, modModel, mod );
+
+	selectedPreset->mods.append( mod );
+
+	// some mods contain custom map names -> update the corresponding combo-boxes
+	if (canAnyOfTheFilesContainMapNames({ path }))
+	{
+		updateMapNamesFromSelectedFiles();
+		selectStartingMapFromSelectedFiles();
+	}
+
+	scheduleSavingOptions();
+	updateLaunchCommand();
+}
+
 void MainWindow::modAddDir()
 {
 	QString path = DialogWithPaths::selectDir( this, "of the mod" );
@@ -4482,6 +4885,8 @@ void MainWindow::toggleLaunchModeSubwidgets( LaunchMode mode )
 	ui->demoFileCmbBox_replay->setEnabled( mode == ReplayDemo );
 	ui->demoFileCmbBox_resume->setEnabled( mode == ResumeDemo );
 	ui->demoFileLine_resume->setEnabled( mode == ResumeDemo );
+
+	updateSavePreview();
 }
 
 void MainWindow::toggleSkillSubwidgets( LaunchMode mode )
@@ -4553,6 +4958,7 @@ void MainWindow::onSavedGameSelected( int saveIdx )
 	/*bool storageModified =*/ STORE_LAUNCH_OPTION( .saveFile, saveFileName );
 
 	//scheduleSavingOptions( storageModified );
+	updateSavePreview();
 	updateLaunchCommand();
 }
 
@@ -5715,6 +6121,8 @@ void MainWindow::updateSaveFilesFromDir()
 {
 	if (!selectedEngine)
 	{
+		if (savePreview_)
+			savePreview_->clearPreview();
 		return;
 	}
 
@@ -5738,6 +6146,32 @@ void MainWindow::updateSaveFilesFromDir()
 		// selection changed while the callbacks were disabled, we need to call them manually
 		onSavedGameSelected( newSaveIdx );
 	}
+
+	// Also refresh when the selection index stayed the same but activeSaveDir changed with the engine/IWAD.
+	updateSavePreview();
+}
+
+void MainWindow::updateSavePreview()
+{
+	if (!savePreview_)
+		return;
+
+	const bool loadSaveMode = getLaunchModeFromUI() == LoadSave;
+	savePreview_->setActive( loadSaveMode );
+
+	if (!loadSaveMode)
+		return;
+
+	const int saveIdx = ui->saveFileCmbBox->currentIndex();
+	const QString & saveFileName = saveIdx >= 0 ? saveModel[ saveIdx ].fileName : emptyString;
+	if (saveFileName.isEmpty())
+	{
+		savePreview_->setSaveFile( emptyString );
+		return;
+	}
+
+	const QString saveFilePath = fs::getPathFromFileName( activeSaveDir, saveFileName );
+	savePreview_->setSaveFile( saveFilePath );
 }
 
 void MainWindow::updateDemoFilesFromDir()
@@ -6544,62 +6978,606 @@ int MainWindow::askForExtraPermissions( const EngineInfo & selectedEngine, const
 	return answer;
 }
 
-// POSIX single-quotes an argument so it can be embedded in a shell command safely.
-static QString shellQuote( const QString & arg )
-{
-	QString q = arg;
-	q.replace( "'", "'\\''" );
-	return "'" + q + "'";
-}
+// Detached game-session integration -------------------------------------------------
+//
+// The launcher no longer wraps the engine in a shell that redirects output to a
+// temp log. It starts its own executable as the hidden --run-game-session helper
+// (see GameSession.hpp) and polls the status document the helper writes. The
+// helper owns the engine as a direct child, so the launcher can distinguish a
+// failed start, a quick exit and a session that actually got going without ever
+// parsing a shell log.
+//
+// Each poll is bounded: one bounded read of the status document, at a fixed
+// interval, while a session is active. A timeout alone is never treated as proof
+// that a still-live engine exited. Helper liveness is checked only to release the
+// duplicate guard when the helper itself is gone without a terminal status.
+//
+// Before the helper is spawned, a small attribution receipt (session UUID plus an
+// optional library record id) is written into the session directory. A terminal
+// session is credited from that receipt exactly once; a receipt whose library
+// write fails is kept, and a bounded startup pass retries it. Only validated
+// private directories directly under appDataDir are ever cleaned, and only the
+// exact known artifact files are removed.
 
-void MainWindow::startQuickCrashWatch( const QString & logPath )
-{
-	// Watch the engine's log for a quick failure (~5s). If the marker appears, the engine
-	// exited shortly after launch and we show its output; if not, it's running fine.
-	++crashWatchCounter_;
-	crashWatchLogPath_ = logPath;
-	crashWatchChecksLeft_ = 25;  // 25 * 200ms = 5 seconds
-	crashWatchTimer_.start( 200 );
-}
+static constexpr int detachedStatusPollIntervalMs = 250;
+static constexpr qint64 detachedStatusReadLimitBytes = 1024 * 1024;
 
-void MainWindow::onCrashWatchTick()
+void MainWindow::startDetachedGameSession( const QString & executable, const QStringList & arguments,
+                                           const QString & workingDir, const EnvVars & envVars )
 {
-	const char * const marker = "__DOOMRUNNER_QUICK_EXIT__";
-
-	QFile file( crashWatchLogPath_ );
-	if (file.open( QIODevice::ReadOnly | QIODevice::Text ))
+	// A fresh, private session directory per launch. QTemporaryDir creates it with
+	// owner-only permissions on Unix. Auto-removal stays enabled until the helper
+	// has actually been spawned, so a failed spawn leaves nothing behind.
+	QTemporaryDir sessionDir( appDataDir.filePath( QStringLiteral( "game-session-XXXXXX" ) ) );
+	if (!sessionDir.isValid())
 	{
-		const QString content = QString::fromUtf8( file.readAll() );
-		if (content.contains( QString::fromLatin1( marker ) ))
+		reportRuntimeError( "Game session error",
+			"Could not create a private session directory under \"" % appDataDir.path() % "\"." );
+		endDetachedGameSession();
+		return;
+	}
+
+	// Freeze attribution now, while the launch selection is still current. The
+	// receipt is written before the helper exists, so a launcher crash cannot lose
+	// the session UUID and a later selection change cannot re-target the credit.
+	const PlayAttribution attribution{
+		QUuid::createUuid().toString( QUuid::WithoutBraces ).toLower(),
+		resolvePlayRecordId()
+	};
+	if (!writeDetachedAttributionSidecar( sessionDir.path(), attribution ))
+	{
+		// The session infrastructure is unusable; do not start an unaccounted game.
+		endDetachedGameSession();
+		return;
+	}
+
+	// Start this executable as the helper with the same working directory and
+	// environment the engine would have received from a direct launch. The helper
+	// inherits both and passes them on to the engine.
+	QProcess helper;
+	helper.setProgram( QCoreApplication::applicationFilePath() );
+	helper.setArguments( GameSession::makeHelperArguments( sessionDir.path(), executable, arguments ) );
+	helper.setWorkingDirectory( workingDir );
+
+	QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+	for (const auto & envVar : envVars)
+		env.insert( envVar.name, envVar.value );
+	helper.setProcessEnvironment( env );
+
+	qint64 helperPid = 0;
+	const bool success = helper.startDetached( &helperPid );
+	if (!success)
+	{
+		// The local QTemporaryDir still owns the directory and removes it.
+		reportRuntimeError( "Process start error",
+			"Failed to start the game session helper (" % helper.errorString() % ")." );
+		endDetachedGameSession();
+		return;
+	}
+
+	// The helper owns the session now. Keep the directory for status polling,
+	// diagnostics and the receipt; finalizeDetachedSession() removes it once the
+	// session is accounted for, or leaves it for startup reconciliation.
+	sessionDir.setAutoRemove( false );
+	detachedSessionDir_ = sessionDir.path();
+	detachedHelperPid_ = helperPid;
+	detachedCloseOnRunningDone_ = false;
+	detachedSessionClock_.start();
+	detachedStatusTimer_.start( detachedStatusPollIntervalMs );
+}
+
+void MainWindow::pollDetachedGameSession()
+{
+	if (detachedSessionDir_.isEmpty())
+	{
+		detachedStatusTimer_.stop();
+		return;
+	}
+
+	GameSession::Status status;
+	bool haveStatus = false;
+
+	QFile file( QDir( detachedSessionDir_ ).filePath( QString::fromLatin1( GameSession::statusFileName ) ) );
+	if (file.open( QIODevice::ReadOnly ))
+	{
+		const QByteArray document = file.read( detachedStatusReadLimitBytes );
+		QJsonParseError parseError;
+		const QJsonDocument json = QJsonDocument::fromJson( document, &parseError );
+		if (parseError.error == QJsonParseError::NoError && json.isObject())
+			haveStatus = GameSession::statusFromJson( json.object(), status );
+	}
+
+	if (haveStatus)
+	{
+		if (status.state == GameSession::State::Running)
 		{
-			crashWatchTimer_.stop();
-			QString output = content;
-			output.remove( QString::fromLatin1( marker ) );
-			output.remove( QRegularExpression( "\\s+$" ) );  // trim trailing whitespace left by the marker
-			if (!output.trimmed().isEmpty())
-				showQuickCrashOutput( output );
-			QFile::remove( crashWatchLogPath_ );
-			crashWatchLogPath_.clear();
+			// "running" is written before the child is actually started, so only
+			// close once QProcess has confirmed the child is running. A failed start
+			// or a quick terminal therefore never triggers close-on-launch.
+			if (status.started && !detachedCloseOnRunningDone_)
+			{
+				detachedCloseOnRunningDone_ = true;
+				if (settings.closeOnLaunch)
+					this->close();
+			}
+
+			// A still-"running" document is never evidence of an exit. Keep polling
+			// for the real terminal status so the duplicate guard is released only
+			// on a confirmed terminal state.
 			return;
 		}
+
+		onDetachedGameSessionTerminal( status );
+		return;
 	}
 
-	if (--crashWatchChecksLeft_ <= 0)
+	// No readable status document yet. This is normal between the spawn and the
+	// helper's first write. If the helper itself is gone without leaving a terminal
+	// document, release the guard: that is a verified helper death, not a timeout
+	// pretending a live engine exited. The engine may still be alive in that case, so
+	// the directory (with its receipt) is left for startup reconciliation rather
+	// than being credited or deleted from an unconfirmed state.
+	if (detachedHelperPid_ > 0 && !isProcessAlive( detachedHelperPid_ ))
 	{
-		crashWatchTimer_.stop();
-		QFile::remove( crashWatchLogPath_ );  // engine is still running - ignore and clean up the log
-		crashWatchLogPath_.clear();
+		::logRuntimeError() << "game-session helper " << detachedHelperPid_
+		                    << " exited without a readable terminal status in " << detachedSessionDir_;
+		endDetachedGameSession();
 	}
 }
 
-void MainWindow::showQuickCrashOutput( const QString & output )
+void MainWindow::showDetachedSessionDiagnostic( const GameSession::Status & status )
 {
+	QString title;
+	QString text;
+	QString detail = status.outputTail;
+
+	if (status.state == GameSession::State::FailedToStart)
+	{
+		title = "Engine failed to start";
+		text = "The game session helper could not start the engine.";
+		if (!status.errorString.isEmpty())
+			detail = status.errorString % (detail.isEmpty() ? QString() : "\n\n" % detail);
+	}
+	else
+	{
+		title = "Engine exited shortly after launch";
+		text = "The engine exited within a few seconds of starting.";
+		if (status.hasExit)
+		{
+			text += QStringLiteral( " (exit code %1%2)" )
+			        .arg( status.exitCode )
+			        .arg( status.exitStatus == QProcess::CrashExit ? QStringLiteral( ", crashed" ) : QString() );
+		}
+		if (detail.isEmpty() && !status.errorString.isEmpty())
+			detail = status.errorString;
+	}
+
 	QMessageBox box( this );
 	box.setIcon( QMessageBox::Warning );
-	box.setWindowTitle( "Engine exited shortly after launch" );
-	box.setText( "The engine failed to start (it exited within a few seconds). Its output was:" );
-	box.setDetailedText( output );
+	box.setWindowTitle( title );
+	box.setText( text );
+	if (!detail.trimmed().isEmpty())
+		box.setDetailedText( detail );
 	box.exec();
+}
+
+void MainWindow::onDetachedGameSessionTerminal( const GameSession::Status & status )
+{
+	// The session reached a terminal state. Show the quick start/exit diagnostic,
+	// then credit the receipt (or deliberately drop a non-counted session) before
+	// releasing the launch guard.
+	detachedStatusTimer_.stop();
+
+	const bool failedToStart = status.state == GameSession::State::FailedToStart;
+	const bool quickExit = status.state == GameSession::State::Finished && !status.countable;
+
+	// Do not pop a diagnostic after close-on-launch already dismissed the launcher:
+	// that exit is a normal end of the now-detached session.
+	if (failedToStart || (quickExit && !detachedCloseOnRunningDone_))
+		showDetachedSessionDiagnostic( status );
+
+	// finalizeDetachedSession() needs the directory, so run it before endDetachedGameSession()
+	// clears the in-memory session state. A failed library write keeps the receipt and the
+	// terminal status in place for the next startup's reconciliation.
+	finalizeDetachedSession( detachedSessionDir_, status );
+
+	endDetachedGameSession();
+}
+
+void MainWindow::endDetachedGameSession()
+{
+	detachedStatusTimer_.stop();
+	detachedSessionDir_.clear();
+	detachedHelperPid_ = 0;
+	detachedSessionClock_.invalidate();
+	launchInProgress_ = false;
+	ui->launchBtn->setEnabled( true );
+}
+
+bool MainWindow::writeDetachedAttributionSidecar( const QString & sessionDir, const PlayAttribution & attribution )
+{
+	GameSession::Receipt::Attribution receipt;
+	receipt.sessionId = attribution.sessionId;
+	receipt.recordId = attribution.recordId;
+
+	QString error;
+	if (!GameSession::Receipt::write( sessionDir, receipt, &error ))
+	{
+		reportRuntimeError( "Game session error",
+			"Could not persist the play-attribution receipt: " % error );
+		return false;
+	}
+	return true;
+}
+
+bool MainWindow::readDetachedAttributionSidecar( const QString & sessionDir, PlayAttribution & attribution ) const
+{
+	GameSession::Receipt::Attribution receipt;
+	QString error;
+	if (!GameSession::Receipt::read( sessionDir, receipt, &error ))
+	{
+		::logRuntimeError() << "game-session attribution receipt: " << error;
+		return false;
+	}
+
+	attribution.sessionId = receipt.sessionId;
+	attribution.recordId = receipt.recordId;
+	return true;
+}
+
+bool MainWindow::isSafeDetachedSessionDir( const QString & sessionDir ) const
+{
+	if (sessionDir.isEmpty() || appDataDir.path().isEmpty())
+		return false;
+	if (!QDir::isAbsolutePath( sessionDir ))
+		return false;
+
+	const QFileInfo info( sessionDir );
+	if (info.isSymLink() || !info.isDir())
+		return false;
+	if (!info.fileName().startsWith( QStringLiteral( "game-session-" ) ))
+		return false;
+
+	// The directory must be a direct child of our application data directory. Compare
+	// canonical parents so a symlinked app data dir still works while an unrelated
+	// directory (or a symlink pointing outside) is rejected.
+	const QString canonicalDir = info.canonicalFilePath();
+	const QString canonicalBase = QFileInfo( appDataDir.path() ).canonicalFilePath();
+	if (canonicalDir.isEmpty() || canonicalBase.isEmpty())
+		return false;
+	if (QFileInfo( canonicalDir ).absolutePath() != canonicalBase)
+		return false;
+
+ #ifdef Q_OS_UNIX
+	// Use lstat so a symlink swapped in after the checks above cannot redirect the
+	// cleanup. The helper creates its directory with owner-only permissions.
+	struct stat st;
+	const QByteArray nativePath = QFile::encodeName( sessionDir );
+	if (::lstat( nativePath.constData(), &st ) != 0)
+		return false;
+	if (!S_ISDIR( st.st_mode ))
+		return false;
+	if (st.st_uid != ::geteuid())
+		return false;
+	if ((st.st_mode & 077) != 0)
+		return false;
+ #endif
+
+	return true;
+}
+
+void MainWindow::cleanDetachedSessionArtifacts( const QString & sessionDir )
+{
+	if (!isSafeDetachedSessionDir( sessionDir ))
+	{
+		::logRuntimeError() << "refusing to clean an unvalidated game-session directory: " << sessionDir;
+		return;
+	}
+
+	const QDir dir( sessionDir );
+	const QStringList artifactNames{
+		QString::fromLatin1( GameSession::statusFileName ),
+		QString::fromLatin1( GameSession::Receipt::attributionFileName )
+	};
+
+	for (const QString & name : artifactNames)
+	{
+		const QString path = dir.filePath( name );
+		const QFileInfo info( path );
+		// Only the exact known regular files; never follow a symlink or remove a directory.
+		if (info.isSymLink() || !info.exists() || !info.isFile())
+			continue;
+		if (!QFile::remove( path ))
+			::logRuntimeError() << "could not remove game-session artifact " << path;
+	}
+
+	// Remove the directory only when it is now empty; this never deletes recursively.
+	if (!QDir().rmdir( sessionDir ))
+		::logDebug() << "game-session directory is not empty after cleanup: " << sessionDir;
+}
+
+void MainWindow::finalizeDetachedSession( const QString & sessionDir, const GameSession::Status & status )
+{
+	if (sessionDir.isEmpty())
+		return;
+	if (!isSafeDetachedSessionDir( sessionDir ))
+	{
+		::logRuntimeError() << "ignoring a game session in an unvalidated directory: " << sessionDir;
+		return;
+	}
+	if (status.state == GameSession::State::Running)
+		return;  // a running document is never a completion
+
+	PlayAttribution attribution;
+	if (!readDetachedAttributionSidecar( sessionDir, attribution ))
+	{
+		// Without a readable receipt we cannot prove what to credit or that removing the
+		// directory would not drop unpaid history. Leave it for a later pass.
+		return;
+	}
+
+	const bool countable = status.state == GameSession::State::Finished
+	                       && status.countable && status.hasExit && status.finishUtc.isValid();
+
+	if (!countable || attribution.recordId.isEmpty())
+	{
+		// Deliberately not counted: a quick exit, a failed start, or a launch with no
+		// single catalogued target. The receipt is not needed any more.
+		cleanDetachedSessionArtifacts( sessionDir );
+		return;
+	}
+
+	if (!localLibrary_)
+		return;
+
+	QString error;
+	if (!localLibrary_->recordPlayedOnce( attribution.sessionId, attribution.recordId,
+	                                      static_cast< qint64 >( status.elapsedSeconds ),
+	                                      status.finishUtc, &error ))
+	{
+		// Hold the receipt and the terminal status: the session is not durably counted,
+		// so removing them would lose the play history. Startup reconciliation retries.
+		reportLibraryError( QStringLiteral("Could not record the play session: ") % error );
+		return;
+	}
+
+	// The library stores the session UUID as a receipt, so a retry after a crash between
+	// this write and the cleanup is a no-op. The artifacts are now safe to drop.
+	cleanDetachedSessionArtifacts( sessionDir );
+}
+
+void MainWindow::reconcileDetachedSessions()
+{
+	if (!localLibrary_ || localLibrary_->isReadOnly() || appDataDir.path().isEmpty())
+		return;
+
+	// Bounded: a startup pass must not become an unbounded directory scan.
+	constexpr int maxSessionsPerStartup = 32;
+
+	// Newest first. Session names carry random suffixes, so a name sort would let a
+	// batch of stale receipt-only directories (left by a crash between the receipt
+	// write and the first status write) permanently occupy the budget and starve
+	// newer terminal sessions. Modification time puts the sessions most likely to
+	// need reconciliation in this pass; the stale ones fall to the back.
+	const QDir baseDir( appDataDir.path() );
+	const QStringList sessionNames = baseDir.entryList(
+		{ QStringLiteral( "game-session-*" ) }, QDir::Dirs | QDir::NoDotAndDotDot, QDir::Time );
+
+	int examined = 0;
+	for (const QString & name : sessionNames)
+	{
+		if (examined++ >= maxSessionsPerStartup)
+			break;
+
+		const QString sessionDir = baseDir.filePath( name );
+		if (!isSafeDetachedSessionDir( sessionDir ))
+			continue;  // not a directory we created, or a symlink/unsafe mode
+
+		const QString statusPath = QDir( sessionDir ).filePath( QString::fromLatin1( GameSession::statusFileName ) );
+		const QFileInfo statusInfo( statusPath );
+		// Absent can mean another instance is between directory creation and the first
+		// status write, so skip it. Never follow a symlinked status document.
+		if (statusInfo.isSymLink() || !statusInfo.isFile())
+			continue;
+		if (statusInfo.size() < 0 || statusInfo.size() > detachedStatusReadLimitBytes)
+			continue;
+
+		QFile statusFile( statusPath );
+		if (!statusFile.open( QIODevice::ReadOnly ))
+			continue;
+		const QByteArray document = statusFile.read( detachedStatusReadLimitBytes + 1 );
+		if (document.size() > detachedStatusReadLimitBytes)
+			continue;
+
+		QJsonParseError parseError;
+		const QJsonDocument json = QJsonDocument::fromJson( document, &parseError );
+		GameSession::Status status;
+		if (parseError.error != QJsonParseError::NoError || !json.isObject()
+		 || !GameSession::statusFromJson( json.object(), status ))
+			continue;  // malformed, leave it alone
+
+		if (status.state == GameSession::State::Running)
+			continue;  // a live session, possibly owned by another launcher instance
+
+		// The document records its own directory; require it to match so a copied or
+		// tampered status cannot make us finalize a different directory.
+		if (!status.sessionDir.isEmpty()
+		 && QFileInfo( status.sessionDir ).canonicalFilePath() != QFileInfo( sessionDir ).canonicalFilePath())
+			continue;
+
+		finalizeDetachedSession( sessionDir, status );
+	}
+}
+
+bool MainWindow::isProcessAlive( qint64 pid )
+{
+	if (pid <= 0)
+		return false;
+
+ #ifdef Q_OS_UNIX
+	// A detached helper is re-parented, so there is no zombie to reap here. Signal 0
+	// only checks existence/permission.
+	if (::kill( static_cast< pid_t >( pid ), 0 ) == 0)
+		return true;
+	return errno == EPERM;  // exists, but owned by someone else
+ #else
+	// Portable helper-liveness verification is intentionally left for the next
+	// unit on this platform; keep the duplicate guard until a terminal status.
+	Q_UNUSED( pid );
+	return true;
+ #endif
+}
+
+void MainWindow::releaseLaunchGuard()
+{
+	if (!launchInProgress_)
+		return;
+
+	launchInProgress_ = false;
+	ui->launchBtn->setEnabled( true );
+}
+
+QString MainWindow::resolvePlayRecordId() const
+{
+	if (!localLibrary_)
+		return {};
+
+	// Global and preset custom argument strings are opaque: they may inject extra content
+	// files, replace the engine's file list or otherwise change what is loaded. Crediting a
+	// catalogued file from the selection would then be a guess, so never attribute them.
+	if (!ui->globalCmdArgsLine->text().trimmed().isEmpty()
+	 || !ui->presetCmdArgsLine->text().trimmed().isEmpty())
+		return {};
+
+	// Gather the distinct effective content files exactly as the launch command does, expanding
+	// DMBs. A custom command-line argument is opaque content that cannot be attributed, and more
+	// than one distinct content file is ambiguous, so either case disables attribution entirely.
+	QMap< QString, QString > contentByKey;
+	bool opaqueArgument = false;
+
+	forEachSelectedMapPackWithExpandedDMBs( [ &contentByKey ]( const QString & filePath )
+	{
+		contentByKey.insert( LocalLibrary::pathKey( filePath ), filePath );
+	});
+	forEachCheckedModItemWithExpandedDMBs( [ &contentByKey, &opaqueArgument ]( const Mod & mod )
+	{
+		if (mod.isCmdArg)
+			opaqueArgument = true;
+		else
+			contentByKey.insert( LocalLibrary::pathKey( mod.path ), mod.path );
+	});
+
+	if (opaqueArgument || contentByKey.size() > 1)
+		return {};
+
+	if (contentByKey.size() == 1)
+	{
+		const std::optional< LocalLibrary::Record > record = localLibrary_->recordByPath( contentByKey.constBegin().value() );
+		return record ? record->id : QString();
+	}
+
+	// No map packs or mods: the IWAD is the only content and may be credited if it is catalogued.
+	if (selectedIWAD)
+	{
+		const std::optional< LocalLibrary::Record > record = localLibrary_->recordByPath( selectedIWAD->path );
+		if (record)
+			return record->id;
+	}
+
+	return {};
+}
+
+void MainWindow::recordPlayedOutcome( const PlayAttribution & attribution, const ProcessOutcome & outcome )
+{
+	if (!outcome.countable || attribution.sessionId.isEmpty() || attribution.recordId.isEmpty())
+		return;
+	if (!localLibrary_)
+		return;
+
+	QString error;
+	if (!localLibrary_->recordPlayedOnce( attribution.sessionId, attribution.recordId,
+	                                      outcome.durationMs / 1000, outcome.finishedUtc, &error ))
+	{
+		// Non-modal: the shared library error path logs and appends to the downloader log.
+		reportLibraryError( QStringLiteral("Could not record the play session: ") + error );
+	}
+}
+
+void MainWindow::startEngineOutputWindow( const QString & executable, const QStringList & arguments,
+                                          const QString & workingDir, const EnvVars & envVars )
+{
+	// Heap-allocated and non-modal: executeLaunchCommand() must return so the rest of
+	// the UI stays responsive. The dialog owns the child process and displays its output.
+	QPointer< ProcessOutputWindow > window = new ProcessOutputWindow( this, settings.closeOutputOnSuccess );
+	window->setAttribute( Qt::WA_DeleteOnClose, true );
+	outputWindow_ = window;
+
+	// Connect before starting: a synchronous FailedToStart is reported from inside
+	// startProcess(), before it returns. The dialog's own finished handler runs before
+	// this one because it was connected first in the constructor, so closeOnSuccessChecked
+	// is already up to date when we persist it.
+	connect( window, &ProcessOutputWindow::started, this, &ThisClass::onEngineProcessStarted );
+
+	// Freeze attribution now, while the launch selection is still current: the output window is
+	// non-modal, so the user may change the selection before the process finishes. The UUID is
+	// the idempotency receipt and the record id is what a countable outcome will be credited to.
+	const PlayAttribution attribution{
+		QUuid::createUuid().toString( QUuid::WithoutBraces ).toLower(),
+		resolvePlayRecordId()
+	};
+	connect( window, &ProcessOutputWindow::completed, this, [ this, attribution ]( const ProcessOutcome & outcome )
+	{
+		onEngineProcessCompleted( outcome, attribution );
+	});
+	connect( window, &QDialog::finished, this, [ this, window ]( int )
+	{
+		if (window && outputWindow_ == window)
+		{
+			settings.closeOutputOnSuccess = window->closeOnSuccessChecked;
+			scheduleSavingOptions( true );
+			outputWindow_.clear();
+		}
+	});
+
+	const bool started = window->startProcess( executable, arguments, workingDir, envVars );
+	if (!started && window && !window->isCompleted())
+	{
+		// Defensive: the dialog rejected the launch without emitting completed() (for
+		// example a second call on the same dialog). Do not leave the guard stuck.
+		::logRuntimeError() << "engine output window rejected the launch";
+		outputWindow_.clear();
+		window->deleteLater();
+		releaseLaunchGuard();
+	}
+}
+
+void MainWindow::onEngineProcessStarted()
+{
+	::logDebug() << "engine process started";
+
+	// Future playtime attribution can record the session start here.
+}
+
+void MainWindow::onEngineProcessCompleted( const ProcessOutcome & outcome, const PlayAttribution & attribution )
+{
+	// Release the duplicate guard as soon as the launch has a terminal result, even if
+	// the viewer stays open so the user can read the output.
+	releaseLaunchGuard();
+
+	if (outcome.status == ProcessStatus::FailedToStart)
+	{
+		// The viewer already shows the failure in its status line; add a log-only
+		// diagnostic instead of nesting an exec() loop or duplicating the window error.
+		::logRuntimeError() << "engine failed to start: " << outcome.errorString;
+	}
+	else if (outcome.status == ProcessStatus::ExitedWithError || outcome.status == ProcessStatus::Crashed)
+	{
+		::logInfo() << "engine exited with " << toString( outcome.status ) << ", code " << outcome.exitCode;
+	}
+
+	// Credit the launch's frozen target only when the outcome is countable, exactly once per
+	// session UUID. This never imports, relinks or changes a preset.
+	recordPlayedOutcome( attribution, outcome );
 }
 
 void MainWindow::executeLaunchCommand()
@@ -6679,49 +7657,15 @@ void MainWindow::executeLaunchCommand()
 
 	if (settings.showEngineOutput)
 	{
-		ProcessOutputWindow processWindow( this, settings.closeOutputOnSuccess );
-		processWindow.runProcess( cmd.executable, cmd.arguments, processWorkingDir, envVars );  // modal - blocks until the engine exits
-		//int resultCode = processWindow.result();
-		settings.closeOutputOnSuccess = processWindow.closeOnSuccessChecked;
-
-		launchInProgress_ = false;
-		ui->launchBtn->setEnabled( true );
+		startEngineOutputWindow( cmd.executable, cmd.arguments, processWorkingDir, envVars );
 	}
 	else
 	{
- #if IS_WINDOWS
-		// No portable shell to redirect output on Windows - launch directly and skip the quick-crash capture.
-		const bool success = startDetachedProcess( cmd.executable, cmd.arguments, processWorkingDir, envVars );
- #else
-		// Launch the engine through a shell that redirects its output to a temp log (it stays detached,
-		// so the engine keeps running after the launcher closes). If the engine exits within the first
-		// ~5 seconds, we show the captured output so the user can see why it failed (e.g. a bad WAD).
-		const QString logPath = QDir::temp().filePath(
-			QStringLiteral( "DoomRunner-%1-%2.log" ).arg( QCoreApplication::applicationPid() ).arg( crashWatchCounter_ + 1 ) );
-
-		QStringList quotedArgs;
-		quotedArgs << shellQuote( cmd.executable );
-		for (const QString & arg : cmd.arguments)
-			quotedArgs << shellQuote( arg );
-		const QString shellCommand = quotedArgs.join(' ')
-			+ " > " + shellQuote( logPath ) + " 2>&1; echo __DOOMRUNNER_QUICK_EXIT__ >> " + shellQuote( logPath );
-
-		const bool success = startDetachedProcess( "/bin/sh", QStringList{ "-c", shellCommand }, processWorkingDir, envVars );
-		startQuickCrashWatch( logPath );
- #endif
-
-		// The launched engine is detached, so we can't tell when it exits. Re-enable the button
-		// after a short debounce (long enough to swallow an accidental double-click during startup,
-		// short enough to not block an intentional re-launch once the game is running).
-		QTimer::singleShot( 1500, this, [ this ]
-		{
-			launchInProgress_ = false;
-			ui->launchBtn->setEnabled( true );
-		} );
-
-		if (success && settings.closeOnLaunch)
-		{
-			this->close();
-		}
+		// Launch this executable as a hidden game-session helper. The helper
+		// supervises the engine as a direct child and publishes a bounded status
+		// document; the launcher polls that document for the quick start/exit
+		// diagnostic, to release the duplicate guard, and to close once the engine
+		// has actually been observed running.
+		startDetachedGameSession( cmd.executable, cmd.arguments, processWorkingDir, envVars );
 	}
 }

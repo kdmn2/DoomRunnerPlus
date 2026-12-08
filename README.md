@@ -49,6 +49,17 @@ Browse the [Doomworld Top WADs](https://www.doomworld.com/topwads/) list. Press 
 
 > **Note:** Downloads are **never** added to a preset automatically — they are only saved to the target folder (and optionally unpacked). To use a downloaded WAD, add it to a preset from the Files tab afterwards.
 
+## Local library, verified downloads and play history
+
+The downloader is complemented by a local library, verified Cacowards downloads and optional play history. These are opt-in: **nothing is migrated automatically**, and the launcher never imports, relinks or adds a file to a preset unless you ask it to.
+
+* **Local library** ([Docs/LocalLibrary.md](Docs/LocalLibrary.md)) — a separate store of files you explicitly **Import files...**. **Edit...** changes personal metadata, **Relink...** re-points a missing record while keeping its identity, and **Add to preset** appends a present, engine-loadable file to the selected preset. Generic `.zip`/`.7z`/`.pk7` archives are not added. The library never scans directories or alters presets on its own, and a broken or read-only store stays read-only.
+* **Verified Cacowards downloads** ([Docs/CacowardsCatalog.md](Docs/CacowardsCatalog.md)) — entries backed by the bundled catalog carry a pinned /idgames path, exact size and SHA-256; a download is published only after those checks pass, and a mismatch is rejected. Older/legacy entries (a saved refresh list, an imported XML) are kept but are **not** catalog-verified and are reported as such. The bundled catalog only supplements the list; it does not rewrite or migrate existing entries.
+* **Play history** ([Docs/GameSessions.md](Docs/GameSessions.md)) — time is credited only when a launch has exactly one unambiguous, catalogued content target. Multiple distinct mods/content files, opaque custom arguments and uncatalogued targets are skipped; sessions shorter than 5 seconds and failed starts are not counted. A credit is stored once per session, so a retry cannot double-count.
+* **Optional previews** — the library can scan bounded README/archive text metadata and extract embedded PNG `TITLEPIC` artwork, and a selected `.zds` save can show its optional `info.json` metadata and `savepic.png` thumbnail. Previews are best-effort: a missing or unsupported file only changes the preview, never the launch or the stored file.
+
+> **Scope:** this is a summary of the current behaviour, not a promise of coverage for every platform or file format; the linked documents describe the exact limits (and only the Steam Deck AppImage build has been tested).
+
 ## Download
 
 Pre-built packages are on the [Releases page](https://github.com/kdmn2/DoomRunnerPlus/releases):

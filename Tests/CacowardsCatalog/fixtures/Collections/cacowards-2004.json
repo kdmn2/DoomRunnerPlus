@@ -1,0 +1,32 @@
+{
+  "Id": "cacowards-2004",
+  "Name": "Cacowards 2004",
+  "Cover": {
+    "Path": "covers/cacowards-2004.jpg",
+    "Sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "Entries": [
+    {
+      "Title": "Alpha",
+      "Author": "Alice",
+      "Reference": {
+        "Id": 101,
+        "ArchivePath": "levels/doom2/a-c/alpha.zip",
+        "Sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "Size": 1234,
+        "Crc32": 123
+      }
+    },
+    {
+      "Title": "Beta",
+      "Author": "Bob",
+      "Reference": {
+        "Id": 102,
+        "ArchivePath": "levels/doom2/a-c/beta.zip",
+        "Sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "Size": 5678,
+        "Crc32": 4294967295
+      }
+    }
+  ]
+}

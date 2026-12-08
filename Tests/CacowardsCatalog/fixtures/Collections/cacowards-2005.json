@@ -1,0 +1,32 @@
+{
+  "Id": "cacowards-2005",
+  "Name": "Cacowards 2005",
+  "Cover": {
+    "Path": "covers/cacowards-2005.jpg",
+    "Sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "Entries": [
+    {
+      "Title": "Alpha Again",
+      "Author": "Alice",
+      "Reference": {
+        "Id": 101,
+        "ArchivePath": "levels/doom2/a-c/alpha.zip",
+        "Sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "Size": 1234,
+        "Crc32": 123
+      }
+    },
+    {
+      "Title": "Gamma",
+      "Author": "Jökull",
+      "Reference": {
+        "Id": 103,
+        "ArchivePath": "themes/gamma.zip",
+        "Sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "Size": 42,
+        "Crc32": 0
+      }
+    }
+  ]
+}

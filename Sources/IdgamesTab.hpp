@@ -80,6 +80,11 @@ class IdgamesTab : public QWidget {
 	/// Emitted after a file has been successfully downloaded and saved to disk.
 	void downloadFinished( const QString & filePath );
 
+	/// Emitted once after unpacking succeeded and the original archive was retained on disk.
+	/// The path is absolute and points to the archive that was just extracted. Not emitted when
+	/// unpacking is disabled or failed, or when "delete after extracting" removed the archive.
+	void retainedArchiveReady( const QString & archivePath );
+
 	/// Emitted when the user changes the download target directory.
 	void targetDirChanged( const QString & dir );
 

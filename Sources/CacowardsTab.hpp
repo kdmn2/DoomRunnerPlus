@@ -10,14 +10,20 @@
 
 
 #include "Essential.hpp"
+#include "CacowardsCatalog.hpp"
 
 #include <QWidget>
 #include <QString>
 #include <QStringList>
 #include <QList>
+#include <QHash>
+#include <QSet>
 #include <QElapsedTimer>
 #include <memory>  // std::unique_ptr
 #include <vector>
+
+
+namespace CacowardsStaging { class StagedArchive; }
 
 
 class QTreeWidget;
@@ -31,7 +37,6 @@ class QLabel;
 class QProgressBar;
 class QNetworkAccessManager;
 class QNetworkReply;
-class QFile;
 template< typename T > class QFutureWatcher;
 
 
@@ -47,6 +52,9 @@ struct CacowardEntry
 
 	QString relativePath() const
 	{
+		if (dir.isEmpty())
+			return filename;
+
 		QString path = dir;
 		if (!path.endsWith( '/' ))
 			path += '/';
@@ -104,6 +112,14 @@ class CacowardsTab : public QWidget {
 	/// Emitted after a file has been successfully downloaded and saved to disk.
 	void downloadFinished( const QString & filePath );
 
+	/// Emitted once after a downloaded archive has been published to its final path.
+	/** Unlike downloadFinished(), this signal is only emitted for a completed archive
+	  * publication (not for an unpacked directory), and it carries the metadata
+	  * needed by later stages. `archivePath` is absolute. `verified` is true only
+	  * when this run checked the archive against the pinned catalog size/SHA-256. */
+	void archivePublished( const QString & archivePath, int archiveId,
+	                       const QString & title, const QString & author, bool verified );
+
 	/// Emitted when the user changes the download target directory.
 	void targetDirChanged( const QString & dir );
 
@@ -141,11 +157,13 @@ class CacowardsTab : public QWidget {
 	struct PendingDownload
 	{
 		QString filePath;     ///< absolute path where the file will be saved (empty until an id has been resolved)
-		QString relativePath; ///< path of the file within the archive (used to build mirror URLs)
+		QString relativePath; ///< path of the file within the /idgames archive (used to build mirror URLs)
 		QString title;        ///< entry title, used to name the folder when unpacking
-		int id = 0;           ///< /idgames id, set when the download path still needs to be resolved (0 = path already known)
+		int id = 0;           ///< /idgames id from the entry (0 = unknown, path is already known)
 		int year = 0;         ///< entry year (used if the path must be built after resolving the id)
 		QString category;     ///< entry category (used if the path must be built after resolving the id)
+		bool hasReference = false;                    ///< true when the pinned catalog supplied a verified reference
+		CacowardsCatalog::Reference reference;        ///< pinned catalog reference (only used when hasReference)
 	};
 
 	/// A download that is currently in progress (one per active network request).
@@ -153,14 +171,18 @@ class CacowardsTab : public QWidget {
 	{
 		QNetworkReply * reply = nullptr;
 		QNetworkReply * resolveReply = nullptr; ///< reply while resolving an /idgames id, null otherwise
-		QFile * file = nullptr;         ///< file currently being written to
+		std::unique_ptr< CacowardsStaging::StagedArchive > staged;  ///< owned staging file, cap and SHA-256 of the transfer
 		QString path;                   ///< absolute path of the file being downloaded
 		QString title;                  ///< entry title, used to name the folder when unpacking
+		int archiveId = 0;              ///< /idgames id of the entry (0 if the entry has none)
+		QString author;                 ///< author metadata from the pinned catalog, if available
 		QStringList urls;               ///< candidate mirror URLs for this file
 		int urlIdx = 0;                 ///< index of the mirror currently being tried
 		int resolveId = 0;              ///< /idgames id to resolve before downloading (0 = path already known)
 		int year = 0;                   ///< entry year, used when the path is built after resolving the id
 		QString category;               ///< entry category, used when the path is built after resolving the id
+		bool hasReference = false;                    ///< true when a pinned catalog reference governs this download
+		CacowardsCatalog::Reference reference;        ///< expected size and SHA-256 (only when hasReference)
 		QFutureWatcher< bool > * unpackWatcher = nullptr;   ///< watcher for the background unpacking, null if no unpacking in progress
 		QString extractDir;             ///< directory the archive is being extracted into (while unpacking)
 	};
@@ -173,10 +195,40 @@ class CacowardsTab : public QWidget {
 	void setStatus( const QString & text );
 	void logMessage( const QString & message );
 	QString sanitizeFileName( const QString & fileName ) const;
-	QList< PendingDownload > collectCheckedDownloads() const;
+
+	enum class ArchivePresence {
+		NoSafePath,
+		Missing,
+		OnDiskNotChecked,
+		VerifiedAtDownload,
+	};
+
+	/// Identity of the file that was verified, captured at publication time.
+	/** A marker is only reported while the file at the path still has the same
+	  * size and timestamps; a same-path replacement invalidates it. */
+	struct VerifiedArchive
+	{
+		qint64 size = -1;
+		qint64 lastModifiedMs = 0;
+		qint64 metadataChangedMs = 0;
+	};
+
+	QString archiveLocalPath( const CacowardEntry & entry, bool * safe = nullptr ) const;
+	ArchivePresence archivePresence( const CacowardEntry & entry, QString * path = nullptr );
+	QString archivePresenceText( ArchivePresence presence ) const;
+	QString archivePresenceDetails( ArchivePresence presence, const QString & path ) const;
+	void refreshArchivePresence();
+
+	QList< PendingDownload > collectCheckedDownloads();
 	bool ensureTargetDirUsable();
 	bool askToUseMapDir( const QString & targetDir );
 	void updateDownloadBtnState();
+	void ensureCatalogLoaded();
+	void appendCatalogSupplements();
+	const CacowardsCatalog::Reference * catalogReference( int id ) const;
+	QString catalogAuthor( int id ) const;
+	bool writeStagedData( ActiveDownload * download, const QByteArray & data );
+	void discardStagedFile( ActiveDownload * download );
 	void startNextDownload();
 	void startDownload( ActiveDownload * download );
 	void onDownloadIdResolved( ActiveDownload * download );
@@ -196,6 +248,11 @@ class CacowardsTab : public QWidget {
 	void saveDataFile();
 
 	QNetworkAccessManager * network_;
+	QHash< int, CacowardsCatalog::Reference > catalogRefs_;  ///< cached id -> pinned reference table
+	QHash< int, QString > catalogAuthors_;  ///< cached id -> author metadata, where available
+	QList< CacowardsCatalog::Collection > catalogCollections_;  ///< bundled manifest entries, used to supplement the saved list
+	QHash< QString, VerifiedArchive > verifiedArchives_;  ///< absolute path -> identity of the archive verified at download
+	bool catalogLoaded_ = false;       ///< whether the pinned catalog has been loaded (even if it was empty)
 	QList< PendingDownload > pendingDownloads_;   ///< files still waiting to be downloaded
 	int downloadCount_ = 0;            ///< total number of files in the current download batch
 	bool batchActive_ = false;         ///< whether a download batch is currently running

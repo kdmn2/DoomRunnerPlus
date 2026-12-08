@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "source": {
+    "project": "Doom Launcher 667",
+    "repository": "https://github.com/Realm667/DoomLauncher667",
+    "revision": "test-revision",
+    "path": "Collections/cacowards-*.json",
+    "url": "https://github.com/Realm667/DoomLauncher667/tree/test-revision/Collections",
+    "license": "GPL-3.0 (data copied from the Doom Launcher 667 source repository)",
+    "note": "Covers and other artwork are intentionally excluded. ArchivePath is relative to the /idgames mirror root. SHA-256 is lowercase hex; the C++ reader exposes it as a raw 32-byte digest."
+  },
+  "counts": {
+    "collections": 2,
+    "collectionEntries": 4,
+    "references": 3
+  },
+  "collections": [
+    {
+      "id": "cacowards-2004",
+      "name": "Cacowards 2004",
+      "year": 2004,
+      "entries": [
+        {
+          "title": "Alpha",
+          "author": "Alice",
+          "id": 101
+        },
+        {
+          "title": "Beta",
+          "author": "Bob",
+          "id": 102
+        }
+      ]
+    },
+    {
+      "id": "cacowards-2005",
+      "name": "Cacowards 2005",
+      "year": 2005,
+      "entries": [
+        {
+          "title": "Alpha Again",
+          "author": "Alice",
+          "id": 101
+        },
+        {
+          "title": "Gamma",
+          "author": "Jökull",
+          "id": 103
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": 101,
+      "archivePath": "levels/doom2/a-c/alpha.zip",
+      "size": 1234,
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "crc32": 123
+    },
+    {
+      "id": 102,
+      "archivePath": "levels/doom2/a-c/beta.zip",
+      "size": 5678,
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "crc32": 4294967295
+    },
+    {
+      "id": 103,
+      "archivePath": "themes/gamma.zip",
+      "size": 42,
+      "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "crc32": 0
+    }
+  ]
+}

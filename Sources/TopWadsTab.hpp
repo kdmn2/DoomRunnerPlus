@@ -104,6 +104,12 @@ class TopWadsTab : public QWidget {
  signals:
 
 	void downloadFinished( const QString & filePath );
+
+	/// Emitted once after unpacking succeeded and the original archive was retained on disk.
+	/// The path is absolute and points to the archive that was just extracted. Not emitted when
+	/// unpacking is disabled or failed, or when "delete after extracting" removed the archive.
+	void retainedArchiveReady( const QString & archivePath );
+
 	void targetDirChanged( const QString & dir );
 	void autosortChanged( bool enabled );
 	void unpackChanged( bool enabled );

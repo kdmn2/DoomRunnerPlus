@@ -16,6 +16,7 @@
 #include "Widgets/ExtendedTreeView.hpp"  // SortKey
 #include "Widgets/SearchPanel.hpp"
 #include "Dialogs/DMBEditor.hpp"  // DMBEditor::Result
+#include "Dialogs/ProcessOutputWindow.hpp"  // non-modal engine output window + ProcessOutcome
 #include "UserData.hpp"
 #include "UpdateChecker.hpp"
 #include "Themes.hpp"  // SystemThemeWatcher
@@ -23,11 +24,15 @@
 class JsonDocumentCtx;
 struct OptionsToLoad;
 
+namespace GameSession { struct Status; }
+
 #include <QMainWindow>
 #include <QString>
 #include <QFileInfo>
 #include <QFileSystemModel>
+#include <QElapsedTimer>
 #include <QTimer>
+#include <QPointer>
 class QTableWidget;
 class QItemSelection;
 class QComboBox;
@@ -38,6 +43,8 @@ class QCheckBox;
 class IdgamesTab;
 class CacowardsTab;
 class TopWadsTab;
+class LocalLibrary;
+class SavePreviewWidget;
 
 #include <memory>
 
@@ -74,6 +81,7 @@ class MainWindow : public QMainWindow, private DialogWithPaths {
 	void onAboutActionTriggered();
 	void onSetupActionTriggered();
 	void onOptsStorageActionTriggered();
+	void onLocalLibraryActionTriggered();
 	void onExportToScriptTriggered();
 	void onExportToShortcutTriggered();
 	//void onImportFromScriptTriggered();
@@ -214,11 +222,6 @@ class MainWindow : public QMainWindow, private DialogWithPaths {
 	void onLaunchBtnClicked();
 	void onAddToSteamBtnClicked();
 
-	void onCrashWatchTick();
-
-	void startQuickCrashWatch( const QString & logPath );
-	void showQuickCrashOutput( const QString & output );
-
 	void nextMainTab();
 	void prevMainTab();
 
@@ -243,6 +246,7 @@ class MainWindow : public QMainWindow, private DialogWithPaths {
 	void updateOptionsGrpBoxTitles( const StorageSettings & storageSettings );
 
 	void initAppDataDir();
+	void initLocalLibrary();
 	static void moveOptionsFromOldDir( QDir oldOptionsDir, QDir newOptionsDir, QString optionsFileName );
 
 	bool saveOptions( const QString & filePath );
@@ -294,6 +298,25 @@ class MainWindow : public QMainWindow, private DialogWithPaths {
 	void runCompatOptsDialog();
 	void runPlayerColorDialog();
 
+	/// Catalogues a successful downloader output (a loadable file or an extracted directory).
+	void catalogueDownloadedPath( const QString & path, const QString & source, const QStringList & collections );
+
+	/// Catalogues loadable files below an extracted directory with a bounded traversal.
+	void catalogueExtractedDir( const QString & dirPath, const QString & source, const QStringList & collections );
+
+	/// Catalogues a Cacowards archive published by CacowardsTab, preserving its source metadata.
+	void catalogueCacowardsArchive( const QString & archivePath, int archiveId,
+	                                const QString & title, const QString & author, bool verified );
+
+	/// Reports a local-library problem in the shared downloader log and in the application log.
+	void reportLibraryError( const QString & message );
+	void appendToDownloaderLog( const QString & message );
+
+	/// Revalidates a path handed over by the library dialog and appends it to the selected preset.
+	/** Uses the same append path as modAdd().  It never replaces or reorders existing mods, and never changes
+	  * the preset selection. */
+	void addLocalFileToSelectedPreset( const QString & path );
+
 	QString createNewDMB();
 	QStringList addExistingDMB();
 	DMBEditor::Result editDMB( QString filePath );
@@ -314,6 +337,7 @@ class MainWindow : public QMainWindow, private DialogWithPaths {
 	void resetMapDirModelAndView();
 	void updateConfigFilesFromDir();
 	void updateSaveFilesFromDir();
+	void updateSavePreview();
 	void updateDemoFilesFromDir();
 	void updateMapNamesFromSelectedFiles();
 	void selectStartingMapFromSelectedFiles();
@@ -359,6 +383,69 @@ class MainWindow : public QMainWindow, private DialogWithPaths {
 	void executeLaunchCommand();
 	bool makeSureDirExists( const QString & dirPath, QLineEdit * lineEdit = nullptr );
 	int askForExtraPermissions( const EngineInfo & selectedEngine, const QStringList & permissions );
+
+	// Detached game-session integration. The launcher starts this executable as a
+	// hidden --run-game-session helper (see GameSession.hpp) and observes the
+	// session through its status document instead of a shell log. The attribution
+	// receipt written before the spawn (GameSessionReceipt.hpp) is the durable
+	// input to completion accounting and startup reconciliation.
+	void startDetachedGameSession( const QString & executable, const QStringList & arguments,
+	                               const QString & workingDir, const EnvVars & envVars );
+	void pollDetachedGameSession();
+	void showDetachedSessionDiagnostic( const GameSession::Status & status );
+	void onDetachedGameSessionTerminal( const GameSession::Status & status );
+	void endDetachedGameSession();
+	static bool isProcessAlive( qint64 pid );
+
+	/// One launch's frozen play-attribution target, captured while the launch selection is current.
+	/** The output window is non-modal, so the user can change the selection before the process
+	  * finishes. Capturing both ids at launch keeps the credit tied to what was actually started. */
+	struct PlayAttribution
+	{
+		QString sessionId;  ///< UUID of this launch, used as the idempotency receipt
+		QString recordId;   ///< LocalLibrary record to credit, empty when nothing could be resolved
+	};
+
+	/// Persists the frozen attribution into a fresh session directory before the helper starts.
+	bool writeDetachedAttributionSidecar( const QString & sessionDir, const PlayAttribution & attribution );
+
+	/// Reads and validates the attribution receipt of a session directory.
+	bool readDetachedAttributionSidecar( const QString & sessionDir, PlayAttribution & attribution ) const;
+
+	/// True only for a real, private session directory directly under appDataDir.
+	/** Rejects symlinks, other users' directories, non-0700 modes and paths outside the
+	  * "game-session-" namespace, so cleanup can never touch an unrelated directory. */
+	bool isSafeDetachedSessionDir( const QString & sessionDir ) const;
+
+	/// Removes only the exact known artifacts of a validated session directory, then the empty directory.
+	void cleanDetachedSessionArtifacts( const QString & sessionDir );
+
+	/// Credits a terminal session at most once from its receipt, or deliberately drops a non-counted one.
+	/** A failed library write keeps the receipt and terminal status in place for a later
+	  * startup reconciliation instead of deleting an unpaid history entry. */
+	void finalizeDetachedSession( const QString & sessionDir, const GameSession::Status & status );
+
+	/// Bounded startup pass over terminal detached sessions left behind by an earlier launcher run.
+	void reconcileDetachedSessions();
+
+	// Non-modal engine output window. The dialog owns the child process, so MainWindow
+	// tracks it only to guard shutdown and to release the launch guard on completion.
+	void startEngineOutputWindow( const QString & executable, const QStringList & arguments,
+	                              const QString & workingDir, const EnvVars & envVars );
+	void releaseLaunchGuard();
+	void onEngineProcessStarted();  ///< started hook for future playtime attribution
+
+	/// Resolves the single library record that the current launch selection should credit.
+	/** Returns an empty string unless exactly one distinct effective content file is used and is
+	  * catalogued, or - when there are no map packs or mods at all - the IWAD is catalogued.
+	  * Multiple distinct content files, a custom argument entry in the mod list, and any global or
+	  * preset custom argument string all disable attribution: those are opaque and may inject or
+	  * replace content files, so crediting a catalogued file would be a guess. */
+	QString resolvePlayRecordId() const;
+
+	/// Records a countable outcome exactly once, reporting any write failure through the library error path.
+	void recordPlayedOutcome( const PlayAttribution & attribution, const ProcessOutcome & outcome );
+	void onEngineProcessCompleted( const ProcessOutcome & outcome, const PlayAttribution & attribution );
 
  private: // MainWindow-specific utils
 
@@ -431,6 +518,10 @@ class MainWindow : public QMainWindow, private DialogWithPaths {
 	QCheckBox * downloaderLogChk_ = nullptr;      ///< shows/hides the shared download-tab log
 	QPlainTextEdit * downloaderLogView_ = nullptr; ///< the single shared download-tab log window
 
+	SavePreviewWidget * savePreview_ = nullptr;   ///< optional metadata/thumbnail panel for the selected .zds save
+
+	std::unique_ptr< LocalLibrary > localLibrary_;  ///< persistent library of downloaded/imported local files
+
 	QAction * hideLabelAction = nullptr;
 	QAction * refreshMapDirAction = nullptr;
 
@@ -463,11 +554,17 @@ class MainWindow : public QMainWindow, private DialogWithPaths {
 
 	bool launchInProgress_ = false;  ///< guards against re-launching while the previous engine is still starting
 
-	// Quick-crash diagnostics: if the engine exits shortly after launch, show its captured output.
-	QTimer crashWatchTimer_;
-	QString crashWatchLogPath_;
-	int crashWatchChecksLeft_ = 0;
-	qint64 crashWatchCounter_ = 0;
+	QPointer< ProcessOutputWindow > outputWindow_;  ///< active non-modal engine output window, if any
+
+	// Detached game-session state. The launcher owns the session directory (a fresh
+	// private QTemporaryDir under appDataDir) and polls the helper's status document.
+	// The attribution receipt written before the spawn is credited on the terminal
+	// status and reconciled at startup if this process did not survive the session.
+	QTimer detachedStatusTimer_;
+	QElapsedTimer detachedSessionClock_;
+	QString detachedSessionDir_;
+	qint64 detachedHelperPid_ = 0;
+	bool detachedCloseOnRunningDone_ = false;
 
 	UpdateChecker updateChecker;
 	GamepadInput gamepadInput;  ///< bridges a connected gamepad to the UI as key events

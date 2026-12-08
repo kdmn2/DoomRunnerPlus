@@ -7,3 +7,4 @@
 *.autosave
 *.pro.user*
 /todo.txt
+__pycache__/

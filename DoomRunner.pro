@@ -103,6 +103,7 @@ HEADERS += \
 	Sources/CacowardsTab.hpp \
 	Sources/IdgamesTab.hpp \
 	Sources/TopWadsTab.hpp \
+	Sources/LocalLibrary.hpp \
 	Sources/MainWindowPtr.hpp \
 	Sources/MainWindow.hpp \
 	Sources/OptionsSerializer.hpp \
@@ -164,6 +165,7 @@ SOURCES += \
 	Sources/CacowardsTab.cpp \
 	Sources/IdgamesTab.cpp \
 	Sources/TopWadsTab.cpp \
+	Sources/LocalLibrary.cpp \
 	Sources/MainWindow.cpp \
 	Sources/OptionsSerializer.cpp \
 	Sources/Themes.cpp \

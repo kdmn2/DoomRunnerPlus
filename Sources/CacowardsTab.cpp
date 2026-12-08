@@ -7,6 +7,8 @@
 
 #include "CacowardsTab.hpp"
 
+#include "CacowardsCatalog.hpp"
+#include "CacowardsStaging.hpp"
 #include "Utils/ZipReader.hpp"   // extractZipArchive
 #include "Utils/FileSystemUtils.hpp"  // isDirectoryWritable
 
@@ -37,11 +39,13 @@
 #include <QMessageBox>
 #include <QRegularExpression>
 #include <QDate>
+#include <QDateTime>
 #include <QDesktopServices>
 #include <QTime>
 #include <QXmlStreamReader>
 #include <QHBoxLayout>
 #include <QVBoxLayout>
+#include <QCryptographicHash>
 #include <QtGlobal>  // qBound, qMax, qint64
 #include <QFutureWatcher>
 #include <QtConcurrent/QtConcurrentRun>
@@ -49,6 +53,7 @@
 
 #include <algorithm>
 #include <random>
+#include <string>
 
 
 //======================================================================================================================
@@ -94,6 +99,20 @@ QStringList shuffledMirrors()
 	return bases;
 }
 
+/// Builds the candidate mirror URLs for a path relative to the /idgames root.
+QStringList buildMirrorUrls( const QString & relativePath )
+{
+	QStringList urls;
+	for (const QString & base : shuffledMirrors())
+		urls.append( base + relativePath );
+	return urls;
+}
+
+/// Hard cap for an explicitly-requested download that has no pinned reference.
+/** The pinned catalog always carries an exact size; this cap only protects the
+  * legacy path for entries that are not in the bundled catalog. */
+constexpr qint64 kMaxUnverifiedDownloadBytes = 1024LL * 1024 * 1024;
+
 /// Maps a doomwiki section heading to one of the supported award categories.
 /** Returns an empty string for headings that do not represent an award section. */
 QString classifyCategory( const QString & heading )
@@ -121,6 +140,20 @@ int categoryRank( const QString & category )
 	return 3;
 }
 
+/// Category label for bundled catalog entries whose award section is unknown.
+/** The manifest records collection membership but not whether an entry was a
+  * winner, runner-up or honorable mention, so those entries must never be
+  * presented as winners.  Entries that already exist in the legacy/refresh
+  * list keep their own category label. */
+constexpr const char * kUncategorizedCatalogCategory = "Uncategorized";
+
+/// Milliseconds since the epoch for a file timestamp, or 0 when unavailable.
+qint64 fileTimeMs( const QFileInfo & info, QFileDevice::FileTime time )
+{
+	const QDateTime stamp = info.fileTime( time );
+	return stamp.isValid() ? stamp.toMSecsSinceEpoch() : 0;
+}
+
 } // namespace
 
 
@@ -143,7 +176,6 @@ CacowardsTab::~CacowardsTab()
 			download->reply->abort();
 		if (download->resolveReply)
 			download->resolveReply->abort();
-		delete download->file;
 	}
 	if (refreshReply_)
 		refreshReply_->abort();
@@ -261,8 +293,9 @@ void CacowardsTab::buildUi()
 	refreshRow->addWidget( importBtn_ );
 
 	tree_ = new QTreeWidget( this );
-	tree_->setColumnCount( 1 );
-	tree_->setHeaderLabel( "WAD" );
+	tree_->setColumnCount( 2 );
+	tree_->setHeaderLabels( QStringList{ "WAD", "Archive" } );
+	tree_->setColumnWidth( 1, 180 );
 	tree_->setSelectionMode( QAbstractItemView::SingleSelection );
 
 	detailsView_ = new QTextEdit( this );
@@ -352,9 +385,14 @@ void CacowardsTab::buildUi()
 	connect( targetDirLine_, &QLineEdit::textChanged, this, [ this ]( const QString & text )
 	{
 		emit targetDirChanged( text.trimmed() );
+		refreshArchivePresence();
 	});
 
 	connect( autosortChk_, &QCheckBox::toggled, this, &CacowardsTab::autosortChanged );
+	connect( autosortChk_, &QCheckBox::toggled, this, [ this ]( bool )
+	{
+		refreshArchivePresence();  // the archive subdirectory changes with autosort
+	});
 	connect( unpackChk_, &QCheckBox::toggled, this, &CacowardsTab::unpackChanged );
 	connect( deleteAfterExtractChk_, &QCheckBox::toggled, this, &CacowardsTab::deleteAfterExtractChanged );
 	connect( parallelChk_, &QCheckBox::toggled, this, [ this ]( bool enabled )
@@ -441,8 +479,238 @@ bool CacowardsTab::loadDataFromJson( const QByteArray & json, QList< CacowardEnt
 	return !out.isEmpty();
 }
 
+void CacowardsTab::ensureCatalogLoaded()
+{
+	if (catalogLoaded_)
+		return;
+	catalogLoaded_ = true;
+
+	const CacowardsCatalog::Catalog catalog = CacowardsCatalog::loadCatalog();
+	catalogRefs_ = catalog.references;
+	catalogCollections_ = catalog.collections;
+	catalogAuthors_.clear();
+	for (const CacowardsCatalog::Collection & collection : catalog.collections)
+	{
+		for (const CacowardsCatalog::CollectionEntry & entry : collection.entries)
+		{
+			if (!catalogAuthors_.contains( entry.reference.id ))
+				catalogAuthors_.insert( entry.reference.id, entry.author );
+		}
+	}
+
+	if (catalogRefs_.isEmpty())
+	{
+		logMessage( "Pinned Cacowards catalog is unavailable; downloaded archives will not be checksum-verified." );
+		return;
+	}
+
+	logMessage( QString( "Loaded %1 pinned Cacowards archive reference(s)." ).arg( catalogRefs_.size() ) );
+}
+
+void CacowardsTab::appendCatalogSupplements()
+{
+	if (catalogCollections_.isEmpty())
+		return;
+
+	// Deduplicate by (year,id): the saved legacy/refresh list keeps its own
+	// category labels and resolved paths, and the bundled manifest only fills
+	// in the entries that list does not contain.
+	QSet< QString > known;
+	known.reserve( entries_.size() );
+	for (const CacowardEntry & entry : entries_)
+		known.insert( QString::number( entry.year ) + QLatin1Char(':') + QString::number( entry.id ) );
+
+	int added = 0;
+	for (const CacowardsCatalog::Collection & collection : catalogCollections_)
+	{
+		for (const CacowardsCatalog::CollectionEntry & source : collection.entries)
+		{
+			const QString key = QString::number( collection.year ) + QLatin1Char(':') + QString::number( source.reference.id );
+			if (known.contains( key ))
+				continue;
+
+			CacowardEntry entry;
+			entry.year = collection.year;
+			entry.category = QString::fromLatin1( kUncategorizedCatalogCategory );
+			entry.title = source.title;
+			entry.id = source.reference.id;
+
+			// Keep the displayed/download metadata complete.  Downloads still use
+			// the pinned catalog reference (path, size and SHA-256) rather than
+			// this stored path.
+			const QString archivePath = source.reference.archivePath;
+			const int slash = archivePath.lastIndexOf( '/' );
+			entry.dir = archivePath.left( slash + 1 );
+			entry.filename = archivePath.mid( slash + 1 );
+
+			entries_.append( entry );
+			known.insert( key );
+			++added;
+		}
+	}
+
+	if (added > 0)
+	{
+		logMessage( QString( "Added %1 bundled Cacowards entr%2 not present in the saved list." )
+			.arg( added ).arg( added == 1 ? QStringLiteral("y") : QStringLiteral("ies") ) );
+	}
+}
+
+const CacowardsCatalog::Reference * CacowardsTab::catalogReference( int id ) const
+{
+	if (id <= 0)
+		return nullptr;
+
+	const auto it = catalogRefs_.constFind( id );
+	return it != catalogRefs_.constEnd() ? &it.value() : nullptr;
+}
+
+QString CacowardsTab::catalogAuthor( int id ) const
+{
+	if (id <= 0)
+		return QString();
+
+	const auto it = catalogAuthors_.constFind( id );
+	return it != catalogAuthors_.constEnd() ? it.value() : QString();
+}
+
+QString CacowardsTab::archiveLocalPath( const CacowardEntry & entry, bool * safe ) const
+{
+	if (safe)
+		*safe = false;
+
+	const QString target = targetDir();
+	if (target.isEmpty())
+		return QString();
+
+	QString archivePath;
+	QString fileName;
+
+	if (const CacowardsCatalog::Reference * reference = catalogReference( entry.id ))
+	{
+		if (!reference->isValid())
+			return QString();
+		archivePath = reference->archivePath;
+		fileName = sanitizeFileName( QFileInfo( archivePath ).fileName() );
+	}
+	else
+	{
+		if (entry.filename.isEmpty())
+			return QString();
+
+		archivePath = entry.relativePath();
+		if (!CacowardsCatalog::validArchivePath( archivePath ))
+			return QString();
+		fileName = sanitizeFileName( entry.filename );
+	}
+
+	if (fileName.isEmpty())
+		return QString();
+
+	QString subDir;
+	if (autosortChk_ && autosortChk_->isChecked())
+		subDir = QString( "Cacowards/%1/%2" ).arg( entry.year ).arg( sanitizeFileName( entry.category ) );
+
+	const QString localPath = QDir( target ).filePath( subDir.isEmpty() ? fileName : subDir + '/' + fileName );
+	if (safe)
+		*safe = true;
+	return QFileInfo( localPath ).absoluteFilePath();
+}
+
+CacowardsTab::ArchivePresence CacowardsTab::archivePresence( const CacowardEntry & entry, QString * path )
+{
+	bool safe = false;
+	const QString localPath = archiveLocalPath( entry, &safe );
+	if (path)
+		*path = localPath;
+
+	if (!safe)
+		return ArchivePresence::NoSafePath;
+
+	const QFileInfo info( localPath );
+	if (!info.exists() || !info.isFile())
+		return ArchivePresence::Missing;
+
+	const auto verified = verifiedArchives_.constFind( localPath );
+	if (verified != verifiedArchives_.constEnd())
+	{
+		const VerifiedArchive & fingerprint = verified.value();
+		if (fingerprint.size == info.size()
+			&& fingerprint.lastModifiedMs == fileTimeMs( info, QFileDevice::FileModificationTime )
+			&& fingerprint.metadataChangedMs == fileTimeMs( info, QFileDevice::FileMetadataChangeTime ))
+		{
+			return ArchivePresence::VerifiedAtDownload;
+		}
+
+		// The same path now holds a different file (for example a same-name
+		// replacement); the old verification no longer applies to it.
+		verifiedArchives_.remove( localPath );
+	}
+
+	return ArchivePresence::OnDiskNotChecked;
+}
+
+QString CacowardsTab::archivePresenceText( ArchivePresence presence ) const
+{
+	switch (presence)
+	{
+		case ArchivePresence::VerifiedAtDownload: return QStringLiteral( "Verified at download" );
+		case ArchivePresence::OnDiskNotChecked: return QStringLiteral( "On disk (not checked)" );
+		case ArchivePresence::Missing: return QStringLiteral( "Missing" );
+		case ArchivePresence::NoSafePath: return QStringLiteral( "No safe path" );
+	}
+	return QString();
+}
+
+QString CacowardsTab::archivePresenceDetails( ArchivePresence presence, const QString & path ) const
+{
+	switch (presence)
+	{
+		case ArchivePresence::VerifiedAtDownload:
+			return QString( "Verified against the pinned catalog when it was downloaded; the file still matches its recorded size and timestamps: \"%1\"" ).arg( path );
+		case ArchivePresence::OnDiskNotChecked:
+			return QString( "This file exists on disk but was not verified against the pinned catalog: \"%1\"" ).arg( path );
+		case ArchivePresence::Missing:
+			return QString( "Not present at the expected location: \"%1\"" ).arg( path );
+		case ArchivePresence::NoSafePath:
+			return QStringLiteral( "No safe archive path can be determined for the current destination." );
+	}
+	return QString();
+}
+
+void CacowardsTab::refreshArchivePresence()
+{
+	if (!tree_)
+		return;
+
+	QTreeWidgetItemIterator it( tree_ );
+	while (*it)
+	{
+		QTreeWidgetItem * item = *it;
+		++it;
+
+		if (item->childCount() != 0)
+			continue;
+
+		const int idx = item->data( 0, Qt::UserRole ).toInt();
+		if (idx < 0 || idx >= entries_.size())
+			continue;
+
+		QString path;
+		const ArchivePresence presence = archivePresence( entries_[ idx ], &path );
+		item->setText( 1, archivePresenceText( presence ) );
+		item->setToolTip( 1, archivePresenceDetails( presence, path ) );
+	}
+
+	QTreeWidgetItem * current = tree_->currentItem();
+	if (current && current->childCount() == 0)
+		onCurrentItemChanged( current, nullptr );
+}
+
 void CacowardsTab::buildTree( bool restoreExpansion )
 {
+	ensureCatalogLoaded();
+	appendCatalogSupplements();  // every build path (startup, import, refresh) shows the bundled entries
 	tree_->clear();
 
 	// the tree is always built fully collapsed; the saved expansion state is applied only on purpose (e.g. on startup)
@@ -497,6 +765,8 @@ void CacowardsTab::buildTree( bool restoreExpansion )
 		applyExpansionState();
 		restoringExpansion_ = false;
 	}
+
+	refreshArchivePresence();
 }
 
 void CacowardsTab::applyExpansionState()
@@ -1064,11 +1334,18 @@ void CacowardsTab::onCurrentItemChanged( QTreeWidgetItem * current, QTreeWidgetI
 
 	const CacowardEntry & entry = entries_[ idx ];
 
+	QString archivePath;
+	const ArchivePresence presence = archivePresence( entry, &archivePath );
+
 	QString text;
 	text += "Title: " + entry.title + '\n';
 	text += "Year: " + QString::number( entry.year ) + '\n';
 	text += "Category: " + entry.category + '\n';
 	text += "File: " + entry.filename + '\n';
+	text += "Archive ID: " + QString::number( entry.id ) + '\n';
+	text += "Archive: " + (archivePath.isEmpty() ? QStringLiteral( "(no safe destination path)" ) : archivePath) + '\n';
+	text += "Status: " + archivePresenceText( presence ) + '\n';
+	text += archivePresenceDetails( presence, archivePath );
 
 	detailsView_->setPlainText( text );
 }
@@ -1095,9 +1372,10 @@ void CacowardsTab::browseTargetDir()
 	targetDirLine_->setText( dir );  // the textChanged connection emits targetDirChanged
 }
 
-QList< CacowardsTab::PendingDownload > CacowardsTab::collectCheckedDownloads() const
+QList< CacowardsTab::PendingDownload > CacowardsTab::collectCheckedDownloads()
 {
 	QList< PendingDownload > downloads;
+	QStringList seenPaths;
 
 	QTreeWidgetItemIterator it( tree_, QTreeWidgetItemIterator::Checked );
 	while (*it)
@@ -1114,16 +1392,47 @@ QList< CacowardsTab::PendingDownload > CacowardsTab::collectCheckedDownloads() c
 
 		const CacowardEntry & entry = entries_[ idx ];
 
-		// Entries carrying only an /idgames id (not resolved at import time) have no path
-		// yet; they'll be resolved lazily right before the download starts.
-		if (entry.filename.isEmpty())
+		// Prefer the pinned catalog: it supplies the exact mirror-relative path and
+		// the size/SHA-256 that must be verified before the archive is published.
+		const CacowardsCatalog::Reference * reference = catalogReference( entry.id );
+		const bool hasReference = reference != nullptr && reference->isValid();
+
+		QString relativePath;
+		QString fileName;
+
+		if (hasReference)
 		{
-			if (entry.id != 0)
-				downloads.append( PendingDownload{ QString(), QString(), entry.title, entry.id, entry.year, entry.category } );
+			relativePath = reference->archivePath;
+			fileName = sanitizeFileName( QFileInfo( relativePath ).fileName() );
+		}
+		else if (entry.filename.isEmpty())
+		{
+			// Entries carrying only an /idgames id (not resolved at import time) have no
+			// path yet; they'll be resolved lazily right before the download starts.
+			if (entry.id == 0)
+				continue;
+
+			PendingDownload pending;
+			pending.title = entry.title;
+			pending.id = entry.id;
+			pending.year = entry.year;
+			pending.category = entry.category;
+			downloads.append( pending );
 			continue;
 		}
-
-		const QString fileName = sanitizeFileName( entry.filename );
+		else
+		{
+			// Legacy explicit-download path: keep using the stored /idgames path, but
+			// reject anything that is not a safe relative .zip path.
+			relativePath = entry.relativePath();
+			if (!CacowardsCatalog::validArchivePath( relativePath ))
+			{
+				logMessage( QString( "Skipping \"%1\": unsafe archive path \"%2\"." )
+					.arg( entry.title, relativePath ) );
+				continue;
+			}
+			fileName = sanitizeFileName( entry.filename );
+		}
 
 		QString subDir;
 		if (autosortChk_->isChecked())
@@ -1131,7 +1440,24 @@ QList< CacowardsTab::PendingDownload > CacowardsTab::collectCheckedDownloads() c
 
 		const QString filePath = QDir( targetDir() ).filePath( subDir.isEmpty() ? fileName : subDir + '/' + fileName );
 
-		downloads.append( PendingDownload{ filePath, entry.relativePath(), entry.title, 0, entry.year, entry.category } );
+		if (seenPaths.contains( filePath ))
+		{
+			logMessage( QString( "Skipping duplicate download target \"%1\"." ).arg( filePath ) );
+			continue;
+		}
+		seenPaths.append( filePath );
+
+		PendingDownload pending;
+		pending.filePath = filePath;
+		pending.relativePath = relativePath;
+		pending.title = entry.title;
+		pending.id = entry.id;
+		pending.year = entry.year;
+		pending.category = entry.category;
+		pending.hasReference = hasReference;
+		if (hasReference)
+			pending.reference = *reference;
+		downloads.append( pending );
 	}
 
 	return downloads;
@@ -1160,6 +1486,8 @@ void CacowardsTab::downloadChecked()
 	if (!ensureTargetDirUsable())
 		return;  // a message has been shown, and possibly the target dir was switched to the map dir
 
+	ensureCatalogLoaded();
+
 	QList< PendingDownload > allDownloads = collectCheckedDownloads();
 	if (allDownloads.isEmpty())
 	{
@@ -1167,37 +1495,24 @@ void CacowardsTab::downloadChecked()
 		return;
 	}
 
-	QStringList existingNames;
+	// A verified download must never replace a file that already exists in the
+	// destination.  Skip those entries instead of asking to overwrite them.
+	QStringList existingPaths;
+	pendingDownloads_.clear();
 	for (const PendingDownload & d : allDownloads)
 	{
-		if (QFile::exists( d.filePath ))
-			existingNames.append( QFileInfo( d.filePath ).fileName() );
+		if (!d.filePath.isEmpty() && QFileInfo::exists( d.filePath ))
+			existingPaths.append( d.filePath );
+		else
+			pendingDownloads_.append( d );
 	}
 
-	if (!existingNames.isEmpty())
+	if (!existingPaths.isEmpty())
 	{
-		const auto answer = QMessageBox::question(
-			this, "Files already exist",
-			QString( "%1 of the selected file(s) already exist in the target directory.\nOverwrite them?" ).arg( existingNames.size() ),
-			QMessageBox::Yes | QMessageBox::No, QMessageBox::No
-		);
-		if (answer != QMessageBox::Yes)
-		{
-			pendingDownloads_.clear();
-			for (const PendingDownload & d : allDownloads)
-				if (!QFile::exists( d.filePath ))
-					pendingDownloads_.append( d );
-			logMessage( QString( "%1 file(s) already exist and will be skipped." ).arg( existingNames.size() ) );
-		}
-		else
-		{
-			pendingDownloads_ = allDownloads;
-			logMessage( QString( "%1 file(s) already exist and will be overwritten." ).arg( existingNames.size() ) );
-		}
-	}
-	else
-	{
-		pendingDownloads_ = allDownloads;
+		logMessage( QString( "%1 file(s) already exist and will be skipped (existing files are never replaced)." )
+			.arg( existingPaths.size() ) );
+		for (const QString & path : existingPaths)
+			logMessage( QString( "Skipping existing file \"%1\"." ).arg( path ) );
 	}
 
 	if (pendingDownloads_.isEmpty())
@@ -1229,13 +1544,33 @@ void CacowardsTab::startNextDownload()
 		auto download = std::make_unique< ActiveDownload >();
 		download->path = next.filePath;
 		download->title = next.title;
-		download->resolveId = next.id;
+		download->archiveId = next.id;
+		download->author = catalogAuthor( next.id );
 		download->year = next.year;
 		download->category = next.category;
-		if (next.id == 0)  // the path is already known, build the mirror URLs right away
+		download->hasReference = next.hasReference;
+		if (next.hasReference)
 		{
-			for (const QString & base : shuffledMirrors())
-				download->urls.append( base + next.relativePath );
+			download->reference = next.reference;
+			download->urls = buildMirrorUrls( next.reference.archivePath );
+		}
+		else if (!next.relativePath.isEmpty())
+		{
+			// Legacy explicit entry: its stored /idgames path must still be a safe
+			// relative .zip path before it is used to build mirror URLs.
+			if (!CacowardsCatalog::validArchivePath( next.relativePath ))
+			{
+				logMessage( QString( "Skipping \"%1\": unsafe archive path \"%2\"." )
+					.arg( next.title, next.relativePath ) );
+				setStatus( "Skipped an entry with an unsafe archive path." );
+				continue;
+			}
+			download->urls = buildMirrorUrls( next.relativePath );
+		}
+		else if (next.id != 0)
+		{
+			// No pinned reference and no path: resolve the /idgames id first.
+			download->resolveId = next.id;
 		}
 
 		ActiveDownload * raw = download.get();
@@ -1282,8 +1617,33 @@ void CacowardsTab::startDownload( ActiveDownload * download )
 		return;
 	}
 
-	if (download->urlIdx >= download->urls.size())
+	auto failSlot = [ this, download ]( const QString & message )
+	{
+		setStatus( message );
+		logMessage( message );
+		removeDownload( download );
+		startNextDownload();
+	};
+
+	if (download->urls.isEmpty())
+	{
+		failSlot( QString( "Download failed for \"%1\": no usable mirror URL." ).arg( QFileInfo( download->path ).fileName() ) );
 		return;
+	}
+
+	if (download->path.isEmpty())
+	{
+		failSlot( QString( "Download failed for \"%1\": no destination path." ).arg( download->title ) );
+		return;
+	}
+
+	// Never replace a file that already exists in the destination, and never
+	// remove one either.  This check is repeated again right before publication.
+	if (QFileInfo::exists( download->path ))
+	{
+		failSlot( QString( "Refusing to replace the existing file \"%1\"." ).arg( download->path ) );
+		return;
+	}
 
 	const QString url = download->urls[ download->urlIdx ];
 
@@ -1298,28 +1658,34 @@ void CacowardsTab::startDownload( ActiveDownload * download )
 		.arg( url ) );
 
 	// make sure the parent directory exists (it may be a nested autosort subfolder)
-	QDir().mkpath( QFileInfo( download->path ).absolutePath() );
-
-	QFile * file = new QFile( download->path );
-	if (!file->open( QIODevice::WriteOnly ))
+	const QString destinationDir = QFileInfo( download->path ).absolutePath();
+	if (!QDir().mkpath( destinationDir ))
 	{
-		setStatus( "Could not open \"" + download->path + "\" for writing." );
-		logMessage( "Download failed: could not open \"" + download->path + "\" for writing." );
-		delete file;
-		// free this slot and let the batch continue
-		removeDownload( download );
-		startNextDownload();
+		failSlot( QString( "Could not create the destination directory \"%1\"." ).arg( destinationDir ) );
 		return;
 	}
-	download->file = file;
+
+	// Stage the transfer in the destination directory so publication can be a
+	// rename, and so an interrupted or invalid transfer never touches the final path.
+	if (!download->staged)
+		download->staged = std::make_unique< CacowardsStaging::StagedArchive >();
+	const qint64 maxBytes = download->hasReference ? download->reference.size : kMaxUnverifiedDownloadBytes;
+	QString stageError;
+	if (!download->staged->begin( download->path, maxBytes, stageError ))
+	{
+		download->staged.reset();
+		failSlot( QString( "Could not create a staging file in \"%1\": %2" ).arg( destinationDir, stageError ) );
+		return;
+	}
 
 	download->reply = network_->get( request );
 
-	// stream the incoming data directly to disk
+	// stream the incoming data into the staging file while tallying the exact
+	// byte count and computing its SHA-256
 	connect( download->reply, &QNetworkReply::readyRead, this, [ this, download ]()
 	{
-		if (download->file && download->reply)
-			download->file->write( download->reply->readAll() );
+		if (download->staged && download->reply)
+			writeStagedData( download, download->reply->readAll() );
 	});
 
 	connect( download->reply, &QNetworkReply::finished, this, [ this, download ]()
@@ -1332,12 +1698,37 @@ void CacowardsTab::startDownload( ActiveDownload * download )
 
 	const int startedCnt = downloadCount_ - pendingDownloads_.size() - activeDownloads_.size() + 1;
 	QString batchInfo = downloadCount_ > 0 ? QString( " [%1/%2]" ).arg( startedCnt ).arg( downloadCount_ ) : QString();
-	setStatus( QString( "Downloading \"%1\"%2 ..." )
+	const QString expectedInfo = download->hasReference
+		? QString( " (verified reference: %1 bytes)" ).arg( download->reference.size )
+		: QString();
+	setStatus( QString( "Downloading \"%1\"%2%3 ..." )
 		.arg( QFileInfo( download->path ).fileName() )
+		.arg( expectedInfo )
 		.arg( batchInfo ) );
-	logMessage( QString( "Downloading \"%1\"%2 ..." )
+	logMessage( QString( "Downloading \"%1\"%2%3 ..." )
 		.arg( QFileInfo( download->path ).fileName() )
+		.arg( expectedInfo )
 		.arg( batchInfo ) );
+}
+
+bool CacowardsTab::writeStagedData( ActiveDownload * download, const QByteArray & data )
+{
+	if (!download->staged)
+		return true;
+	if (download->staged->write( data ))
+		return true;
+
+	// A cap or write failure ends the transfer immediately; abort the reply so
+	// no more bytes are delivered into a staging file we are discarding.
+	if (download->reply)
+		download->reply->abort();
+	return false;
+}
+
+void CacowardsTab::discardStagedFile( ActiveDownload * download )
+{
+	if (download->staged)
+		download->staged->discard();
 }
 
 void CacowardsTab::onDownloadIdResolved( ActiveDownload * download )
@@ -1347,6 +1738,7 @@ void CacowardsTab::onDownloadIdResolved( ActiveDownload * download )
 
 	bool ok = false;
 	QString dir, filename;
+	QString resolveError = reply ? reply->errorString() : QStringLiteral( "no reply" );
 	if (reply && reply->error() == QNetworkReply::NoError)
 	{
 		const QJsonDocument doc = QJsonDocument::fromJson( reply->readAll() );
@@ -1355,7 +1747,13 @@ void CacowardsTab::onDownloadIdResolved( ActiveDownload * download )
 			const QJsonObject content = doc.object()[ "content" ].toObject();
 			dir = content[ "dir" ].toString();
 			filename = content[ "filename" ].toString();
-			ok = !dir.isEmpty() && !filename.isEmpty();
+			ok = !filename.isEmpty();
+			if (!ok)
+				resolveError = "the API response did not contain a filename";
+		}
+		else
+		{
+			resolveError = "the API response was not a JSON object";
 		}
 	}
 	if (reply)
@@ -1363,31 +1761,40 @@ void CacowardsTab::onDownloadIdResolved( ActiveDownload * download )
 
 	if (ok)
 	{
-		// rebuild the save path and the mirror URLs from the resolved path, then download
-		const QString fileName = sanitizeFileName( filename );
-		QString subDir;
-		if (autosortChk_->isChecked())
-			subDir = QString( "Cacowards/%1/%2" ).arg( download->year ).arg( sanitizeFileName( download->category ) );
-		download->path = QDir( targetDir() ).filePath( subDir.isEmpty() ? fileName : subDir + '/' + fileName );
+		// The API supplies a case-sensitive path relative to the /idgames root.
+		// Validate it before it is used for mirror URLs or a local file name.
+		QString relativePath = dir;
+		if (!relativePath.isEmpty() && !relativePath.endsWith( '/' ))
+			relativePath += '/';
+		relativePath += filename;
 
-		const QString relativePath = dir + fileName;  // dir always ends with '/'
-		download->urls.clear();
-		for (const QString & base : shuffledMirrors())
-			download->urls.append( base + relativePath );
+		if (!CacowardsCatalog::validArchivePath( relativePath ))
+		{
+			resolveError = QString( "the resolved archive path \"%1\" is not a safe relative .zip path" ).arg( relativePath );
+			ok = false;
+		}
+		else
+		{
+			const QString fileName = sanitizeFileName( filename );
+			QString subDir;
+			if (autosortChk_->isChecked())
+				subDir = QString( "Cacowards/%1/%2" ).arg( download->year ).arg( sanitizeFileName( download->category ) );
+			download->path = QDir( targetDir() ).filePath( subDir.isEmpty() ? fileName : subDir + '/' + fileName );
 
-		download->resolveId = 0;
-		logMessage( QString( "Resolved \"%1\" to %2." ).arg( download->title ).arg( relativePath ) );
-		startDownload( download );
+			download->urls = buildMirrorUrls( relativePath );
+			download->resolveId = 0;
+			logMessage( QString( "Resolved \"%1\" to %2 (not catalog-verified)." ).arg( download->title ).arg( relativePath ) );
+			startDownload( download );
+			return;
+		}
 	}
-	else
-	{
-		logMessage( QString( "Could not resolve \"%1\" (id=%2): %3" )
-			.arg( download->title )
-			.arg( download->resolveId )
-			.arg( reply ? reply->errorString() : QStringLiteral("no reply") ) );
-		removeDownload( download );
-		startNextDownload();
-	}
+
+	logMessage( QString( "Could not resolve \"%1\" (id=%2): %3" )
+		.arg( download->title )
+		.arg( download->resolveId )
+		.arg( resolveError ) );
+	removeDownload( download );
+	startNextDownload();
 }
 
 void CacowardsTab::onDownloadFinished( ActiveDownload * download )
@@ -1395,47 +1802,96 @@ void CacowardsTab::onDownloadFinished( ActiveDownload * download )
 	QNetworkReply * reply = download->reply;
 	download->reply = nullptr;
 
-	// flush whatever remains in the reply's buffer
-	if (download->file)
-	{
-		if (reply)
-			download->file->write( reply->readAll() );
-		download->file->close();
-	}
-
 	QString errorString;
 	bool success = true;
-	if (reply)
+
+	// Consume whatever remains in the reply buffer through the same staged writer.
+	if (download->staged && reply)
+		writeStagedData( download, reply->readAll() );
+
+	if (download->staged && !download->staged->transferError().isEmpty())
 	{
-		success = reply->error() == QNetworkReply::NoError;
-		errorString = reply->errorString();
-		reply->deleteLater();
+		success = false;
+		errorString = download->staged->transferError();
 	}
+	else if (!reply)
+	{
+		success = false;
+		errorString = "no network reply";
+	}
+	else if (reply->error() != QNetworkReply::NoError)
+	{
+		success = false;
+		errorString = reply->errorString();
+	}
+	if (reply)
+		reply->deleteLater();
 
 	const QString savedPath = download->path;
 	const QString savedTitle = download->title;
+	const QString sourceUrl = download->urls.value( download->urlIdx );
 
+	// Gate publication on the exact streamed byte count and, for catalog entries,
+	// the pinned SHA-256.  Nothing is written to the destination before this passes.
+	bool fatal = false;
 	if (success)
 	{
-		if (download->file)
-		{
-			download->file->deleteLater();
-			download->file = nullptr;
-		}
-
-		// sanity check: a successful download must not produce an empty file
-		if (QFileInfo( savedPath ).size() <= 0)
+		QString commitError;
+		if (!download->staged)
 		{
 			success = false;
-			errorString = "downloaded file is empty";
+			commitError = QStringLiteral( "no staging file" );
 		}
+		else
+		{
+			const CacowardsStaging::CommitResult result = download->hasReference
+				? download->staged->commit( download->reference.size, download->reference.sha256,
+				                            savedPath, commitError )
+				: download->staged->commitUnverified( savedPath, commitError );
+
+			if (result != CacowardsStaging::CommitResult::Published)
+			{
+				success = false;
+				// A publish failure means the archive itself was fine; retrying
+				// another mirror cannot help.  A verification failure can.
+				fatal = result == CacowardsStaging::CommitResult::PublishFailed;
+			}
+		}
+
+		if (!success && errorString.isEmpty())
+			errorString = commitError.isEmpty() ? QStringLiteral( "download failed" ) : commitError;
 	}
 
 	if (success)
 	{
-		logMessage( QString( "Downloaded \"%1\" (%2 bytes) from %3" )
-			.arg( savedPath ).arg( QFileInfo( savedPath ).size() )
-			.arg( download->urls.value( download->urlIdx - 1 ) ) );
+		const qint64 receivedBytes = download->staged ? download->staged->bytesReceived() : 0;
+		if (download->hasReference)
+		{
+			logMessage( QString( "Downloaded and verified \"%1\" (%2 bytes, SHA-256 %3) from %4" )
+				.arg( savedPath )
+				.arg( receivedBytes )
+				.arg( CacowardsCatalog::sha256Hex( download->reference.sha256 ) )
+				.arg( sourceUrl ) );
+		}
+		else
+		{
+			logMessage( QString( "Downloaded \"%1\" (%2 bytes, not catalog-verified) from %3" )
+				.arg( savedPath ).arg( receivedBytes ).arg( sourceUrl ) );
+		}
+
+		const QString publishedPath = QFileInfo( savedPath ).absoluteFilePath();
+		if (download->hasReference)
+		{
+			const QFileInfo publishedInfo( publishedPath );
+			VerifiedArchive fingerprint;
+			fingerprint.size = publishedInfo.size();
+			fingerprint.lastModifiedMs = fileTimeMs( publishedInfo, QFileDevice::FileModificationTime );
+			fingerprint.metadataChangedMs = fileTimeMs( publishedInfo, QFileDevice::FileMetadataChangeTime );
+			verifiedArchives_.insert( publishedPath, fingerprint );
+		}
+
+		refreshArchivePresence();
+		emit archivePublished( publishedPath, download->archiveId, savedTitle, download->author, download->hasReference );
 
 		if (unpackChk_->isChecked())
 		{
@@ -1476,35 +1932,29 @@ void CacowardsTab::onDownloadFinished( ActiveDownload * download )
 		if (errorString.isEmpty())
 			errorString = "download failed";
 
-		// remove the partially-written / empty file
-		if (!savedPath.isEmpty())
-			QFile::remove( savedPath );
+		// Discard only our own staging file.  The destination path is never removed:
+		// it either did not exist, or it belongs to the caller and was left untouched.
+		discardStagedFile( download );
 
-		if (download->file)
-		{
-			download->file->deleteLater();
-			download->file = nullptr;
-		}
-
-		// try the next mirror, if there is one
 		++download->urlIdx;
-		if (download->urlIdx < download->urls.size())
+		if (!fatal && download->urlIdx < download->urls.size())
 		{
 			setStatus( "Mirror failed (" + errorString + "), trying the next one ..." );
 			logMessage( QString( "Mirror failed for \"%1\" at %2 (%3); trying the next mirror." )
 				.arg( QFileInfo( savedPath ).fileName() )
-				.arg( download->urls.value( download->urlIdx ) )
+				.arg( sourceUrl )
 				.arg( errorString ) );
 			startDownload( download );
 			return;
 		}
 
 		setStatus( "Download failed: " + errorString );
-		logMessage( QString( "Failed to download \"%1\": %2 (last URL: %3) - all %4 mirror(s) failed." )
+		logMessage( QString( "Failed to download \"%1\": %2 (last URL: %3) - %4." )
 			.arg( QFileInfo( savedPath ).fileName() )
 			.arg( errorString )
-			.arg( download->urls.value( download->urlIdx ) )
-			.arg( download->urls.size() ) );
+			.arg( sourceUrl )
+			.arg( fatal ? QStringLiteral( "not retrying other mirrors" )
+				: QString( "all %1 mirror(s) failed" ).arg( download->urls.size() ) ) );
 	}
 
 	updateDownloadProgress();
@@ -1521,12 +1971,14 @@ void CacowardsTab::onUnpackFinished( ActiveDownload * download )
 
 	const QString savedPath = download->path;
 	const QString extractDir = download->extractDir;
+	const QString savedAbsolutePath = QFileInfo( savedPath ).absoluteFilePath();
 
 	if (unpackSucceeded)
 	{
 		if (deleteAfterExtractChk_->isChecked())
 		{
 			QFile::remove( savedPath );
+			verifiedArchives_.remove( savedAbsolutePath );
 			logMessage( "Deleted the archive \"" + savedPath + "\"." );
 		}
 
@@ -1541,6 +1993,7 @@ void CacowardsTab::onUnpackFinished( ActiveDownload * download )
 		emit downloadFinished( savedPath );
 	}
 
+	refreshArchivePresence();
 	updateDownloadProgress();
 	removeDownload( download );
 	startNextDownload();
