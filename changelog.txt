@@ -1,7 +1,15 @@
-2.0.5
-- "Add to Steam" now detects a running Steam client and warns that the shortcut may not appear or may be
-  overwritten when Steam exits (Steam reads its shortcuts only at startup and saves them back from memory) -
-  it recommends fully quitting Steam before adding the shortcut
+2.0.6
+- added a local library that stores only the files you explicitly import, with editable personal metadata,
+  relinking of missing records and an "Add to preset" action - it never scans directories or changes presets
+  on its own
+- added a pinned Cacowards catalog (bundled, generated from a Doom Launcher 667 snapshot), so downloaded
+  entries are verified against a pinned /idgames path, exact size and SHA-256 before they are published;
+  legacy entries stay unverified and are reported as such
+- added optional play history for detached game sessions - a session is credited only when the launch has a
+  single unambiguous catalogued target, and each session is stored once so a retry cannot double-count
+- added optional previews for library entries and ZDoom saves - bounded README/archive text metadata, embedded
+  TITLEPIC artwork and a .zds info.json/savepic.png thumbnail; previews are best-effort and never affect
+  launching or the stored file
 - added a 30 second timeout to all network requests (update check, /idgames search & downloads, Cacowards and
   Top WADs refresh/resolve/download), so a stalled server can no longer hang the app forever
 - escaped file paths embedded in the macOS Finder AppleScript - a file name containing a quote could previously
@@ -9,6 +17,11 @@
 - capped the total extracted size of downloaded archives at 2 GB, so a malicious archive can no longer fill the disk
 - fixed a potential integer overflow when reading the lump directory offset of a malformed WAD
 - capped config file reads at 64 MB instead of loading an arbitrarily large file into memory
+
+2.0.5
+- "Add to Steam" now detects a running Steam client and warns that the shortcut may not appear or may be
+  overwritten when Steam exits (Steam reads its shortcuts only at startup and saves them back from memory) -
+  it recommends fully quitting Steam before adding the shortcut
 
 2.0.4
 - fixed "Add to Steam" not creating a working shortcut when there were no shortcuts in Steam yet - the new
