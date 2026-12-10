@@ -1,3 +1,9 @@
+2.0.8
+- added an optional DoomLauncher-inspired Library workspace, switchable from View -> Classic / Library - it browses
+  presets with search over name, engine and IWAD, shows the engine, IWAD and load order in a details panel, and
+  offers Play/Edit that reuse the existing preset selection and launch flow; the library only displays presets and
+  never changes them, Classic stays the default, and the last used workspace is remembered
+
 2.0.7
 - added a "Darky" color scheme, selectable at Initial setup -> Appearance - a lighter neutral charcoal
   variant of the dark theme with stronger separation between lists, alternate rows, panels, buttons and
