@@ -36,7 +36,11 @@
 #include "LocalLibrary.hpp"
 #include "LocalLibraryDialog.hpp"
 #include "Widgets/SavePreviewWidget.hpp"
+#include "Widgets/LibraryWorkspace.hpp"
 
+#include <QActionGroup>
+#include <QMenu>
+#include <QStackedWidget>
 #include <QTabWidget>
 #include <QPlainTextEdit>
 #include <QScrollBar>
@@ -971,6 +975,7 @@ MainWindow::MainWindow()
 {
 	ui = new Ui::MainWindow;
 	ui->setupUi( this );
+	setupWorkspaceViews();
 	presetSearchPanel = new SearchPanel( ui->searchShowBtn, ui->searchLine, ui->caseSensitiveChkBox, ui->regexChkBox );
 
 	// title and icon initialization
@@ -1016,12 +1021,13 @@ MainWindow::MainWindow()
 
 	// setup key shortcuts for switching focus
 
-	addShortcut( { Qt::CTRL | Qt::Key_1 }, [ this ](){ ui->presetListView->setFocus(); } );
-	addShortcut( { Qt::CTRL | Qt::Key_2 }, [ this ](){ ui->engineCmbBox->setFocus(); } );
-	addShortcut( { Qt::CTRL | Qt::Key_3 }, [ this ](){ ui->iwadListView->setFocus(); } );
-	addShortcut( { Qt::CTRL | Qt::Key_4 }, [ this ](){ ui->mapDirView->setFocus(); } );
-	addShortcut( { Qt::CTRL | Qt::Key_5 }, [ this ](){ ui->configCmbBox->setFocus(); } );
-	addShortcut( { Qt::CTRL | Qt::Key_6 }, [ this ](){ ui->modListView->setFocus(); } );
+	// These shortcuts address widgets of the classic workspace, so they are inactive while the library is shown.
+	addShortcut( { Qt::CTRL | Qt::Key_1 }, [ this ](){ if (!isLibraryWorkspaceActive()) ui->presetListView->setFocus(); } );
+	addShortcut( { Qt::CTRL | Qt::Key_2 }, [ this ](){ if (!isLibraryWorkspaceActive()) ui->engineCmbBox->setFocus(); } );
+	addShortcut( { Qt::CTRL | Qt::Key_3 }, [ this ](){ if (!isLibraryWorkspaceActive()) ui->iwadListView->setFocus(); } );
+	addShortcut( { Qt::CTRL | Qt::Key_4 }, [ this ](){ if (!isLibraryWorkspaceActive()) ui->mapDirView->setFocus(); } );
+	addShortcut( { Qt::CTRL | Qt::Key_5 }, [ this ](){ if (!isLibraryWorkspaceActive()) ui->configCmbBox->setFocus(); } );
+	addShortcut( { Qt::CTRL | Qt::Key_6 }, [ this ](){ if (!isLibraryWorkspaceActive()) ui->modListView->setFocus(); } );
 
 	// setup main list views
 
@@ -2035,8 +2041,15 @@ void MainWindow::onWindowShown()
 	// Covers separator-only lists and any case where the load above left nothing selected.
 	ensurePresetSelected();
 
-	// make keyboard actions control the preset list by default
-	ui->presetListView->setFocus();
+	// Build the library snapshot once the restored presets and their selection are in place. Later model changes
+	// are picked up by the connections in setupWorkspaceViews(), so this only needs to cover startup.
+	refreshLibraryWorkspace();
+
+	// make keyboard actions control the preset list by default, or the library browser when it was remembered
+	if (libraryWorkspaceActive_)
+		libraryWorkspace_->focusBrowser();
+	else
+		ui->presetListView->setFocus();
 
  #if IS_WINDOWS
 	// Qt on Windows does not automatically follow OS preferences, so we have to monitor the OS settings for changes
@@ -3109,12 +3122,298 @@ void MainWindow::restoreWindowGeometry( const WindowGeometry & geometry )
 	this->setGeometry( newGeometry );
 }
 
+void MainWindow::setupWorkspaceViews()
+{
+	classicWorkspace_ = takeCentralWidget();
+	if (!classicWorkspace_)
+		return;
+
+	workspaceStack_ = new QStackedWidget( this );
+	libraryWorkspace_ = new LibraryWorkspace( workspaceStack_ );
+
+	workspaceStack_->addWidget( classicWorkspace_ );
+	workspaceStack_->addWidget( libraryWorkspace_ );
+	setCentralWidget( workspaceStack_ );
+	workspaceStack_->setCurrentWidget( classicWorkspace_ );
+
+	// Remember the shortcut that belongs to the classic launch button. It is removed while the library is
+	// active, so F10 cannot launch whatever preset the hidden classic page still has selected.
+	launchBtnShortcut_ = ui->launchBtn->shortcut();
+
+	QMenu * viewMenu = new QMenu( "View", this );
+	ui->mainMenu->insertMenu( ui->aboutAction, viewMenu );
+
+	QActionGroup * viewGroup = new QActionGroup( this );
+	viewGroup->setExclusive( true );
+
+	classicViewAction_ = viewMenu->addAction( "Classic" );
+	classicViewAction_->setCheckable( true );
+	classicViewAction_->setToolTip( "Show the original preset editor" );
+	viewGroup->addAction( classicViewAction_ );
+
+	libraryViewAction_ = viewMenu->addAction( "Library" );
+	libraryViewAction_->setCheckable( true );
+	libraryViewAction_->setToolTip( "Show the DoomLauncher-inspired preset browser" );
+	viewGroup->addAction( libraryViewAction_ );
+
+	connect( classicViewAction_, &QAction::triggered, this, [ this ](){ setLibraryWorkspaceActive( false ); } );
+	connect( libraryViewAction_, &QAction::triggered, this, [ this ](){ setLibraryWorkspaceActive( true ); } );
+
+	// The workspace only emits these for an explicit Play/Edit press with a valid visible selection.
+	connect( libraryWorkspace_, &LibraryWorkspace::playRequested, this, &ThisClass::onLibraryPlayRequested );
+	connect( libraryWorkspace_, &LibraryWorkspace::editRequested, this, &ThisClass::onLibraryEditRequested );
+
+	// Keep the library snapshot in sync with every kind of change the preset model can report. The refresh is
+	// coalesced, so a bulk edit (which emits many signals) still results in only one rebuild per event loop turn.
+	auto scheduleRefresh = [ this ](){ scheduleLibraryWorkspaceRefresh(); };
+	connect( &presetModel, &QAbstractItemModel::dataChanged,  this, scheduleRefresh );
+	connect( &presetModel, &QAbstractItemModel::rowsInserted, this, scheduleRefresh );
+	connect( &presetModel, &QAbstractItemModel::rowsRemoved,  this, scheduleRefresh );
+	connect( &presetModel, &QAbstractItemModel::rowsMoved,    this, scheduleRefresh );
+	connect( &presetModel, &QAbstractItemModel::modelReset,   this, scheduleRefresh );
+	connect( &presetModel, &QAbstractItemModel::layoutChanged, this, scheduleRefresh );
+
+	classicViewAction_->setChecked( true );
+}
+
+void MainWindow::setLibraryWorkspaceActive( bool active, bool persist )
+{
+	if (!workspaceStack_ || !libraryWorkspace_)
+		return;
+
+	libraryWorkspaceActive_ = active;
+	QWidget * page = active ? static_cast< QWidget * >( libraryWorkspace_ ) : classicWorkspace_;
+	workspaceStack_->setCurrentWidget( page );
+	classicViewAction_->setChecked( !active );
+	libraryViewAction_->setChecked( active );
+	ui->launchBtn->setShortcut( active ? QKeySequence() : launchBtnShortcut_ );
+	uiState.showLibraryWorkspace = active;
+
+	if (active)
+	{
+		// The classic selection can change without any model signal, so rebuild the snapshot on every entry.
+		refreshLibraryWorkspace();
+		syncLibraryLaunchState();
+		libraryWorkspace_->focusBrowser();
+	}
+
+	if (persist)
+		scheduleSavingOptions();
+}
+
+void MainWindow::refreshLibraryWorkspace()
+{
+	if (!libraryWorkspace_)
+		return;
+
+	librarySnapshotRevision_ = presetModelRevision_;
+
+	const auto & presets = presetModel.fullList();
+
+	QList< LibraryWorkspace::Entry > entries;
+	entries.reserve( int( presets.size() ) );
+	int selectedSourceRow = -1;
+
+	for (qsize_t i = 0; i < presets.size(); ++i)
+	{
+		const Preset & preset = presets[ i ];
+
+		if (preset.isSeparator)
+			continue;
+
+		if (&preset == selectedPreset)
+			selectedSourceRow = int( i );
+
+		// Show the engine's display name when it is still in the engine list, otherwise the saved identifier.
+		QString engineName = preset.selectedEngine;
+		if (!preset.selectedEngine.isEmpty())
+		{
+			int engineIdx = findSuch( engineModel, [ & ]( const Engine & engine )
+			                                         { return engine.getID() == preset.selectedEngine; } );
+			if (engineIdx >= 0)
+				engineName = engineModel[ engineIdx ].name;
+		}
+
+		// Map packs and checked mods in the order the engine receives them. Command arguments are not files
+		// and separators are not content, so both are omitted. File names are shown, not internal paths.
+		QStringList mapFiles;
+		mapFiles.reserve( preset.selectedMapPacks.size() );
+		for (const QString & mapPath : preset.selectedMapPacks)
+		{
+			const QString fileName = QFileInfo( mapPath ).fileName();
+			if (!fileName.isEmpty())
+				mapFiles.append( fileName );
+		}
+
+		QStringList modFiles;
+		modFiles.reserve( preset.mods.size() );
+		for (const Mod & mod : preset.mods)
+		{
+			if (mod.isSeparator || !mod.checked || mod.isCmdArg)
+				continue;
+			QString fileName = mod.name;
+			if (fileName.isEmpty())
+				fileName = QFileInfo( mod.path ).fileName();
+			if (!fileName.isEmpty())
+				modFiles.append( fileName );
+		}
+
+		const QStringList loadOrder = preset.loadMapsAfterMods ? modFiles + mapFiles : mapFiles + modFiles;
+
+		entries.append( LibraryWorkspace::Entry{
+			int( i ), preset.name, engineName, preset.selectedIWAD, loadOrder
+		} );
+	}
+
+	libraryWorkspace_->setEntries( entries, selectedSourceRow );
+}
+
+void MainWindow::scheduleLibraryWorkspaceRefresh()
+{
+	++presetModelRevision_;
+
+	// While the library is hidden there is nothing to repaint; entering it rebuilds the snapshot from scratch.
+	if (!libraryWorkspaceActive_)
+		return;
+
+	if (libraryRefreshScheduled_)
+		return;
+
+	libraryRefreshScheduled_ = true;
+	QTimer::singleShot( 0, this, [ this ]()
+	{
+		libraryRefreshScheduled_ = false;
+		if (libraryWorkspaceActive_ && librarySnapshotRevision_ != presetModelRevision_)
+			refreshLibraryWorkspace();
+	} );
+}
+
+bool MainWindow::selectPresetForLibraryAction( int sourceRow )
+{
+	if (!libraryWorkspace_ || !libraryWorkspaceActive_)
+		return false;
+
+	// The library row is opaque and only valid for the snapshot it was built from. If the model has
+	// changed since, the row may now point at a different preset, so refuse instead of guessing.
+	if (librarySnapshotRevision_ != presetModelRevision_)
+		return false;
+
+	const auto & fullList = presetModel.fullList();
+	if (sourceRow < 0 || qsize_t( sourceRow ) >= fullList.size())
+		return false;
+
+	const Preset & target = fullList[ sourceRow ];
+	if (target.isSeparator)
+		return false;
+
+	const Preset * targetPtr = &target;
+
+	// Map the source row to the classic view's (possibly filtered) projection by address. Names may
+	// repeat, so identity is the only safe key.
+	auto findFilteredRow = [ this, targetPtr ]() -> int
+	{
+		const auto & filtered = presetModel.filteredList();
+		for (int i = 0; i < int( filtered.size() ); ++i)
+		{
+			if (filtered[ i ] == targetPtr)
+				return i;
+		}
+		return -1;
+	};
+
+	int filteredRow = findFilteredRow();
+
+	// The classic search can hide the target. Clearing the search is only done for this explicit action,
+	// through the same UI path the user would take, and the exact target is re-resolved afterwards.
+	if (filteredRow < 0 && presetSearchPanel && !presetSearchPanel->searchPhrase().isEmpty())
+	{
+		presetSearchPanel->setSearchPhrase( QString() );  // emits synchronously and restores the projection
+		filteredRow = findFilteredRow();
+	}
+
+	if (filteredRow < 0)
+		return false;
+
+	const QModelIndex targetIndex = presetModel.index( filteredRow, 0 );
+	if (!targetIndex.isValid())
+		return false;
+
+	QItemSelectionModel * selectionModel = ui->presetListView->selectionModel();
+	if (!selectionModel)
+		return false;
+
+	// Replace the whole selection in a single command. The generic select helper only adds to the current
+	// selection, so a different preset that was already selected in the classic list stayed selected too
+	// and the editor then reported "Multiple items selected". ClearAndSelect swaps the selection atomically,
+	// so no empty selection is ever observed by onPresetToggled().
+	const int origHorizontalPos = ui->presetListView->horizontalScrollBar()->value();
+	selectionModel->setCurrentIndex(
+		targetIndex,
+		QItemSelectionModel::ClearAndSelect | QItemSelectionModel::Rows );
+
+	// Selecting through the classic list runs onPresetToggled(), which restores the preset into the widgets.
+	ui->presetListView->scrollTo( targetIndex, QAbstractItemView::PositionAtCenter );
+	ui->presetListView->horizontalScrollBar()->setValue( origHorizontalPos );
+
+	// Verify the precise target after the synchronous selection signals; never fall back to another preset.
+	if (selectedPreset != targetPtr)
+		return false;
+
+	// The classic editor requires exactly one selected preset; anything else would trip its multi-select guard.
+	const QList< int > selectedRows = wdg::getSelectedItemIndexes( ui->presetListView );
+	return selectedRows.size() == 1 && selectedRows.first() == filteredRow;
+}
+
+void MainWindow::onLibraryPlayRequested( int presetIndex )
+{
+	if (!libraryWorkspaceActive_ || launchInProgress_)
+		return;
+
+	if (!selectPresetForLibraryAction( presetIndex ))
+	{
+		reportUserError( "Cannot play preset",
+			"The selected preset is no longer available in the form the library displayed. "
+			"Refresh the library and try again." );
+		return;
+	}
+
+	// Stay in the library; executeLaunchCommand() performs its own guard and all normal launch checks.
+	executeLaunchCommand();
+}
+
+void MainWindow::onLibraryEditRequested( int presetIndex )
+{
+	if (!libraryWorkspaceActive_)
+		return;
+
+	if (!selectPresetForLibraryAction( presetIndex ))
+	{
+		reportUserError( "Cannot edit preset",
+			"The selected preset is no longer available in the form the library displayed. "
+			"Refresh the library and try again." );
+		return;
+	}
+
+	// Return to the classic editor, on the Files tab, with the preset list focused and the target selected.
+	setLibraryWorkspaceActive( false );
+	ui->tabWidget->setCurrentIndex( 0 );
+	ui->presetListView->setFocus( Qt::OtherFocusReason );
+}
+
+void MainWindow::syncLibraryLaunchState()
+{
+	if (libraryWorkspace_)
+		libraryWorkspace_->setLaunchEnabled( !launchInProgress_ );
+}
+
 void MainWindow::restoreUiState( const UIState & state )
 {
 	restoreSearchPanel( presetSearchPanel, state.presetSearch );
 
 	if (state.hideMapHelpLabel)
 		ui->mapDirHelpLabel->setHidden( true );
+
+	setLibraryWorkspaceActive( state.showLibraryWorkspace, /*persist*/ false );
 }
 
 void MainWindow::restoreSearchPanel( SearchPanel * panel, const SearchState & state )
@@ -5938,6 +6237,9 @@ void MainWindow::onAddToSteamBtnClicked()
 
 void MainWindow::nextMainTab()
 {
+	if (libraryWorkspaceActive_)  // the classic tab bar is not visible while the library is shown
+		return;
+
 	const int count = ui->tabWidget->count();
 	if (count > 0)
 		ui->tabWidget->setCurrentIndex( ( ui->tabWidget->currentIndex() + 1 ) % count );
@@ -5945,6 +6247,9 @@ void MainWindow::nextMainTab()
 
 void MainWindow::prevMainTab()
 {
+	if (libraryWorkspaceActive_)  // the classic tab bar is not visible while the library is shown
+		return;
+
 	const int count = ui->tabWidget->count();
 	if (count > 0)
 		ui->tabWidget->setCurrentIndex( ( ui->tabWidget->currentIndex() - 1 + count ) % count );
@@ -7192,6 +7497,7 @@ void MainWindow::endDetachedGameSession()
 	detachedSessionClock_.invalidate();
 	launchInProgress_ = false;
 	ui->launchBtn->setEnabled( true );
+	syncLibraryLaunchState();
 }
 
 bool MainWindow::writeDetachedAttributionSidecar( const QString & sessionDir, const PlayAttribution & attribution )
@@ -7435,6 +7741,7 @@ void MainWindow::releaseLaunchGuard()
 
 	launchInProgress_ = false;
 	ui->launchBtn->setEnabled( true );
+	syncLibraryLaunchState();
 }
 
 QString MainWindow::resolvePlayRecordId() const
@@ -7654,6 +7961,7 @@ void MainWindow::executeLaunchCommand()
 	// second "Launch!" press doesn't start another copy of the same engine.
 	launchInProgress_ = true;
 	ui->launchBtn->setEnabled( false );
+	syncLibraryLaunchState();
 
 	if (settings.showEngineOutput)
 	{

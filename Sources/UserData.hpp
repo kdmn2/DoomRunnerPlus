@@ -454,6 +454,7 @@ struct UIState
 {
 	SearchState presetSearch;
 	bool hideMapHelpLabel = false;
+	bool showLibraryWorkspace = false;  ///< whether the optional library workspace was active when the app closed
 
 	void serialize( QJsonObject & stateJs ) const;
 	void deserialize( const JsonObjectCtx & stateJs );

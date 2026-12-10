@@ -807,6 +807,7 @@ void UIState::serialize( QJsonObject & stateJs ) const
 
 	stateJs["preset_search"] = state.presetSearch.serialize();
 	stateJs["hide_map_label"] = state.hideMapHelpLabel;
+	stateJs["show_library"] = state.showLibraryWorkspace;
 }
 
 void UIState::deserialize( const JsonObjectCtx & stateJs )
@@ -818,6 +819,7 @@ void UIState::deserialize( const JsonObjectCtx & stateJs )
 		state.presetSearch.deserialize( presetSearchJs );
 	}
 	state.hideMapHelpLabel = stateJs.getBool( "hide_map_label", state.hideMapHelpLabel, AllowMissing );
+	state.showLibraryWorkspace = stateJs.getBool( "show_library", state.showLibraryWorkspace, AllowMissing );
 }
 
 QJsonObject WindowGeometry::serialize() const

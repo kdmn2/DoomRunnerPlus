@@ -45,7 +45,10 @@ class CacowardsTab;
 class TopWadsTab;
 class LocalLibrary;
 class SavePreviewWidget;
+class LibraryWorkspace;
+class QStackedWidget;
 
+#include <QKeySequence>
 #include <memory>
 
 namespace Ui
@@ -287,6 +290,30 @@ class MainWindow : public QMainWindow, private DialogWithPaths {
 	void restoreUiState( const UIState & state );
 	void restoreSearchPanel( SearchPanel * panel, const SearchState & state );
 
+	/// Wraps the original central widget in a stack and adds the optional library workspace page.
+	void setupWorkspaceViews();
+
+	/// Switches between the original classic UI and the library workspace and remembers the choice.
+	void setLibraryWorkspaceActive( bool active, bool persist = true );
+	bool isLibraryWorkspaceActive() const { return libraryWorkspaceActive_; }
+
+	/// Rebuilds the library snapshot from the preset model and keeps the selected preset highlighted.
+	void refreshLibraryWorkspace();
+
+	/// Coalesces preset-model changes into one library refresh after the current event returns.
+	void scheduleLibraryWorkspaceRefresh();
+
+	/// Selects a library source row through the same preset-view workflow the classic list uses.
+	/** Returns false when the row is out of bounds, is a separator, or no longer matches the snapshot
+	  * the library displayed. It never falls back to a different preset. */
+	bool selectPresetForLibraryAction( int sourceRow );
+
+	void onLibraryPlayRequested( int presetIndex );
+	void onLibraryEditRequested( int presetIndex );
+
+	/// Mirrors the classic launch guard into the library Play button.
+	void syncLibraryLaunchState();
+
 	void togglePathStyle( PathStyle style );
 
 	void fillDerivedEngineInfo( DirectList< EngineInfo > & engines, bool refreshAllAutoEngineInfo );
@@ -519,6 +546,22 @@ class MainWindow : public QMainWindow, private DialogWithPaths {
 	QPlainTextEdit * downloaderLogView_ = nullptr; ///< the single shared download-tab log window
 
 	SavePreviewWidget * savePreview_ = nullptr;   ///< optional metadata/thumbnail panel for the selected .zds save
+
+	// Optional DoomLauncher-inspired workspace layered over the original central widget. The original
+	// widget is only reparented into the stack, so all of its state and child widgets stay intact.
+	QWidget * classicWorkspace_ = nullptr;      ///< original tabbed central widget, owned by workspaceStack_
+	QStackedWidget * workspaceStack_ = nullptr;
+	LibraryWorkspace * libraryWorkspace_ = nullptr;
+	QAction * classicViewAction_ = nullptr;
+	QAction * libraryViewAction_ = nullptr;
+	QKeySequence launchBtnShortcut_;            ///< original launch shortcut, disabled while the library is active
+	bool libraryWorkspaceActive_ = false;
+
+	// Library snapshot bookkeeping. The model revision is bumped on every preset-model change, even while the
+	// library is hidden, so that entering the library can tell whether its snapshot is still current.
+	quint64 presetModelRevision_ = 0;
+	quint64 librarySnapshotRevision_ = 0;
+	bool libraryRefreshScheduled_ = false;      ///< whether a coalesced refresh is already queued
 
 	std::unique_ptr< LocalLibrary > localLibrary_;  ///< persistent library of downloaded/imported local files
 

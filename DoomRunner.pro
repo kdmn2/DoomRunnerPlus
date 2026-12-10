@@ -90,6 +90,7 @@ HEADERS += \
 	Sources/Widgets/ExtendedTreeView.hpp \
 	Sources/Widgets/ExtendedViewCommon.hpp \
 	Sources/Widgets/ExtendedViewCommon.impl.hpp \
+	Sources/Widgets/LibraryWorkspace.hpp \
 	Sources/Widgets/RightClickableLabel.hpp \
 	Sources/Widgets/RightClickableButton.hpp \
 	Sources/Widgets/RightClickableWidget.hpp \
@@ -157,6 +158,7 @@ SOURCES += \
 	Sources/Utils/ZipReader.cpp \
 	Sources/Widgets/ExtendedListView.cpp \
 	Sources/Widgets/ExtendedTreeView.cpp \
+	Sources/Widgets/LibraryWorkspace.cpp \
 	Sources/Widgets/RightClickableLabel.cpp \
 	Sources/Widgets/RightClickableButton.cpp \
 	Sources/Widgets/SearchPanel.cpp \
@@ -180,6 +182,7 @@ FORMS += \
 	Forms/DMBEditor.ui \
 	Forms/EngineDialog.ui \
 	Forms/GameOptsDialog.ui \
+	Forms/LibraryWorkspace.ui \
 	Forms/MainWindow.ui \
 	Forms/NewConfigDialog.ui \
 	Forms/OptionsStorageDialog.ui \
