@@ -1,3 +1,11 @@
+2.0.7
+- added a "Darky" color scheme, selectable at Initial setup -> Appearance - a lighter neutral charcoal
+  variant of the dark theme with stronger separation between lists, alternate rows, panels, buttons and
+  borders, easier on OLED displays
+- Cacowards Autosort now saves downloads with an unknown award category directly into "Cacowards/<year>/"
+  instead of a fabricated "Uncategorized" folder; known categories keep their "Cacowards/<year>/<category>"
+  layout and archives already saved in the old Uncategorized layout are still recognized without being moved
+
 2.0.6
 - added a local library that stores only the files you explicitly import, with editable personal metadata,
   relinking of missing records and an "Add to preset" action - it never scans directories or changes presets
