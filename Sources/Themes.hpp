@@ -29,11 +29,18 @@ enum class ColorScheme
 	SystemDefault,
 	Dark,
 	Light,
+	Darky,   ///< a lighter neutral charcoal variant of the dark scheme, easier on OLED displays
 
 	_EnumEnd
 };
 const char * schemeToString( ColorScheme scheme );
 ColorScheme schemeFromString( const QString & schemeStr );
+
+/// Whether the scheme is a dark one and should get dark-specific treatment (window borders, style fallback, ...).
+inline bool isDarkScheme( ColorScheme scheme )
+{
+	return scheme == ColorScheme::Dark || scheme == ColorScheme::Darky;
+}
 
 /// Our own extended color palette.
 struct Palette : public QPalette

@@ -99,6 +99,7 @@ SetupDialog::SetupDialog(
 	{
 		case ColorScheme::Dark:  ui->schemeBtn_dark->click(); break;
 		case ColorScheme::Light: ui->schemeBtn_light->click(); break;
+		case ColorScheme::Darky: ui->schemeBtn_darky->click(); break;
 		default:                 ui->schemeBtn_system->click(); break;
 	}
 
@@ -135,6 +136,7 @@ SetupDialog::SetupDialog(
 	connect( ui->schemeBtn_system, &QRadioButton::clicked, this, &ThisClass::onDefaultSchemeChosen );
 	connect( ui->schemeBtn_dark, &QRadioButton::clicked, this, &ThisClass::onDarkSchemeChosen );
 	connect( ui->schemeBtn_light, &QRadioButton::clicked, this, &ThisClass::onLightSchemeChosen );
+	connect( ui->schemeBtn_darky, &QRadioButton::clicked, this, &ThisClass::onDarkySchemeChosen );
 	connect( ui->fontScaleCmbBox, QOverload<int>::of( &QComboBox::currentIndexChanged ), this, &ThisClass::onFontScaleSelected );
 
 	connect( ui->showEngineOutputChkBox, &QCheckBox::toggled, this, &ThisClass::onShowEngineOutputToggled );
@@ -691,6 +693,21 @@ void SetupDialog::onLightSchemeChosen()
 	appearance.colorScheme = ColorScheme::Light;
 
 	themes::setAppColorScheme( appearance.colorScheme );
+}
+
+void SetupDialog::onDarkySchemeChosen()
+{
+	appearance.colorScheme = ColorScheme::Darky;
+
+	themes::setAppColorScheme( appearance.colorScheme );
+
+ #if IS_WINDOWS
+	// Darky is a dark scheme too, so it needs the same "Fusion" style fallback as Dark.
+	if (appearance.appStyle.isNull() || appearance.appStyle == themes::getDefaultAppStyle())
+	{
+		ui->styleCmbBox->setCurrentIndex( ui->styleCmbBox->findText("Fusion") );
+	}
+ #endif
 }
 
 void SetupDialog::onFontScaleSelected( int index )

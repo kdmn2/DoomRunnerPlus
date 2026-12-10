@@ -152,6 +152,7 @@ static const char * const schemeStrings [] =
 	"default",
 	"dark",
 	"light",
+	"darky",
 };
 static_assert( size_t(ColorScheme::_EnumEnd) == std::size(schemeStrings), "Please update this table" );
 
@@ -229,6 +230,40 @@ static void initColorPalettes()
 		lightPalette.toBeCreatedEntryText = getToBeCreatedEntryColor( lightPalette );
 		lightPalette.defaultEntryText = getDefaultEntryColor( lightPalette );
 		std::tie( lightPalette.separatorText, lightPalette.separatorBackground ) = deriveSeparatorColors( lightPalette );
+	}
+
+	{
+		Palette & darkyPalette = palettes[ size_t(ColorScheme::Darky) ];
+
+		// A lighter neutral charcoal variant of the Dark scheme. Unlike Dark, every surface role has its own
+		// value so that lists, alternate rows, panels, buttons and borders remain distinguishable.
+		QColor activeText = QColor(0xE8,0xEA,0xEC);
+		QColor disabledText = QColor(0xA0,0xA6,0xAC);
+		setColorsForRole( darkyPalette, QPalette::WindowText,      activeText,  activeText,  disabledText );
+		setColorsForRole( darkyPalette, QPalette::Button,          QColor(0x3C,0x41,0x46), QColor(0x3C,0x41,0x46), QColor(0x35,0x39,0x3E) );
+		setColorsForRole( darkyPalette, QPalette::Light,           QColor(0x50,0x56,0x5D), QColor(0x50,0x56,0x5D), QColor(0x50,0x56,0x5D) );
+		setColorsForRole( darkyPalette, QPalette::Midlight,        QColor(0x43,0x48,0x4E), QColor(0x43,0x48,0x4E), QColor(0x3F,0x44,0x49) );
+		setColorsForRole( darkyPalette, QPalette::Dark,            QColor(0x1A,0x1C,0x1E), QColor(0x1A,0x1C,0x1E), QColor(0x1A,0x1C,0x1E) );
+		setColorsForRole( darkyPalette, QPalette::Mid,             QColor(0x36,0x3A,0x3F), QColor(0x36,0x3A,0x3F), QColor(0x32,0x36,0x3A) );
+		setColorsForRole( darkyPalette, QPalette::Text,            activeText,  activeText,  disabledText );
+		setColorsForRole( darkyPalette, QPalette::BrightText,      QColor(0xFF,0x80,0x80), QColor(0xFF,0x80,0x80), QColor(0xB8,0x6A,0x6A) );
+		setColorsForRole( darkyPalette, QPalette::ButtonText,      activeText,  activeText,  disabledText );
+		setColorsForRole( darkyPalette, QPalette::Base,            QColor(0x24,0x27,0x2A), QColor(0x24,0x27,0x2A), QColor(0x20,0x23,0x26) );
+		setColorsForRole( darkyPalette, QPalette::Window,          QColor(0x33,0x37,0x3B), QColor(0x33,0x37,0x3B), QColor(0x2E,0x32,0x36) );
+		setColorsForRole( darkyPalette, QPalette::Shadow,          QColor(0x14,0x16,0x17), QColor(0x14,0x16,0x17), QColor(0x14,0x16,0x17) );
+		setColorsForRole( darkyPalette, QPalette::Highlight,       QColor(0x2A,0x82,0xDA), QColor(0x2A,0x82,0xDA), QColor(0x2A,0x82,0xDA) );
+		setColorsForRole( darkyPalette, QPalette::HighlightedText, Qt::black, Qt::black, QColor(0x5A,0x5E,0x63) );
+		setColorsForRole( darkyPalette, QPalette::Link,            QColor(0x5A,0xA9,0xF0), QColor(0x5A,0xA9,0xF0), QColor(0x3A,0x6F,0x9E) );
+		setColorsForRole( darkyPalette, QPalette::LinkVisited,     QColor(0xC0,0x8B,0xE8), QColor(0xC0,0x8B,0xE8), QColor(0x7A,0x5C,0x90) );
+		setColorsForRole( darkyPalette, QPalette::AlternateBase,   QColor(0x2D,0x31,0x35), QColor(0x2D,0x31,0x35), QColor(0x29,0x2D,0x31) );
+		setColorsForRole( darkyPalette, QPalette::ToolTipBase,     QColor(0x3A,0x3E,0x43), QColor(0x3A,0x3E,0x43), QColor(0x3A,0x3E,0x43) );
+		setColorsForRole( darkyPalette, QPalette::ToolTipText,     QColor(0xF2,0xF3,0xF4), QColor(0xF2,0xF3,0xF4), QColor(0xF2,0xF3,0xF4) );
+		setColorsForRole( darkyPalette, QPalette::PlaceholderText, QColor(0x9B,0xA1,0xA7), QColor(0x9B,0xA1,0xA7), QColor(0x7D,0x82,0x88) );
+
+		darkyPalette.invalidEntryText = getInvalidEntryColor( darkyPalette );
+		darkyPalette.toBeCreatedEntryText = getToBeCreatedEntryColor( darkyPalette );
+		darkyPalette.defaultEntryText = getDefaultEntryColor( darkyPalette );
+		std::tie( darkyPalette.separatorText, darkyPalette.separatorBackground ) = deriveSeparatorColors( darkyPalette );
 	}
 
 	// ---> Define new palettes here <---
@@ -678,7 +713,7 @@ void setAppStyle( const QString & userStyleName )
 	 #if IS_WINDOWS
 		// The default Windows style doesn't work well with dark colors. "Fusion" is the only style where it looks good.
 		// So if the user chooses default style while dark scheme is active, divert the style to "Fusion".
-		if (g_currentRealSchemeID == ColorScheme::Dark)
+		if (isDarkScheme( g_currentRealSchemeID ))
 		{
 			realStyleName = "Fusion";
 		}
@@ -741,7 +776,7 @@ void applyUiScale( double scale )
 void updateWindowBorder( [[maybe_unused]] QWidget * window )
 {
  #if IS_WINDOWS
-	if (g_currentRealSchemeID == ColorScheme::Dark && getSystemTheme() != SystemTheme::Dark)
+	if (isDarkScheme( g_currentRealSchemeID ) && getSystemTheme() != SystemTheme::Dark)
 	{
 		toggleDarkTitleBar( reinterpret_cast< HWND >( window->winId() ), true );
 		// This is the only way how to force the window title bar to redraw with the new settings.
@@ -772,14 +807,14 @@ void setAppColorScheme( ColorScheme userSchemeID )
 	// On Windows the title bar follows the system preferences and isn't controlled by Qt.
 	// So in case the user requests explicit dark theme and it isn't already on by the system,
 	// we use this hack to make it dark too.
-	toggleDarkTitleBars( userSchemeID == ColorScheme::Dark && systemTheme != SystemTheme::Dark );
+	toggleDarkTitleBars( isDarkScheme( userSchemeID ) && systemTheme != SystemTheme::Dark );
 
 	// The default Windows style doesn't work well with dark colors. "Fusion" is the only style where it looks good.
 	// So if we're switching to dark scheme and chosen style is system-default (don't care), divert the style to "Fusion".
 	// If "Fusion" is no longer needed (non-dark scheme), revert it back to real default.
 	if (g_currentUserStyleName.isNull())  // empty style name means use system-default
 	{
-		if (realSchemeID == ColorScheme::Dark)
+		if (isDarkScheme( realSchemeID ))
 			setQtStyle( "Fusion" );
 		else
 			setQtStyle( c_defaultStyleName );
@@ -922,7 +957,7 @@ void SystemThemeWatcher::updateQtScheme( SystemTheme systemTheme )
 
 		if (g_currentUserStyleName.isNull())  // empty style name means use system-default
 		{
-			if (newRealSchemeID == ColorScheme::Dark)
+			if (isDarkScheme( newRealSchemeID ))
 				setQtStyle( "Fusion" );
 			else
 				setQtStyle( c_defaultStyleName );
