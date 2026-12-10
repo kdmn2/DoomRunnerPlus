@@ -213,6 +213,9 @@ class CacowardsTab : public QWidget {
 		qint64 metadataChangedMs = 0;
 	};
 
+	QString archiveSubDir( int year, const QString & category ) const;
+	QString archiveDestinationPath( int year, const QString & category, const QString & fileName ) const;
+	QString legacyUncategorizedPath( int year, const QString & category, const QString & fileName ) const;
 	QString archiveLocalPath( const CacowardEntry & entry, bool * safe = nullptr ) const;
 	ArchivePresence archivePresence( const CacowardEntry & entry, QString * path = nullptr );
 	QString archivePresenceText( ArchivePresence presence ) const;

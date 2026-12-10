@@ -92,6 +92,44 @@ inline bool validArchivePath( const QString & path )
 	return true;
 }
 
+/// Placeholder category for entries whose award section is unknown.
+inline constexpr char UncategorizedCategory [] = "Uncategorized";
+
+/// Returns true for the placeholder used when an entry's award section is unknown.
+/** Both the explicit placeholder label and an empty category are treated as
+  * unknown, so no fabricated award category is ever used in a destination path. */
+inline bool isUncategorizedCategory( const QString & category )
+{
+	return category.isEmpty() || category == QLatin1String( UncategorizedCategory );
+}
+
+/// Autosort destination subdirectory for a downloaded archive.
+/** Returns an empty string when autosort is off (archives stay directly in the
+  * target directory).  Known categories use "Cacowards/<year>/<category>".
+  * Unknown categories are stored directly under "Cacowards/<year>/" rather than
+  * in a "Uncategorized" folder.  `category` must already be sanitized for use as
+  * a single path component (empty means unknown). */
+inline QString autosortArchiveSubDir( int year, const QString & category, bool autosort )
+{
+	if (!autosort)
+		return QString();
+	if (isUncategorizedCategory( category ))
+		return QStringLiteral( "Cacowards/%1" ).arg( year );
+	return QStringLiteral( "Cacowards/%1/%2" ).arg( year ).arg( category );
+}
+
+/// Pre-adjustment autosort location for an unknown-category archive.
+/** Older versions saved unknown-category archives under
+  * "Cacowards/<year>/Uncategorized/".  This path is used only to recognize an
+  * archive that is already present; new downloads are never placed or extracted
+  * there.  Returns an empty string for known categories. */
+inline QString legacyUncategorizedSubDir( int year, const QString & category )
+{
+	if (!isUncategorizedCategory( category ))
+		return QString();
+	return QStringLiteral( "Cacowards/%1/%2" ).arg( year ).arg( QLatin1String( UncategorizedCategory ) );
+}
+
 
 /// One verified archive in the /idgames tree.
 struct Reference

@@ -95,6 +95,37 @@ void testArchivePaths()
 		CHECK( !CacowardsCatalog::validArchivePath( QString::fromLatin1( path ) ) );
 }
 
+void testAutosortArchiveSubDir()
+{
+	// The placeholder label and an empty category both mean "unknown".
+	CHECK( CacowardsCatalog::isUncategorizedCategory( QStringLiteral( "Uncategorized" ) ) );
+	CHECK( CacowardsCatalog::isUncategorizedCategory( QString() ) );
+	CHECK( !CacowardsCatalog::isUncategorizedCategory( QStringLiteral( "Winners" ) ) );
+
+	// Autosort off: flat target directory.
+	CHECK( CacowardsCatalog::autosortArchiveSubDir( 2004, QStringLiteral( "Winners" ), false ).isEmpty() );
+	CHECK( CacowardsCatalog::autosortArchiveSubDir( 2004, QString(), false ).isEmpty() );
+
+	// Known categories keep their own folder.
+	CHECK( CacowardsCatalog::autosortArchiveSubDir( 2004, QStringLiteral( "Winners" ), true )
+		== QStringLiteral( "Cacowards/2004/Winners" ) );
+	CHECK( CacowardsCatalog::autosortArchiveSubDir( 2004, QStringLiteral( "Runners-Up" ), true )
+		== QStringLiteral( "Cacowards/2004/Runners-Up" ) );
+
+	// Unknown categories go directly under the year, without a fabricated folder.
+	CHECK( CacowardsCatalog::autosortArchiveSubDir( 2004, QStringLiteral( "Uncategorized" ), true )
+		== QStringLiteral( "Cacowards/2004" ) );
+	CHECK( CacowardsCatalog::autosortArchiveSubDir( 2004, QString(), true )
+		== QStringLiteral( "Cacowards/2004" ) );
+
+	// The pre-adjustment layout is recognized only for unknown categories.
+	CHECK( CacowardsCatalog::legacyUncategorizedSubDir( 2004, QStringLiteral( "Uncategorized" ) )
+		== QStringLiteral( "Cacowards/2004/Uncategorized" ) );
+	CHECK( CacowardsCatalog::legacyUncategorizedSubDir( 2004, QString() )
+		== QStringLiteral( "Cacowards/2004/Uncategorized" ) );
+	CHECK( CacowardsCatalog::legacyUncategorizedSubDir( 2004, QStringLiteral( "Winners" ) ).isEmpty() );
+}
+
 void testCatalogParsing()
 {
 	Catalog catalog;
@@ -243,6 +274,7 @@ int main( int argc, char ** argv )
 {
 	QCoreApplication application( argc, argv );
 	testArchivePaths();
+	testAutosortArchiveSubDir();
 	testCatalogParsing();
 	testFileChecksums();
 

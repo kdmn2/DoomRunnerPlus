@@ -140,13 +140,6 @@ int categoryRank( const QString & category )
 	return 3;
 }
 
-/// Category label for bundled catalog entries whose award section is unknown.
-/** The manifest records collection membership but not whether an entry was a
-  * winner, runner-up or honorable mention, so those entries must never be
-  * presented as winners.  Entries that already exist in the legacy/refresh
-  * list keep their own category label. */
-constexpr const char * kUncategorizedCatalogCategory = "Uncategorized";
-
 /// Milliseconds since the epoch for a file timestamp, or 0 when unavailable.
 qint64 fileTimeMs( const QFileInfo & info, QFileDevice::FileTime time )
 {
@@ -331,7 +324,7 @@ void CacowardsTab::buildUi()
 	//-- download options -------------------------------------------------------
 
 	autosortChk_ = new QCheckBox( "Autosort", this );
-	autosortChk_->setToolTip( "Save downloads into \"Cacowards/[Year]/[Category]\" subfolders" );
+	autosortChk_->setToolTip( "Save downloads into \"Cacowards/[Year]/[Category]\" subfolders (unknown categories go into \"Cacowards/[Year]\")" );
 
 	unpackChk_ = new QCheckBox( "Unpack", this );
 	unpackChk_->setToolTip( "Extract each downloaded ZIP into a folder named after the archive" );
@@ -531,7 +524,7 @@ void CacowardsTab::appendCatalogSupplements()
 
 			CacowardEntry entry;
 			entry.year = collection.year;
-			entry.category = QString::fromLatin1( kUncategorizedCatalogCategory );
+			entry.category = QString::fromLatin1( CacowardsCatalog::UncategorizedCategory );
 			entry.title = source.title;
 			entry.id = source.reference.id;
 
@@ -574,14 +567,54 @@ QString CacowardsTab::catalogAuthor( int id ) const
 	return it != catalogAuthors_.constEnd() ? it.value() : QString();
 }
 
-QString CacowardsTab::archiveLocalPath( const CacowardEntry & entry, bool * safe ) const
+QString CacowardsTab::archiveSubDir( int year, const QString & category ) const
 {
-	if (safe)
-		*safe = false;
+	const bool autosort = autosortChk_ && autosortChk_->isChecked();
+
+	// Unknown categories must be detected before sanitization: sanitizeFileName()
+	// turns an empty label into "download", which would fabricate a category.
+	const QString safeCategory = CacowardsCatalog::isUncategorizedCategory( category )
+		? QString()
+		: sanitizeFileName( category );
+
+	return CacowardsCatalog::autosortArchiveSubDir( year, safeCategory, autosort );
+}
+
+QString CacowardsTab::archiveDestinationPath( int year, const QString & category, const QString & fileName ) const
+{
+	if (fileName.isEmpty())
+		return QString();
 
 	const QString target = targetDir();
 	if (target.isEmpty())
 		return QString();
+
+	const QString subDir = archiveSubDir( year, category );
+	return QFileInfo( QDir( target ).filePath( subDir.isEmpty() ? fileName : subDir + '/' + fileName ) ).absoluteFilePath();
+}
+
+QString CacowardsTab::legacyUncategorizedPath( int year, const QString & category, const QString & fileName ) const
+{
+	// Only meaningful while autosort is on; an archive from the old layout is
+	// recognized, never used as a destination for a new download.
+	if (!autosortChk_ || !autosortChk_->isChecked() || fileName.isEmpty())
+		return QString();
+
+	const QString target = targetDir();
+	if (target.isEmpty())
+		return QString();
+
+	const QString subDir = CacowardsCatalog::legacyUncategorizedSubDir( year, category );
+	if (subDir.isEmpty())
+		return QString();
+
+	return QFileInfo( QDir( target ).filePath( subDir + '/' + fileName ) ).absoluteFilePath();
+}
+
+QString CacowardsTab::archiveLocalPath( const CacowardEntry & entry, bool * safe ) const
+{
+	if (safe)
+		*safe = false;
 
 	QString archivePath;
 	QString fileName;
@@ -607,14 +640,13 @@ QString CacowardsTab::archiveLocalPath( const CacowardEntry & entry, bool * safe
 	if (fileName.isEmpty())
 		return QString();
 
-	QString subDir;
-	if (autosortChk_ && autosortChk_->isChecked())
-		subDir = QString( "Cacowards/%1/%2" ).arg( entry.year ).arg( sanitizeFileName( entry.category ) );
+	const QString localPath = archiveDestinationPath( entry.year, entry.category, fileName );
+	if (localPath.isEmpty())
+		return QString();
 
-	const QString localPath = QDir( target ).filePath( subDir.isEmpty() ? fileName : subDir + '/' + fileName );
 	if (safe)
 		*safe = true;
-	return QFileInfo( localPath ).absoluteFilePath();
+	return localPath;
 }
 
 CacowardsTab::ArchivePresence CacowardsTab::archivePresence( const CacowardEntry & entry, QString * path )
@@ -629,7 +661,25 @@ CacowardsTab::ArchivePresence CacowardsTab::archivePresence( const CacowardEntry
 
 	const QFileInfo info( localPath );
 	if (!info.exists() || !info.isFile())
+	{
+		// Recognize an archive left in the pre-adjustment Uncategorized layout
+		// while autosort is on.  This is presence only: the file is never moved,
+		// deleted, extracted or reported as verified, and new downloads still use
+		// the current destination path.
+		const QString legacyPath = legacyUncategorizedPath( entry.year, entry.category, info.fileName() );
+		if (!legacyPath.isEmpty() && legacyPath != localPath)
+		{
+			const QFileInfo legacyInfo( legacyPath );
+			if (legacyInfo.exists() && legacyInfo.isFile())
+			{
+				if (path)
+					*path = legacyPath;
+				return ArchivePresence::OnDiskNotChecked;
+			}
+		}
+
 		return ArchivePresence::Missing;
+	}
 
 	const auto verified = verifiedArchives_.constFind( localPath );
 	if (verified != verifiedArchives_.constEnd())
@@ -1434,11 +1484,7 @@ QList< CacowardsTab::PendingDownload > CacowardsTab::collectCheckedDownloads()
 			fileName = sanitizeFileName( entry.filename );
 		}
 
-		QString subDir;
-		if (autosortChk_->isChecked())
-			subDir = QString( "Cacowards/%1/%2" ).arg( entry.year ).arg( sanitizeFileName( entry.category ) );
-
-		const QString filePath = QDir( targetDir() ).filePath( subDir.isEmpty() ? fileName : subDir + '/' + fileName );
+		const QString filePath = archiveDestinationPath( entry.year, entry.category, fileName );
 
 		if (seenPaths.contains( filePath ))
 		{
@@ -1501,8 +1547,26 @@ void CacowardsTab::downloadChecked()
 	pendingDownloads_.clear();
 	for (const PendingDownload & d : allDownloads)
 	{
-		if (!d.filePath.isEmpty() && QFileInfo::exists( d.filePath ))
-			existingPaths.append( d.filePath );
+		QString existingPath;
+		if (!d.filePath.isEmpty())
+		{
+			if (QFileInfo::exists( d.filePath ))
+			{
+				existingPath = d.filePath;
+			}
+			else
+			{
+				// While autosort is on, an archive left in the old
+				// Cacowards/<year>/Uncategorized/ layout counts as already
+				// downloaded, so it is skipped instead of duplicated.
+				const QString legacyPath = legacyUncategorizedPath( d.year, d.category, QFileInfo( d.filePath ).fileName() );
+				if (!legacyPath.isEmpty() && legacyPath != d.filePath && QFileInfo::exists( legacyPath ))
+					existingPath = legacyPath;
+			}
+		}
+
+		if (!existingPath.isEmpty())
+			existingPaths.append( existingPath );
 		else
 			pendingDownloads_.append( d );
 	}
@@ -1645,6 +1709,16 @@ void CacowardsTab::startDownload( ActiveDownload * download )
 		return;
 	}
 
+	// A lazily resolved id only learns its file name here; treat an archive in
+	// the old Uncategorized layout the same way as an existing destination.
+	const QString legacyPath = legacyUncategorizedPath( download->year, download->category, QFileInfo( download->path ).fileName() );
+	if (!legacyPath.isEmpty() && legacyPath != download->path && QFileInfo::exists( legacyPath ))
+	{
+		failSlot( QString( "Skipping \"%1\": an archive already exists at the legacy location \"%2\"." )
+			.arg( download->title, legacyPath ) );
+		return;
+	}
+
 	const QString url = download->urls[ download->urlIdx ];
 
 	QNetworkRequest request{ QUrl( url ) };
@@ -1776,10 +1850,7 @@ void CacowardsTab::onDownloadIdResolved( ActiveDownload * download )
 		else
 		{
 			const QString fileName = sanitizeFileName( filename );
-			QString subDir;
-			if (autosortChk_->isChecked())
-				subDir = QString( "Cacowards/%1/%2" ).arg( download->year ).arg( sanitizeFileName( download->category ) );
-			download->path = QDir( targetDir() ).filePath( subDir.isEmpty() ? fileName : subDir + '/' + fileName );
+			download->path = archiveDestinationPath( download->year, download->category, fileName );
 
 			download->urls = buildMirrorUrls( relativePath );
 			download->resolveId = 0;
